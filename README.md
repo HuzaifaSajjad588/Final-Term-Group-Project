@@ -4,12 +4,12 @@
 
 **Final Semester Project** · Interactive Academic Portal & Admission Inquiry System
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-7c2d41?style=for-the-badge&logo=github)](https://huzaifasajjad588.github.io/creative-tech-final-semester-project/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-7c2d41?style=for-the-badge&logo=github)](https://huzaifasajjad588.github.io/Final-Term-Group-Project/)
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](index.html)
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](style.css)
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](script.js)
 
-[View Live Website ↗](https://huzaifasajjad588.github.io/creative-tech-final-semester-project/)
+[View Live Website ↗](https://huzaifasajjad588.github.io/Final-Term-Group-Project/)
 
 </div>
 
@@ -35,7 +35,7 @@ A modern, responsive web portal built for the **Department of Creative Technolog
 ## 📁 Project Structure
 
 ```text
-creative-tech-final-semester-project/
+Final-Term-Group-Project/
 ├── index.html          # Main semantic HTML5 structure & sections
 ├── style.css           # Core theme, layout, animations & motion styles
 ├── enhancements.css    # Additional component & panel styles
@@ -55,8 +55,8 @@ creative-tech-final-semester-project/
 No build tools or dependencies required:
 
 ```bash
-git clone https://github.com/HuzaifaSajjad588/creative-tech-final-semester-project.git
-cd creative-tech-final-semester-project
+git clone https://github.com/HuzaifaSajjad588/Final-Term-Group-Project.git
+cd Final-Term-Group-Project
 ```
 
 Open `index.html` directly in your browser, or serve it with any static server:

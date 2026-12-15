@@ -1,51 +1,338 @@
-/* Enhancements */
-.hc-kicker{font-size:10.5px;letter-spacing:.14em;font-weight:700;color:var(--maroon,#7c2d41)}
-.hc-h{margin:10px 0 5px;font-size:11px;letter-spacing:.1em;font-weight:700;text-transform:uppercase;opacity:.7}
-.hc-chip{display:inline-block;margin:0 5px 5px 0;padding:3px 9px;border-radius:999px;background:var(--pill-bg,#ebd3d8);color:var(--pill-text,#632132);font-size:11.5px;font-weight:600}
-.has-hover{cursor:pointer;outline-offset:4px}
-.has-hover:focus-visible{outline:2px solid var(--maroon,#7c2d41)}
-.tool-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 22px}
-.tool-bar input,.tool-bar select,.faq-search{padding:11px 14px;border:1px solid var(--featured-border,#cfa8b0);border-radius:10px;background:var(--surface,#fff);font:inherit;min-width:200px}
-.tool-bar input[type=search]{flex:1 1 260px}
-.tool-count{font-size:12.5px;opacity:.7}
-.faq-search{width:100%;margin-bottom:14px;box-sizing:border-box}
-.track{display:flex;gap:8px;flex:1 1 100%}
-.track input{flex:1}
-.inq-tools .button{padding:10px 16px}
-.nav-links a.spy:not(.nav-cta){color:var(--maroon,#7c2d41);font-weight:700}
-/* labs + career */
-.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.lab-card{background:var(--surface,#fff);border:1px solid var(--featured-border,#cfa8b0);border-radius:16px;padding:22px;transition:transform .25s,box-shadow .25s}
-.lab-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(124,45,65,.15)}
-.lab-card .ico{font-size:28px}.lab-card h3{margin:10px 0 6px}.lab-card p{margin:0;font-size:14px;opacity:.8}
-.vm-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
-.vm-grid div{padding:22px;border-left:4px solid var(--maroon,#7c2d41);background:var(--surface,#fff);border-radius:0 14px 14px 0}
-.vm-grid h4{margin:0 0 6px;color:var(--maroon,#7c2d41);letter-spacing:.08em}.vm-grid p{margin:0}
-@media(max-width:760px){.deadline-box,.vm-grid{grid-template-columns:1fr}#countdown{flex-wrap:wrap}.notice{grid-template-columns:56px 1fr}}
-@media(prefers-reduced-motion:reduce){.notice,.lab-card{transition:none}}
-/* Morphing detail panel */
-#hoverCard{--pop:cubic-bezier(.3,1.22,.4,1);position:fixed;z-index:200;left:0;top:0;box-sizing:border-box;background:var(--surface,#fff);color:var(--slate-mid,#232c3b);border:1px solid var(--featured-border,#cfa8b0);border-radius:var(--r,16px);overflow:hidden;font-size:13.5px;line-height:1.5;box-shadow:0 0 0 rgba(24,32,44,0);will-change:left,top,width,height}
-#hoverCard[hidden]{display:none}
-#hoverCard.morph{transition:left .95s var(--pop),top .95s var(--pop),width .95s var(--pop),height .95s var(--pop),border-radius .95s,box-shadow .8s}
-#hoverCard.open{box-shadow:0 34px 80px rgba(24,32,44,.38),0 0 0 4px rgba(124,45,65,.14)}
-#hoverCard::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--maroon,#7c2d41),var(--maroon-soft,#9e475c));transform:scaleX(0);transform-origin:left;transition:transform .9s .2s}
-#hoverCard.open::before{transform:scaleX(1)}
-.hc-in{padding:22px 24px}
-.hc-in>*{opacity:0;transform:translateY(14px);transition:opacity .2s}
-#hoverCard.open .hc-in>*{opacity:1;transform:none;transition:opacity .6s calc(var(--i)*100ms + 350ms),transform .8s var(--pop) calc(var(--i)*100ms + 350ms)}
-.hc-head{display:flex;gap:14px;align-items:center;margin-bottom:10px}
-.hc-head img{width:66px;height:66px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--pill-bg,#ebd3d8)}
-.hc-head.sq img{border-radius:14px}
-.hc-head h4{margin:2px 0 0;font-size:18px;line-height:1.25}
-.hc-about{margin:0 0 6px}
-#hoverCard dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:8px 0}
-#hoverCard dt{font-weight:700;color:var(--maroon,#7c2d41)}
-#hoverCard dd{margin:0}
-.hc-btn{margin-top:14px;width:100%;padding:11px;border:0;border-radius:10px;background:var(--maroon,#7c2d41);color:#fff;font:inherit;font-weight:700;cursor:pointer;transition:background .2s}
-.hc-btn:hover{background:var(--maroon-hover,#632132)}
-.col-wrap{min-width:0}
-@media(prefers-reduced-motion:reduce){#hoverCard.morph,#hoverCard::before,.hc-in>*{transition:none!important}}
+/* =========================================================
+   ENHANCEMENTS & MORPHING DETAIL PANEL STYLES
+   ========================================================= */
 
-#hcBackdrop{position:fixed;inset:0;z-index:199;background:rgba(24,32,44,.5);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .8s}
-#hcBackdrop.on{opacity:1;pointer-events:auto}
-#hoverCard.pinned.open{box-shadow:0 40px 100px rgba(0,0,0,.5),0 0 0 5px rgba(124,45,65,.2)}
+/* Hover card kicker label */
+.hc-kicker { /* Style rules for '.hc-kicker' */
+  font-size: 10.5px; /* Set font-size to 10.5px */
+  letter-spacing: .14em; /* Set letter-spacing to .14em */
+  font-weight: 700; /* Set font-weight to 700 */
+  color: var(--maroon, #7c2d41); /* Set color to var(--maroon, #7c2d41) */
+} /* Close CSS rule or block */
+
+/* Hover card section subheading */
+.hc-h { /* Style rules for '.hc-h' */
+  margin: 10px 0 5px; /* Set margin to 10px 0 5px */
+  font-size: 11px; /* Set font-size to 11px */
+  letter-spacing: .1em; /* Set letter-spacing to .1em */
+  font-weight: 700; /* Set font-weight to 700 */
+  text-transform: uppercase; /* Set text-transform to uppercase */
+  opacity: .7; /* Set opacity to .7 */
+} /* Close CSS rule or block */
+
+/* Hover card tag chip */
+.hc-chip { /* Style rules for '.hc-chip' */
+  display: inline-block; /* Set display to inline-block */
+  margin: 0 5px 5px 0; /* Set margin to 0 5px 5px 0 */
+  padding: 3px 9px; /* Set padding to 3px 9px */
+  border-radius: 999px; /* Set border-radius to 999px */
+  background: var(--pill-bg, #ebd3d8); /* Set background to var(--pill-bg, #ebd3d8) */
+  color: var(--pill-text, #632132); /* Set color to var(--pill-text, #632132) */
+  font-size: 11.5px; /* Set font-size to 11.5px */
+  font-weight: 600; /* Set font-weight to 600 */
+} /* Close CSS rule or block */
+
+/* Interactive hover trigger element */
+.has-hover { /* Style rules for '.has-hover' */
+  cursor: pointer; /* Set cursor to pointer */
+  outline-offset: 4px; /* Set outline-offset to 4px */
+} /* Close CSS rule or block */
+
+.has-hover:focus-visible { /* Style rules for '.has-hover:focus-visible' */
+  outline: 2px solid var(--maroon, #7c2d41); /* Set outline to 2px solid var(--maroon, #7c2d41) */
+} /* Close CSS rule or block */
+
+/* Filter and search toolbar */
+.tool-bar { /* Style rules for '.tool-bar' */
+  display: flex; /* Set display to flex */
+  flex-wrap: wrap; /* Set flex-wrap to wrap */
+  gap: 10px; /* Set gap to 10px */
+  align-items: center; /* Set align-items to center */
+  margin: 0 0 22px; /* Set margin to 0 0 22px */
+} /* Close CSS rule or block */
+
+.tool-bar input, /* Selector continuation: .tool-bar input */
+.tool-bar select, /* Selector continuation: .tool-bar select */
+.faq-search { /* Style rules for '.faq-search' */
+  padding: 11px 14px; /* Set padding to 11px 14px */
+  border: 1px solid var(--featured-border, #cfa8b0); /* Set border to 1px solid var(--featured-border, #cfa8b0) */
+  border-radius: 10px; /* Set border-radius to 10px */
+  background: var(--surface, #fff); /* Set background to var(--surface, #fff) */
+  font: inherit; /* Set font to inherit */
+  min-width: 200px; /* Set min-width to 200px */
+} /* Close CSS rule or block */
+
+.tool-bar input[type=search] { /* Style rules for '.tool-bar input[type=search]' */
+  flex: 1 1 260px; /* Set flex to 1 1 260px */
+} /* Close CSS rule or block */
+
+.tool-count { /* Style rules for '.tool-count' */
+  font-size: 12.5px; /* Set font-size to 12.5px */
+  opacity: .7; /* Set opacity to .7 */
+} /* Close CSS rule or block */
+
+.faq-search { /* Style rules for '.faq-search' */
+  width: 100%; /* Set width to 100% */
+  margin-bottom: 14px; /* Set margin-bottom to 14px */
+  box-sizing: border-box; /* Set box-sizing to border-box */
+} /* Close CSS rule or block */
+
+/* Inquiry tracking bar */
+.track { /* Style rules for '.track' */
+  display: flex; /* Set display to flex */
+  gap: 8px; /* Set gap to 8px */
+  flex: 1 1 100%; /* Set flex to 1 1 100% */
+} /* Close CSS rule or block */
+
+.track input { /* Style rules for '.track input' */
+  flex: 1; /* Set flex to 1 */
+} /* Close CSS rule or block */
+
+.inq-tools .button { /* Style rules for '.inq-tools .button' */
+  padding: 10px 16px; /* Set padding to 10px 16px */
+} /* Close CSS rule or block */
+
+.nav-links a.spy:not(.nav-cta) { /* Style rules for '.nav-links a.spy:not(.nav-cta)' */
+  color: var(--maroon, #7c2d41); /* Set color to var(--maroon, #7c2d41) */
+  font-weight: 700; /* Set font-weight to 700 */
+} /* Close CSS rule or block */
+
+/* Labs & Vision/Mission grids */
+.lab-grid { /* Style rules for '.lab-grid' */
+  display: grid; /* Set display to grid */
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); /* Set grid-template-columns to repeat(auto-fit, minmax(230px, 1fr)) */
+  gap: 18px; /* Set gap to 18px */
+} /* Close CSS rule or block */
+
+.lab-card { /* Style rules for '.lab-card' */
+  background: var(--surface, #fff); /* Set background to var(--surface, #fff) */
+  border: 1px solid var(--featured-border, #cfa8b0); /* Set border to 1px solid var(--featured-border, #cfa8b0) */
+  border-radius: 16px; /* Set border-radius to 16px */
+  padding: 22px; /* Set padding to 22px */
+  transition: transform .25s, box-shadow .25s; /* Set transition to transform .25s, box-shadow .25s */
+} /* Close CSS rule or block */
+
+.lab-card:hover { /* Style rules for '.lab-card:hover' */
+  transform: translateY(-6px); /* Set transform to translateY(-6px) */
+  box-shadow: 0 18px 40px rgba(124, 45, 65, .15); /* Set box-shadow to 0 18px 40px rgba(124, 45, 65, .15) */
+} /* Close CSS rule or block */
+
+.lab-card .ico { /* Style rules for '.lab-card .ico' */
+  font-size: 28px; /* Set font-size to 28px */
+} /* Close CSS rule or block */
+
+.lab-card h3 { /* Style rules for '.lab-card h3' */
+  margin: 10px 0 6px; /* Set margin to 10px 0 6px */
+} /* Close CSS rule or block */
+
+.lab-card p { /* Style rules for '.lab-card p' */
+  margin: 0; /* Set margin to 0 */
+  font-size: 14px; /* Set font-size to 14px */
+  opacity: .8; /* Set opacity to .8 */
+} /* Close CSS rule or block */
+
+.vm-grid { /* Style rules for '.vm-grid' */
+  display: grid; /* Set display to grid */
+  grid-template-columns: 1fr 1fr; /* Set grid-template-columns to 1fr 1fr */
+  gap: 18px; /* Set gap to 18px */
+  margin-top: 30px; /* Set margin-top to 30px */
+} /* Close CSS rule or block */
+
+.vm-grid div { /* Style rules for '.vm-grid div' */
+  padding: 22px; /* Set padding to 22px */
+  border-left: 4px solid var(--maroon, #7c2d41); /* Set border-left to 4px solid var(--maroon, #7c2d41) */
+  background: var(--surface, #fff); /* Set background to var(--surface, #fff) */
+  border-radius: 0 14px 14px 0; /* Set border-radius to 0 14px 14px 0 */
+} /* Close CSS rule or block */
+
+.vm-grid h4 { /* Style rules for '.vm-grid h4' */
+  margin: 0 0 6px; /* Set margin to 0 0 6px */
+  color: var(--maroon, #7c2d41); /* Set color to var(--maroon, #7c2d41) */
+  letter-spacing: .08em; /* Set letter-spacing to .08em */
+} /* Close CSS rule or block */
+
+.vm-grid p { /* Style rules for '.vm-grid p' */
+  margin: 0; /* Set margin to 0 */
+} /* Close CSS rule or block */
+
+/* Responsive & reduced motion overrides */
+@media (max-width: 760px) { /* Responsive media query: @media (max-width: 760px) */
+  .deadline-box, /* Selector continuation: .deadline-box */
+  .vm-grid { /* Style rules for '.vm-grid' */
+    grid-template-columns: 1fr; /* Set grid-template-columns to 1fr */
+  } /* Close CSS rule or block */
+
+  #countdown { /* Style rules for '#countdown' */
+    flex-wrap: wrap; /* Set flex-wrap to wrap */
+  } /* Close CSS rule or block */
+
+  .notice { /* Style rules for '.notice' */
+    grid-template-columns: 56px 1fr; /* Set grid-template-columns to 56px 1fr */
+  } /* Close CSS rule or block */
+} /* Close CSS rule or block */
+
+@media (prefers-reduced-motion: reduce) { /* Accessibility media query: @media (prefers-reduced-motion: reduce) */
+  .notice, /* Selector continuation: .notice */
+  .lab-card { /* Style rules for '.lab-card' */
+    transition: none; /* Set transition to none */
+  } /* Close CSS rule or block */
+} /* Close CSS rule or block */
+
+/* Morphing detail panel */
+#hoverCard { /* Style rules for '#hoverCard' */
+  --pop: cubic-bezier(.3, 1.22, .4, 1); /* Define CSS custom property --pop = cubic-bezier(.3, 1.22, .4, 1) */
+  position: fixed; /* Set position to fixed */
+  z-index: 200; /* Set z-index to 200 */
+  left: 0; /* Set left to 0 */
+  top: 0; /* Set top to 0 */
+  box-sizing: border-box; /* Set box-sizing to border-box */
+  background: var(--surface, #fff); /* Set background to var(--surface, #fff) */
+  color: var(--slate-mid, #232c3b); /* Set color to var(--slate-mid, #232c3b) */
+  border: 1px solid var(--featured-border, #cfa8b0); /* Set border to 1px solid var(--featured-border, #cfa8b0) */
+  border-radius: var(--r, 16px); /* Set border-radius to var(--r, 16px) */
+  overflow: hidden; /* Set overflow to hidden */
+  font-size: 13.5px; /* Set font-size to 13.5px */
+  line-height: 1.5; /* Set line-height to 1.5 */
+  box-shadow: 0 0 0 rgba(24, 32, 44, 0); /* Set box-shadow to 0 0 0 rgba(24, 32, 44, 0) */
+  will-change: left, top, width, height; /* Set will-change to left, top, width, height */
+} /* Close CSS rule or block */
+
+#hoverCard[hidden] { /* Style rules for '#hoverCard[hidden]' */
+  display: none; /* Set display to none */
+} /* Close CSS rule or block */
+
+#hoverCard.morph { /* Style rules for '#hoverCard.morph' */
+  transition: left .95s var(--pop), top .95s var(--pop), width .95s var(--pop), height .95s var(--pop), border-radius .95s, box-shadow .8s; /* Set transition for morphing geometry */
+} /* Close CSS rule or block */
+
+#hoverCard.open { /* Style rules for '#hoverCard.open' */
+  box-shadow: 0 34px 80px rgba(24, 32, 44, .38), 0 0 0 4px rgba(124, 45, 65, .14); /* Set box-shadow for open state */
+} /* Close CSS rule or block */
+
+#hoverCard::before { /* Style rules for '#hoverCard::before' */
+  content: ""; /* Set content to "" */
+  position: absolute; /* Set position to absolute */
+  inset: 0 0 auto; /* Set inset to 0 0 auto */
+  height: 4px; /* Set height to 4px */
+  background: linear-gradient(90deg, var(--maroon, #7c2d41), var(--maroon-soft, #9e475c)); /* Set background to linear gradient */
+  transform: scaleX(0); /* Set transform to scaleX(0) */
+  transform-origin: left; /* Set transform-origin to left */
+  transition: transform .9s .2s; /* Set transition to transform .9s .2s */
+} /* Close CSS rule or block */
+
+#hoverCard.open::before { /* Style rules for '#hoverCard.open::before' */
+  transform: scaleX(1); /* Set transform to scaleX(1) */
+} /* Close CSS rule or block */
+
+.hc-in { /* Style rules for '.hc-in' */
+  padding: 22px 24px; /* Set padding to 22px 24px */
+} /* Close CSS rule or block */
+
+.hc-in > * { /* Style rules for '.hc-in > *' */
+  opacity: 0; /* Set opacity to 0 */
+  transform: translateY(14px); /* Set transform to translateY(14px) */
+  transition: opacity .2s; /* Set transition to opacity .2s */
+} /* Close CSS rule or block */
+
+#hoverCard.open .hc-in > * { /* Style rules for '#hoverCard.open .hc-in > *' */
+  opacity: 1; /* Set opacity to 1 */
+  transform: none; /* Set transform to none */
+  transition: opacity .6s calc(var(--i) * 100ms + 350ms), transform .8s var(--pop) calc(var(--i) * 100ms + 350ms); /* Set staggered reveal transition */
+} /* Close CSS rule or block */
+
+.hc-head { /* Style rules for '.hc-head' */
+  display: flex; /* Set display to flex */
+  gap: 14px; /* Set gap to 14px */
+  align-items: center; /* Set align-items to center */
+  margin-bottom: 10px; /* Set margin-bottom to 10px */
+} /* Close CSS rule or block */
+
+.hc-head img { /* Style rules for '.hc-head img' */
+  width: 66px; /* Set width to 66px */
+  height: 66px; /* Set height to 66px */
+  border-radius: 50%; /* Set border-radius to 50% */
+  object-fit: cover; /* Set object-fit to cover */
+  flex: none; /* Set flex to none */
+  border: 3px solid var(--pill-bg, #ebd3d8); /* Set border to 3px solid var(--pill-bg, #ebd3d8) */
+} /* Close CSS rule or block */
+
+.hc-head.sq img { /* Style rules for '.hc-head.sq img' */
+  border-radius: 14px; /* Set border-radius to 14px */
+} /* Close CSS rule or block */
+
+.hc-head h4 { /* Style rules for '.hc-head h4' */
+  margin: 2px 0 0; /* Set margin to 2px 0 0 */
+  font-size: 18px; /* Set font-size to 18px */
+  line-height: 1.25; /* Set line-height to 1.25 */
+} /* Close CSS rule or block */
+
+.hc-about { /* Style rules for '.hc-about' */
+  margin: 0 0 6px; /* Set margin to 0 0 6px */
+} /* Close CSS rule or block */
+
+#hoverCard dl { /* Style rules for '#hoverCard dl' */
+  display: grid; /* Set display to grid */
+  grid-template-columns: auto 1fr; /* Set grid-template-columns to auto 1fr */
+  gap: 4px 14px; /* Set gap to 4px 14px */
+  margin: 8px 0; /* Set margin to 8px 0 */
+} /* Close CSS rule or block */
+
+#hoverCard dt { /* Style rules for '#hoverCard dt' */
+  font-weight: 700; /* Set font-weight to 700 */
+  color: var(--maroon, #7c2d41); /* Set color to var(--maroon, #7c2d41) */
+} /* Close CSS rule or block */
+
+#hoverCard dd { /* Style rules for '#hoverCard dd' */
+  margin: 0; /* Set margin to 0 */
+} /* Close CSS rule or block */
+
+.hc-btn { /* Style rules for '.hc-btn' */
+  margin-top: 14px; /* Set margin-top to 14px */
+  width: 100%; /* Set width to 100% */
+  padding: 11px; /* Set padding to 11px */
+  border: 0; /* Set border to 0 */
+  border-radius: 10px; /* Set border-radius to 10px */
+  background: var(--maroon, #7c2d41); /* Set background to var(--maroon, #7c2d41) */
+  color: #fff; /* Set color to #fff */
+  font: inherit; /* Set font to inherit */
+  font-weight: 700; /* Set font-weight to 700 */
+  cursor: pointer; /* Set cursor to pointer */
+  transition: background .2s; /* Set transition to background .2s */
+} /* Close CSS rule or block */
+
+.hc-btn:hover { /* Style rules for '.hc-btn:hover' */
+  background: var(--maroon-hover, #632132); /* Set background to var(--maroon-hover, #632132) */
+} /* Close CSS rule or block */
+
+.col-wrap { /* Style rules for '.col-wrap' */
+  min-width: 0; /* Set min-width to 0 */
+} /* Close CSS rule or block */
+
+@media (prefers-reduced-motion: reduce) { /* Accessibility media query: @media (prefers-reduced-motion: reduce) */
+  #hoverCard.morph, /* Selector continuation: #hoverCard.morph */
+  #hoverCard::before, /* Selector continuation: #hoverCard::before */
+  .hc-in > * { /* Style rules for '.hc-in > *' */
+    transition: none !important; /* Set transition to none !important */
+  } /* Close CSS rule or block */
+} /* Close CSS rule or block */
+
+/* Backdrop overlay and pinned state */
+#hcBackdrop { /* Style rules for '#hcBackdrop' */
+  position: fixed; /* Set position to fixed */
+  inset: 0; /* Set inset to 0 */
+  z-index: 199; /* Set z-index to 199 */
+  background: rgba(24, 32, 44, .5); /* Set background to rgba(24, 32, 44, .5) */
+  backdrop-filter: blur(3px); /* Set backdrop-filter to blur(3px) */
+  opacity: 0; /* Set opacity to 0 */
+  pointer-events: none; /* Set pointer-events to none */
+  transition: opacity .8s; /* Set transition to opacity .8s */
+} /* Close CSS rule or block */
+
+#hcBackdrop.on { /* Style rules for '#hcBackdrop.on' */
+  opacity: 1; /* Set opacity to 1 */
+  pointer-events: auto; /* Set pointer-events to auto */
+} /* Close CSS rule or block */
+
+#hoverCard.pinned.open { /* Style rules for '#hoverCard.pinned.open' */
+  box-shadow: 0 40px 100px rgba(0, 0, 0, .5), 0 0 0 5px rgba(124, 45, 65, .2); /* Set box-shadow for pinned open state */
+} /* Close CSS rule or block */

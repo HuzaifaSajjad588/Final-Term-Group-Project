@@ -3,336 +3,336 @@
    ========================================================= */
 
 /* Hover card kicker label */
-.hc-kicker { /* Style rules for '.hc-kicker' */
-  font-size: 10.5px; /* Set font-size to 10.5px */
-  letter-spacing: .14em; /* Set letter-spacing to .14em */
-  font-weight: 700; /* Set font-weight to 700 */
-  color: var(--maroon, #7c2d41); /* Set color to var(--maroon, #7c2d41) */
-} /* Close CSS rule or block */
+.hc-kicker { /* Starts styling for .hc-kicker */
+  font-size: 10.5px; /* Sets how big the text is */
+  letter-spacing: .14em; /* Adds extra space between letters */
+  font-weight: 700; /* Sets how bold the text is */
+  color: var(--maroon, #7c2d41); /* Sets the text color */
+} /* End of this style block */
 
 /* Hover card section subheading */
-.hc-h { /* Style rules for '.hc-h' */
-  margin: 10px 0 5px; /* Set margin to 10px 0 5px */
-  font-size: 11px; /* Set font-size to 11px */
-  letter-spacing: .1em; /* Set letter-spacing to .1em */
-  font-weight: 700; /* Set font-weight to 700 */
-  text-transform: uppercase; /* Set text-transform to uppercase */
-  opacity: .7; /* Set opacity to .7 */
-} /* Close CSS rule or block */
+.hc-h { /* Starts styling for .hc-h */
+  margin: 10px 0 5px; /* Adds outer spacing around the outside of the element */
+  font-size: 11px; /* Sets how big the text is */
+  letter-spacing: .1em; /* Adds extra space between letters */
+  font-weight: 700; /* Sets how bold the text is */
+  text-transform: uppercase; /* Changes text to uppercase/lowercase */
+  opacity: .7; /* Controls transparency (0 is invisible, 1 is solid) */
+} /* End of this style block */
 
 /* Hover card tag chip */
-.hc-chip { /* Style rules for '.hc-chip' */
-  display: inline-block; /* Set display to inline-block */
-  margin: 0 5px 5px 0; /* Set margin to 0 5px 5px 0 */
-  padding: 3px 9px; /* Set padding to 3px 9px */
-  border-radius: 999px; /* Set border-radius to 999px */
-  background: var(--pill-bg, #ebd3d8); /* Set background to var(--pill-bg, #ebd3d8) */
-  color: var(--pill-text, #632132); /* Set color to var(--pill-text, #632132) */
-  font-size: 11.5px; /* Set font-size to 11.5px */
-  font-weight: 600; /* Set font-weight to 600 */
-} /* Close CSS rule or block */
+.hc-chip { /* Starts styling for .hc-chip */
+  display: inline-block; /* Sets how this element is laid out on the page */
+  margin: 0 5px 5px 0; /* Adds outer spacing around the outside of the element */
+  padding: 3px 9px; /* Adds inner spacing inside the element's border */
+  border-radius: 999px; /* Rounds the corners of the box */
+  background: var(--pill-bg, #ebd3d8); /* Sets the background color or gradient */
+  color: var(--pill-text, #632132); /* Sets the text color */
+  font-size: 11.5px; /* Sets how big the text is */
+  font-weight: 600; /* Sets how bold the text is */
+} /* End of this style block */
 
 /* Interactive hover trigger element */
-.has-hover { /* Style rules for '.has-hover' */
-  cursor: pointer; /* Set cursor to pointer */
-  outline-offset: 4px; /* Set outline-offset to 4px */
-} /* Close CSS rule or block */
+.has-hover { /* Starts styling for .has-hover */
+  cursor: pointer; /* Changes the mouse pointer icon on hover (e.g. hand pointer) */
+  outline-offset: 4px; /* Sets 'outline-offset' to 4px */
+} /* End of this style block */
 
-.has-hover:focus-visible { /* Style rules for '.has-hover:focus-visible' */
-  outline: 2px solid var(--maroon, #7c2d41); /* Set outline to 2px solid var(--maroon, #7c2d41) */
-} /* Close CSS rule or block */
+.has-hover:focus-visible { /* Starts styling for .has-hover:focus-visible */
+  outline: 2px solid var(--maroon, #7c2d41); /* Draws an accessibility focus ring around the element */
+} /* End of this style block */
 
 /* Filter and search toolbar */
-.tool-bar { /* Style rules for '.tool-bar' */
-  display: flex; /* Set display to flex */
-  flex-wrap: wrap; /* Set flex-wrap to wrap */
-  gap: 10px; /* Set gap to 10px */
-  align-items: center; /* Set align-items to center */
-  margin: 0 0 22px; /* Set margin to 0 0 22px */
-} /* Close CSS rule or block */
+.tool-bar { /* Starts styling for .tool-bar */
+  display: flex; /* Sets how this element is laid out on the page */
+  flex-wrap: wrap; /* Allows items to wrap onto the next line on small screens */
+  gap: 10px; /* Adds space between grid or flex items */
+  align-items: center; /* Aligns items vertically inside a flex/grid container */
+  margin: 0 0 22px; /* Adds outer spacing around the outside of the element */
+} /* End of this style block */
 
-.tool-bar input, /* Selector continuation: .tool-bar input */
-.tool-bar select, /* Selector continuation: .tool-bar select */
-.faq-search { /* Style rules for '.faq-search' */
-  padding: 11px 14px; /* Set padding to 11px 14px */
-  border: 1px solid var(--featured-border, #cfa8b0); /* Set border to 1px solid var(--featured-border, #cfa8b0) */
-  border-radius: 10px; /* Set border-radius to 10px */
-  background: var(--surface, #fff); /* Set background to var(--surface, #fff) */
-  font: inherit; /* Set font to inherit */
-  min-width: 200px; /* Set min-width to 200px */
-} /* Close CSS rule or block */
+.tool-bar input, /* Also applies these styles to the next selector */
+.tool-bar select, /* Also applies these styles to the next selector */
+.faq-search { /* Starts styling for .faq-search */
+  padding: 11px 14px; /* Adds inner spacing inside the element's border */
+  border: 1px solid var(--featured-border, #cfa8b0); /* Draws a border line around the element */
+  border-radius: 10px; /* Rounds the corners of the box */
+  background: var(--surface, #fff); /* Sets the background color or gradient */
+  font: inherit; /* Shortcut to set font weight, size, and family */
+  min-width: 200px; /* Prevents the element from shrinking narrower than this */
+} /* End of this style block */
 
-.tool-bar input[type=search] { /* Style rules for '.tool-bar input[type=search]' */
-  flex: 1 1 260px; /* Set flex to 1 1 260px */
-} /* Close CSS rule or block */
+.tool-bar input[type=search] { /* Starts styling for .tool-bar input[type=search] */
+  flex: 1 1 260px; /* Controls how a flex item grows or shrinks */
+} /* End of this style block */
 
-.tool-count { /* Style rules for '.tool-count' */
-  font-size: 12.5px; /* Set font-size to 12.5px */
-  opacity: .7; /* Set opacity to .7 */
-} /* Close CSS rule or block */
+.tool-count { /* Starts styling for .tool-count */
+  font-size: 12.5px; /* Sets how big the text is */
+  opacity: .7; /* Controls transparency (0 is invisible, 1 is solid) */
+} /* End of this style block */
 
-.faq-search { /* Style rules for '.faq-search' */
-  width: 100%; /* Set width to 100% */
-  margin-bottom: 14px; /* Set margin-bottom to 14px */
-  box-sizing: border-box; /* Set box-sizing to border-box */
-} /* Close CSS rule or block */
+.faq-search { /* Starts styling for .faq-search */
+  width: 100%; /* Sets the width of the element */
+  margin-bottom: 14px; /* Adds outer spacing below the element */
+  box-sizing: border-box; /* Includes padding and border inside the element's width/height */
+} /* End of this style block */
 
 /* Inquiry tracking bar */
-.track { /* Style rules for '.track' */
-  display: flex; /* Set display to flex */
-  gap: 8px; /* Set gap to 8px */
-  flex: 1 1 100%; /* Set flex to 1 1 100% */
-} /* Close CSS rule or block */
+.track { /* Starts styling for .track */
+  display: flex; /* Sets how this element is laid out on the page */
+  gap: 8px; /* Adds space between grid or flex items */
+  flex: 1 1 100%; /* Controls how a flex item grows or shrinks */
+} /* End of this style block */
 
-.track input { /* Style rules for '.track input' */
-  flex: 1; /* Set flex to 1 */
-} /* Close CSS rule or block */
+.track input { /* Starts styling for .track input */
+  flex: 1; /* Controls how a flex item grows or shrinks */
+} /* End of this style block */
 
-.inq-tools .button { /* Style rules for '.inq-tools .button' */
-  padding: 10px 16px; /* Set padding to 10px 16px */
-} /* Close CSS rule or block */
+.inq-tools .button { /* Starts styling for .inq-tools .button */
+  padding: 10px 16px; /* Adds inner spacing inside the element's border */
+} /* End of this style block */
 
-.nav-links a.spy:not(.nav-cta) { /* Style rules for '.nav-links a.spy:not(.nav-cta)' */
-  color: var(--maroon, #7c2d41); /* Set color to var(--maroon, #7c2d41) */
-  font-weight: 700; /* Set font-weight to 700 */
-} /* Close CSS rule or block */
+.nav-links a.spy:not(.nav-cta) { /* Starts styling for .nav-links a.spy:not(.nav-cta) */
+  color: var(--maroon, #7c2d41); /* Sets the text color */
+  font-weight: 700; /* Sets how bold the text is */
+} /* End of this style block */
 
 /* Labs & Vision/Mission grids */
-.lab-grid { /* Style rules for '.lab-grid' */
-  display: grid; /* Set display to grid */
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); /* Set grid-template-columns to repeat(auto-fit, minmax(230px, 1fr)) */
-  gap: 18px; /* Set gap to 18px */
-} /* Close CSS rule or block */
+.lab-grid { /* Starts styling for .lab-grid */
+  display: grid; /* Sets how this element is laid out on the page */
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); /* Defines the columns in a CSS Grid layout */
+  gap: 18px; /* Adds space between grid or flex items */
+} /* End of this style block */
 
-.lab-card { /* Style rules for '.lab-card' */
-  background: var(--surface, #fff); /* Set background to var(--surface, #fff) */
-  border: 1px solid var(--featured-border, #cfa8b0); /* Set border to 1px solid var(--featured-border, #cfa8b0) */
-  border-radius: 16px; /* Set border-radius to 16px */
-  padding: 22px; /* Set padding to 22px */
-  transition: transform .25s, box-shadow .25s; /* Set transition to transform .25s, box-shadow .25s */
-} /* Close CSS rule or block */
+.lab-card { /* Starts styling for .lab-card */
+  background: var(--surface, #fff); /* Sets the background color or gradient */
+  border: 1px solid var(--featured-border, #cfa8b0); /* Draws a border line around the element */
+  border-radius: 16px; /* Rounds the corners of the box */
+  padding: 22px; /* Adds inner spacing inside the element's border */
+  transition: transform .25s, box-shadow .25s; /* Makes style changes animate smoothly instead of snapping */
+} /* End of this style block */
 
-.lab-card:hover { /* Style rules for '.lab-card:hover' */
-  transform: translateY(-6px); /* Set transform to translateY(-6px) */
-  box-shadow: 0 18px 40px rgba(124, 45, 65, .15); /* Set box-shadow to 0 18px 40px rgba(124, 45, 65, .15) */
-} /* Close CSS rule or block */
+.lab-card:hover { /* Starts styling for .lab-card:hover */
+  transform: translateY(-6px); /* Moves, scales, or rotates the element */
+  box-shadow: 0 18px 40px rgba(124, 45, 65, .15); /* Adds a soft drop shadow around the box */
+} /* End of this style block */
 
-.lab-card .ico { /* Style rules for '.lab-card .ico' */
-  font-size: 28px; /* Set font-size to 28px */
-} /* Close CSS rule or block */
+.lab-card .ico { /* Starts styling for .lab-card .ico */
+  font-size: 28px; /* Sets how big the text is */
+} /* End of this style block */
 
-.lab-card h3 { /* Style rules for '.lab-card h3' */
-  margin: 10px 0 6px; /* Set margin to 10px 0 6px */
-} /* Close CSS rule or block */
+.lab-card h3 { /* Starts styling for .lab-card h3 */
+  margin: 10px 0 6px; /* Adds outer spacing around the outside of the element */
+} /* End of this style block */
 
-.lab-card p { /* Style rules for '.lab-card p' */
-  margin: 0; /* Set margin to 0 */
-  font-size: 14px; /* Set font-size to 14px */
-  opacity: .8; /* Set opacity to .8 */
-} /* Close CSS rule or block */
+.lab-card p { /* Starts styling for .lab-card p */
+  margin: 0; /* Adds outer spacing around the outside of the element */
+  font-size: 14px; /* Sets how big the text is */
+  opacity: .8; /* Controls transparency (0 is invisible, 1 is solid) */
+} /* End of this style block */
 
-.vm-grid { /* Style rules for '.vm-grid' */
-  display: grid; /* Set display to grid */
-  grid-template-columns: 1fr 1fr; /* Set grid-template-columns to 1fr 1fr */
-  gap: 18px; /* Set gap to 18px */
-  margin-top: 30px; /* Set margin-top to 30px */
-} /* Close CSS rule or block */
+.vm-grid { /* Starts styling for .vm-grid */
+  display: grid; /* Sets how this element is laid out on the page */
+  grid-template-columns: 1fr 1fr; /* Defines the columns in a CSS Grid layout */
+  gap: 18px; /* Adds space between grid or flex items */
+  margin-top: 30px; /* Adds outer spacing above the element */
+} /* End of this style block */
 
-.vm-grid div { /* Style rules for '.vm-grid div' */
-  padding: 22px; /* Set padding to 22px */
-  border-left: 4px solid var(--maroon, #7c2d41); /* Set border-left to 4px solid var(--maroon, #7c2d41) */
-  background: var(--surface, #fff); /* Set background to var(--surface, #fff) */
-  border-radius: 0 14px 14px 0; /* Set border-radius to 0 14px 14px 0 */
-} /* Close CSS rule or block */
+.vm-grid div { /* Starts styling for .vm-grid div */
+  padding: 22px; /* Adds inner spacing inside the element's border */
+  border-left: 4px solid var(--maroon, #7c2d41); /* Draws a border line on the left edge */
+  background: var(--surface, #fff); /* Sets the background color or gradient */
+  border-radius: 0 14px 14px 0; /* Rounds the corners of the box */
+} /* End of this style block */
 
-.vm-grid h4 { /* Style rules for '.vm-grid h4' */
-  margin: 0 0 6px; /* Set margin to 0 0 6px */
-  color: var(--maroon, #7c2d41); /* Set color to var(--maroon, #7c2d41) */
-  letter-spacing: .08em; /* Set letter-spacing to .08em */
-} /* Close CSS rule or block */
+.vm-grid h4 { /* Starts styling for .vm-grid h4 */
+  margin: 0 0 6px; /* Adds outer spacing around the outside of the element */
+  color: var(--maroon, #7c2d41); /* Sets the text color */
+  letter-spacing: .08em; /* Adds extra space between letters */
+} /* End of this style block */
 
-.vm-grid p { /* Style rules for '.vm-grid p' */
-  margin: 0; /* Set margin to 0 */
-} /* Close CSS rule or block */
+.vm-grid p { /* Starts styling for .vm-grid p */
+  margin: 0; /* Adds outer spacing around the outside of the element */
+} /* End of this style block */
 
 /* Responsive & reduced motion overrides */
-@media (max-width: 760px) { /* Responsive media query: @media (max-width: 760px) */
-  .deadline-box, /* Selector continuation: .deadline-box */
-  .vm-grid { /* Style rules for '.vm-grid' */
-    grid-template-columns: 1fr; /* Set grid-template-columns to 1fr */
-  } /* Close CSS rule or block */
+@media (max-width: 760px) { /* Adjusts layout for smaller or larger screen sizes */
+  .deadline-box, /* Also applies these styles to the next selector */
+  .vm-grid { /* Starts styling for .vm-grid */
+    grid-template-columns: 1fr; /* Defines the columns in a CSS Grid layout */
+  } /* End of this style block */
 
-  #countdown { /* Style rules for '#countdown' */
-    flex-wrap: wrap; /* Set flex-wrap to wrap */
-  } /* Close CSS rule or block */
+  #countdown { /* Starts styling for #countdown */
+    flex-wrap: wrap; /* Allows items to wrap onto the next line on small screens */
+  } /* End of this style block */
 
-  .notice { /* Style rules for '.notice' */
-    grid-template-columns: 56px 1fr; /* Set grid-template-columns to 56px 1fr */
-  } /* Close CSS rule or block */
-} /* Close CSS rule or block */
+  .notice { /* Starts styling for .notice */
+    grid-template-columns: 56px 1fr; /* Defines the columns in a CSS Grid layout */
+  } /* End of this style block */
+} /* End of this style block */
 
-@media (prefers-reduced-motion: reduce) { /* Accessibility media query: @media (prefers-reduced-motion: reduce) */
-  .notice, /* Selector continuation: .notice */
-  .lab-card { /* Style rules for '.lab-card' */
-    transition: none; /* Set transition to none */
-  } /* Close CSS rule or block */
-} /* Close CSS rule or block */
+@media (prefers-reduced-motion: reduce) { /* Respects users who prefer less motion/animation */
+  .notice, /* Also applies these styles to the next selector */
+  .lab-card { /* Starts styling for .lab-card */
+    transition: none; /* Makes style changes animate smoothly instead of snapping */
+  } /* End of this style block */
+} /* End of this style block */
 
 /* Morphing detail panel */
-#hoverCard { /* Style rules for '#hoverCard' */
-  --pop: cubic-bezier(.3, 1.22, .4, 1); /* Define CSS custom property --pop = cubic-bezier(.3, 1.22, .4, 1) */
-  position: fixed; /* Set position to fixed */
-  z-index: 200; /* Set z-index to 200 */
-  left: 0; /* Set left to 0 */
-  top: 0; /* Set top to 0 */
-  box-sizing: border-box; /* Set box-sizing to border-box */
-  background: var(--surface, #fff); /* Set background to var(--surface, #fff) */
-  color: var(--slate-mid, #232c3b); /* Set color to var(--slate-mid, #232c3b) */
-  border: 1px solid var(--featured-border, #cfa8b0); /* Set border to 1px solid var(--featured-border, #cfa8b0) */
-  border-radius: var(--r, 16px); /* Set border-radius to var(--r, 16px) */
-  overflow: hidden; /* Set overflow to hidden */
-  font-size: 13.5px; /* Set font-size to 13.5px */
-  line-height: 1.5; /* Set line-height to 1.5 */
-  box-shadow: 0 0 0 rgba(24, 32, 44, 0); /* Set box-shadow to 0 0 0 rgba(24, 32, 44, 0) */
-  will-change: left, top, width, height; /* Set will-change to left, top, width, height */
-} /* Close CSS rule or block */
+#hoverCard { /* Starts styling for #hoverCard */
+  --pop: cubic-bezier(.3, 1.22, .4, 1); /* Saves reusable color/value '--pop' as cubic-bezier(.3, 1.22, .4, 1) */
+  position: fixed; /* Sets how this element is positioned (fixed, sticky, absolute, etc.) */
+  z-index: 200; /* Controls stacking order (higher numbers appear in front) */
+  left: 0; /* Distance from the left edge */
+  top: 0; /* Distance from the top edge */
+  box-sizing: border-box; /* Includes padding and border inside the element's width/height */
+  background: var(--surface, #fff); /* Sets the background color or gradient */
+  color: var(--slate-mid, #232c3b); /* Sets the text color */
+  border: 1px solid var(--featured-border, #cfa8b0); /* Draws a border line around the element */
+  border-radius: var(--r, 16px); /* Rounds the corners of the box */
+  overflow: hidden; /* Controls what happens if content is larger than the box */
+  font-size: 13.5px; /* Sets how big the text is */
+  line-height: 1.5; /* Sets the vertical space between lines of text */
+  box-shadow: 0 0 0 rgba(24, 32, 44, 0); /* Adds a soft drop shadow around the box */
+  will-change: left, top, width, height; /* Hints the browser to optimize animation performance */
+} /* End of this style block */
 
-#hoverCard[hidden] { /* Style rules for '#hoverCard[hidden]' */
-  display: none; /* Set display to none */
-} /* Close CSS rule or block */
+#hoverCard[hidden] { /* Starts styling for #hoverCard[hidden] */
+  display: none; /* Sets how this element is laid out on the page */
+} /* End of this style block */
 
-#hoverCard.morph { /* Style rules for '#hoverCard.morph' */
-  transition: left .95s var(--pop), top .95s var(--pop), width .95s var(--pop), height .95s var(--pop), border-radius .95s, box-shadow .8s; /* Set transition for morphing geometry */
-} /* Close CSS rule or block */
+#hoverCard.morph { /* Starts styling for #hoverCard.morph */
+  transition: left .95s var(--pop), top .95s var(--pop), width .95s var(--pop), height .95s var(--pop), border-radius .95s, box-shadow .8s; /* Makes style changes animate smoothly instead of snapping */
+} /* End of this style block */
 
-#hoverCard.open { /* Style rules for '#hoverCard.open' */
-  box-shadow: 0 34px 80px rgba(24, 32, 44, .38), 0 0 0 4px rgba(124, 45, 65, .14); /* Set box-shadow for open state */
-} /* Close CSS rule or block */
+#hoverCard.open { /* Starts styling for #hoverCard.open */
+  box-shadow: 0 34px 80px rgba(24, 32, 44, .38), 0 0 0 4px rgba(124, 45, 65, .14); /* Adds a soft drop shadow around the box */
+} /* End of this style block */
 
-#hoverCard::before { /* Style rules for '#hoverCard::before' */
-  content: ""; /* Set content to "" */
-  position: absolute; /* Set position to absolute */
-  inset: 0 0 auto; /* Set inset to 0 0 auto */
-  height: 4px; /* Set height to 4px */
-  background: linear-gradient(90deg, var(--maroon, #7c2d41), var(--maroon-soft, #9e475c)); /* Set background to linear gradient */
-  transform: scaleX(0); /* Set transform to scaleX(0) */
-  transform-origin: left; /* Set transform-origin to left */
-  transition: transform .9s .2s; /* Set transition to transform .9s .2s */
-} /* Close CSS rule or block */
+#hoverCard::before { /* Starts styling for #hoverCard::before */
+  content: ""; /* Sets 'content' to "" */
+  position: absolute; /* Sets how this element is positioned (fixed, sticky, absolute, etc.) */
+  inset: 0 0 auto; /* Shortcut to set top, right, bottom, and left distances at once */
+  height: 4px; /* Sets the height of the element */
+  background: linear-gradient(90deg, var(--maroon, #7c2d41), var(--maroon-soft, #9e475c)); /* Sets the background color or gradient */
+  transform: scaleX(0); /* Moves, scales, or rotates the element */
+  transform-origin: left; /* Sets 'transform-origin' to left */
+  transition: transform .9s .2s; /* Makes style changes animate smoothly instead of snapping */
+} /* End of this style block */
 
-#hoverCard.open::before { /* Style rules for '#hoverCard.open::before' */
-  transform: scaleX(1); /* Set transform to scaleX(1) */
-} /* Close CSS rule or block */
+#hoverCard.open::before { /* Starts styling for #hoverCard.open::before */
+  transform: scaleX(1); /* Moves, scales, or rotates the element */
+} /* End of this style block */
 
-.hc-in { /* Style rules for '.hc-in' */
-  padding: 22px 24px; /* Set padding to 22px 24px */
-} /* Close CSS rule or block */
+.hc-in { /* Starts styling for .hc-in */
+  padding: 22px 24px; /* Adds inner spacing inside the element's border */
+} /* End of this style block */
 
 .hc-in > * { /* Style rules for '.hc-in > *' */
-  opacity: 0; /* Set opacity to 0 */
-  transform: translateY(14px); /* Set transform to translateY(14px) */
-  transition: opacity .2s; /* Set transition to opacity .2s */
-} /* Close CSS rule or block */
+  opacity: 0; /* Controls transparency (0 is invisible, 1 is solid) */
+  transform: translateY(14px); /* Moves, scales, or rotates the element */
+  transition: opacity .2s; /* Makes style changes animate smoothly instead of snapping */
+} /* End of this style block */
 
 #hoverCard.open .hc-in > * { /* Style rules for '#hoverCard.open .hc-in > *' */
-  opacity: 1; /* Set opacity to 1 */
-  transform: none; /* Set transform to none */
-  transition: opacity .6s calc(var(--i) * 100ms + 350ms), transform .8s var(--pop) calc(var(--i) * 100ms + 350ms); /* Set staggered reveal transition */
-} /* Close CSS rule or block */
+  opacity: 1; /* Controls transparency (0 is invisible, 1 is solid) */
+  transform: none; /* Moves, scales, or rotates the element */
+  transition: opacity .6s calc(var(--i) * 100ms + 350ms), transform .8s var(--pop) calc(var(--i) * 100ms + 350ms); /* Makes style changes animate smoothly instead of snapping */
+} /* End of this style block */
 
-.hc-head { /* Style rules for '.hc-head' */
-  display: flex; /* Set display to flex */
-  gap: 14px; /* Set gap to 14px */
-  align-items: center; /* Set align-items to center */
-  margin-bottom: 10px; /* Set margin-bottom to 10px */
-} /* Close CSS rule or block */
+.hc-head { /* Starts styling for .hc-head */
+  display: flex; /* Sets how this element is laid out on the page */
+  gap: 14px; /* Adds space between grid or flex items */
+  align-items: center; /* Aligns items vertically inside a flex/grid container */
+  margin-bottom: 10px; /* Adds outer spacing below the element */
+} /* End of this style block */
 
-.hc-head img { /* Style rules for '.hc-head img' */
-  width: 66px; /* Set width to 66px */
-  height: 66px; /* Set height to 66px */
-  border-radius: 50%; /* Set border-radius to 50% */
-  object-fit: cover; /* Set object-fit to cover */
-  flex: none; /* Set flex to none */
-  border: 3px solid var(--pill-bg, #ebd3d8); /* Set border to 3px solid var(--pill-bg, #ebd3d8) */
-} /* Close CSS rule or block */
+.hc-head img { /* Starts styling for .hc-head img */
+  width: 66px; /* Sets the width of the element */
+  height: 66px; /* Sets the height of the element */
+  border-radius: 50%; /* Rounds the corners of the box */
+  object-fit: cover; /* Crops/scales images cleanly without stretching them */
+  flex: none; /* Controls how a flex item grows or shrinks */
+  border: 3px solid var(--pill-bg, #ebd3d8); /* Draws a border line around the element */
+} /* End of this style block */
 
-.hc-head.sq img { /* Style rules for '.hc-head.sq img' */
-  border-radius: 14px; /* Set border-radius to 14px */
-} /* Close CSS rule or block */
+.hc-head.sq img { /* Starts styling for .hc-head.sq img */
+  border-radius: 14px; /* Rounds the corners of the box */
+} /* End of this style block */
 
-.hc-head h4 { /* Style rules for '.hc-head h4' */
-  margin: 2px 0 0; /* Set margin to 2px 0 0 */
-  font-size: 18px; /* Set font-size to 18px */
-  line-height: 1.25; /* Set line-height to 1.25 */
-} /* Close CSS rule or block */
+.hc-head h4 { /* Starts styling for .hc-head h4 */
+  margin: 2px 0 0; /* Adds outer spacing around the outside of the element */
+  font-size: 18px; /* Sets how big the text is */
+  line-height: 1.25; /* Sets the vertical space between lines of text */
+} /* End of this style block */
 
-.hc-about { /* Style rules for '.hc-about' */
-  margin: 0 0 6px; /* Set margin to 0 0 6px */
-} /* Close CSS rule or block */
+.hc-about { /* Starts styling for .hc-about */
+  margin: 0 0 6px; /* Adds outer spacing around the outside of the element */
+} /* End of this style block */
 
-#hoverCard dl { /* Style rules for '#hoverCard dl' */
-  display: grid; /* Set display to grid */
-  grid-template-columns: auto 1fr; /* Set grid-template-columns to auto 1fr */
-  gap: 4px 14px; /* Set gap to 4px 14px */
-  margin: 8px 0; /* Set margin to 8px 0 */
-} /* Close CSS rule or block */
+#hoverCard dl { /* Starts styling for #hoverCard dl */
+  display: grid; /* Sets how this element is laid out on the page */
+  grid-template-columns: auto 1fr; /* Defines the columns in a CSS Grid layout */
+  gap: 4px 14px; /* Adds space between grid or flex items */
+  margin: 8px 0; /* Adds outer spacing around the outside of the element */
+} /* End of this style block */
 
-#hoverCard dt { /* Style rules for '#hoverCard dt' */
-  font-weight: 700; /* Set font-weight to 700 */
-  color: var(--maroon, #7c2d41); /* Set color to var(--maroon, #7c2d41) */
-} /* Close CSS rule or block */
+#hoverCard dt { /* Starts styling for #hoverCard dt */
+  font-weight: 700; /* Sets how bold the text is */
+  color: var(--maroon, #7c2d41); /* Sets the text color */
+} /* End of this style block */
 
-#hoverCard dd { /* Style rules for '#hoverCard dd' */
-  margin: 0; /* Set margin to 0 */
-} /* Close CSS rule or block */
+#hoverCard dd { /* Starts styling for #hoverCard dd */
+  margin: 0; /* Adds outer spacing around the outside of the element */
+} /* End of this style block */
 
-.hc-btn { /* Style rules for '.hc-btn' */
-  margin-top: 14px; /* Set margin-top to 14px */
-  width: 100%; /* Set width to 100% */
-  padding: 11px; /* Set padding to 11px */
-  border: 0; /* Set border to 0 */
-  border-radius: 10px; /* Set border-radius to 10px */
-  background: var(--maroon, #7c2d41); /* Set background to var(--maroon, #7c2d41) */
-  color: #fff; /* Set color to #fff */
-  font: inherit; /* Set font to inherit */
-  font-weight: 700; /* Set font-weight to 700 */
-  cursor: pointer; /* Set cursor to pointer */
-  transition: background .2s; /* Set transition to background .2s */
-} /* Close CSS rule or block */
+.hc-btn { /* Starts styling for .hc-btn */
+  margin-top: 14px; /* Adds outer spacing above the element */
+  width: 100%; /* Sets the width of the element */
+  padding: 11px; /* Adds inner spacing inside the element's border */
+  border: 0; /* Draws a border line around the element */
+  border-radius: 10px; /* Rounds the corners of the box */
+  background: var(--maroon, #7c2d41); /* Sets the background color or gradient */
+  color: #fff; /* Sets the text color */
+  font: inherit; /* Shortcut to set font weight, size, and family */
+  font-weight: 700; /* Sets how bold the text is */
+  cursor: pointer; /* Changes the mouse pointer icon on hover (e.g. hand pointer) */
+  transition: background .2s; /* Makes style changes animate smoothly instead of snapping */
+} /* End of this style block */
 
-.hc-btn:hover { /* Style rules for '.hc-btn:hover' */
-  background: var(--maroon-hover, #632132); /* Set background to var(--maroon-hover, #632132) */
-} /* Close CSS rule or block */
+.hc-btn:hover { /* Starts styling for .hc-btn:hover */
+  background: var(--maroon-hover, #632132); /* Sets the background color or gradient */
+} /* End of this style block */
 
-.col-wrap { /* Style rules for '.col-wrap' */
-  min-width: 0; /* Set min-width to 0 */
-} /* Close CSS rule or block */
+.col-wrap { /* Starts styling for .col-wrap */
+  min-width: 0; /* Prevents the element from shrinking narrower than this */
+} /* End of this style block */
 
-@media (prefers-reduced-motion: reduce) { /* Accessibility media query: @media (prefers-reduced-motion: reduce) */
-  #hoverCard.morph, /* Selector continuation: #hoverCard.morph */
-  #hoverCard::before, /* Selector continuation: #hoverCard::before */
+@media (prefers-reduced-motion: reduce) { /* Respects users who prefer less motion/animation */
+  #hoverCard.morph, /* Also applies these styles to the next selector */
+  #hoverCard::before, /* Also applies these styles to the next selector */
   .hc-in > * { /* Style rules for '.hc-in > *' */
-    transition: none !important; /* Set transition to none !important */
-  } /* Close CSS rule or block */
-} /* Close CSS rule or block */
+    transition: none !important; /* Makes style changes animate smoothly instead of snapping */
+  } /* End of this style block */
+} /* End of this style block */
 
 /* Backdrop overlay and pinned state */
-#hcBackdrop { /* Style rules for '#hcBackdrop' */
-  position: fixed; /* Set position to fixed */
-  inset: 0; /* Set inset to 0 */
-  z-index: 199; /* Set z-index to 199 */
-  background: rgba(24, 32, 44, .5); /* Set background to rgba(24, 32, 44, .5) */
-  backdrop-filter: blur(3px); /* Set backdrop-filter to blur(3px) */
-  opacity: 0; /* Set opacity to 0 */
-  pointer-events: none; /* Set pointer-events to none */
-  transition: opacity .8s; /* Set transition to opacity .8s */
-} /* Close CSS rule or block */
+#hcBackdrop { /* Starts styling for #hcBackdrop */
+  position: fixed; /* Sets how this element is positioned (fixed, sticky, absolute, etc.) */
+  inset: 0; /* Shortcut to set top, right, bottom, and left distances at once */
+  z-index: 199; /* Controls stacking order (higher numbers appear in front) */
+  background: rgba(24, 32, 44, .5); /* Sets the background color or gradient */
+  backdrop-filter: blur(3px); /* Sets 'backdrop-filter' to blur(3px) */
+  opacity: 0; /* Controls transparency (0 is invisible, 1 is solid) */
+  pointer-events: none; /* Controls whether mouse clicks pass through this element */
+  transition: opacity .8s; /* Makes style changes animate smoothly instead of snapping */
+} /* End of this style block */
 
-#hcBackdrop.on { /* Style rules for '#hcBackdrop.on' */
-  opacity: 1; /* Set opacity to 1 */
-  pointer-events: auto; /* Set pointer-events to auto */
-} /* Close CSS rule or block */
+#hcBackdrop.on { /* Starts styling for #hcBackdrop.on */
+  opacity: 1; /* Controls transparency (0 is invisible, 1 is solid) */
+  pointer-events: auto; /* Controls whether mouse clicks pass through this element */
+} /* End of this style block */
 
-#hoverCard.pinned.open { /* Style rules for '#hoverCard.pinned.open' */
-  box-shadow: 0 40px 100px rgba(0, 0, 0, .5), 0 0 0 5px rgba(124, 45, 65, .2); /* Set box-shadow for pinned open state */
-} /* Close CSS rule or block */
+#hoverCard.pinned.open { /* Starts styling for #hoverCard.pinned.open */
+  box-shadow: 0 40px 100px rgba(0, 0, 0, .5), 0 0 0 5px rgba(124, 45, 65, .2); /* Adds a soft drop shadow around the box */
+} /* End of this style block */

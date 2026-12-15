@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Department of Creative Technology | Official Portal</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="fx.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Header & Navigation -->
+  <header class="header" id="home">
+    <nav class="navbar">
+      <a class="logo" href="#home">
+        <span class="logo-mark">CT</span>
+        <span>CREATIVE<br><b>TECHNOLOGY</b></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+
+      <div class="nav-right">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#faculty">Faculty</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#my-inquiries" class="hidden" id="myInquiriesNavLink">My Inquiries</a></li>
+          <li><a class="nav-cta" href="#admissions">Apply Now ↗</a></li>
+        </ul>
+
+        <div class="header-auth">
+          <button type="button" id="loginOpenBtn" class="auth-btn">Login</button>
+          <div id="userControls" class="user-controls hidden">
+            <span id="headerUserName" class="user-pill"></span>
+            <button type="button" id="logoutBtn" class="auth-btn auth-btn-outline">Logout</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow"><span></span> IDEAS MEET TECHNOLOGY</p>
+        <h1>Design the future.<br><em>Build what’s next.</em></h1>
+        <p class="hero-text">
+          Explore the space where creativity, digital media and technology come together.
+          Turn your curiosity into skills that shape tomorrow.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#programs">Explore programs <span>↗</span></a>
+          <a class="button button-ghost" href="#faculty">Meet our faculty <span>→</span></a>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-label="Abstract creative technology artwork">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="art-core">CREATE<br><span>+</span><br>INNOVATE</div>
+        <div class="art-tag tag-one">DESIGN</div>
+        <div class="art-tag tag-two">CODE</div>
+        <div class="art-dot"></div>
+      </div>
+    </section>
+
+    <!-- 01: About the Department -->
+    <section class="intro section-band band-alt">
+      <div class="section-wrap">
+        <div class="intro-grid">
+          <div>
+            <div class="section-label">01 — ABOUT THE DEPARTMENT</div>
+            <h2>Technology is the tool.<br><em>Imagination is the edge.</em></h2>
+          </div>
+          <div>
+            <p class="intro-desc">
+              Our department brings together creative thinking and practical technology. Students learn to solve
+              problems, communicate ideas and create meaningful digital experiences through hands-on learning
+              and collaboration.
+            </p>
+            <div class="stats">
+              <div><strong>03</strong><span>Academic programs</span></div>
+              <div><strong>04</strong><span>Faculty profiles</span></div>
+              <div><strong>01</strong><span>Creative community</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: Academic Programs -->
+    <section class="programs section-band" id="programs">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div>
+            <div class="section-label">02 — WHAT YOU CAN STUDY</div>
+            <h2>Find your <em>creative path.</em></h2>
+          </div>
+          <p>Build a strong foundation, then follow the direction that inspires you.</p>
+        </div>
+
+        <div class="program-grid">
+          <article tabindex="0" class="program-card">
+            <div class="card-top">
+              <span class="card-badge">01 · BSSE</span>
+              <span class="card-num">01</span>
+            </div>
+            <div class="program-thumb">
+              <img src="images/program-se.svg" alt="BS Software Engineering" loading="lazy" />
+            </div>
+            <h3>BS Software Engineering</h3>
+            <p>Designing, building, testing and maintaining modern software systems with clean architecture.</p>
+            <div class="tags">
+              <span>Programming</span>
+              <span>Databases</span>
+              <span>Testing</span>
+            </div>
+            <button type="button" class="ask-program-btn" data-program="BS Software Engineering">
+              Ask about this program ↗
+            </button>
+          <div class="card-reveal">
+              <h4>BS Software Engineering</h4>
+              <p>Learn to take software from an idea to a working, reliable product.</p>
+              <h5>What you'll learn</h5>
+              <ul><li>Programming and problem solving</li><li>Database design</li><li>Software testing and maintenance</li></ul>
+              <h5>Career paths</h5>
+              <p>Software developer, QA engineer, systems analyst</p>
+              <button type="button" class="ask-program-btn" data-program="BS Software Engineering">Ask about this program ↗</button>
+            </div>
+          </article>
+
+          <article tabindex="0" class="program-card featured">
+            <div class="card-top">
+              <span class="card-badge">02 · BSAI</span>
+              <span class="card-num">02</span>
+            </div>
+            <div class="program-thumb">
+              <img src="images/program-ai.svg" alt="BS Artificial Intelligence" loading="lazy" />
+            </div>
+            <h3>BS Artificial Intelligence</h3>
+            <p>Explore machine learning, computer vision, and intelligent systems that learn from data.</p>
+            <div class="tags">
+              <span>Machine Learning</span>
+              <span>Vision</span>
+              <span>AI</span>
+            </div>
+            <button type="button" class="ask-program-btn" data-program="BS Artificial Intelligence">
+              Ask about this program ↗
+            </button>
+          <div class="card-reveal">
+              <h4>BS Artificial Intelligence</h4>
+              <p>Learn how machines find patterns in data and make decisions.</p>
+              <h5>What you'll learn</h5>
+              <ul><li>Machine learning</li><li>Computer vision</li><li>Intelligent systems</li></ul>
+              <h5>Career paths</h5>
+              <p>AI engineer, machine learning developer, data analyst</p>
+              <button type="button" class="ask-program-btn" data-program="BS Artificial Intelligence">Ask about this program ↗</button>
+            </div>
+          </article>
+
+          <article tabindex="0" class="program-card">
+            <div class="card-top">
+              <span class="card-badge">03 · BSGM</span>
+              <span class="card-num">03</span>
+            </div>
+            <div class="program-thumb">
+              <img src="images/program-gaming.svg" alt="BS Gaming and Multimedia" loading="lazy" />
+            </div>
+            <h3>BS Gaming &amp; Multimedia</h3>
+            <p>Connect design and interactive technology to build games, graphics, animation and UI/UX.</p>
+            <div class="tags">
+              <span>Game Design</span>
+              <span>Graphics</span>
+              <span>UI/UX</span>
+            </div>
+            <button type="button" class="ask-program-btn" data-program="BS Gaming and Multimedia">
+              Ask about this program ↗
+            </button>
+          <div class="card-reveal">
+              <h4>BS Gaming &amp; Multimedia</h4>
+              <p>Learn to combine art and code into interactive experiences.</p>
+              <h5>What you'll learn</h5>
+              <ul><li>Game design</li><li>Graphics and animation</li><li>UI/UX design</li></ul>
+              <h5>Career paths</h5>
+              <p>Game developer, UI/UX designer, multimedia artist</p>
+              <button type="button" class="ask-program-btn" data-program="BS Gaming and Multimedia">Ask about this program ↗</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: Faculty Members -->
+    <section class="faculty section-band band-alt" id="faculty">
+      <div class="section-wrap faculty-layout">
+        <div class="faculty-intro">
+          <div class="section-label">03 — THE PEOPLE BEHIND THE IDEAS</div>
+          <h2>Meet your <em>mentors.</em></h2>
+          <p>Learn with supportive educators who encourage curiosity and creative problem-solving.</p>
+        </div>
+
+        <div class="faculty-grid">
+          <article class="faculty-card">
+            <div class="faculty-photo">
+              <img src="images/faculty-dean.jpg" alt="Prof. Dr. Mehdi Hassan" onerror="this.src='images/faculty-dean.svg'" loading="lazy" />
+            </div>
+            <div class="faculty-info">
+              <span class="faculty-role">Dean, FCAI</span>
+              <h3><button type="button" class="name-btn" aria-haspopup="dialog">Prof. Dr. Mehdi Hassan <span aria-hidden="true">＋</span></button></h3>
+              <p>Tenured Professor, Faculty of Computing &amp; AI</p>
+            </div>
+          <template class="profile-more"><p>Leads the Faculty of Computing &amp; AI and guides its academic direction.</p><dl><div><dt>Research areas</dt><dd>Deep learning, natural language processing, image processing, machine learning</dd></div><div><dt>Faculty</dt><dd>Faculty of Computing &amp; AI</dd></div></dl></template>
+          </article>
+
+          <article class="faculty-card">
+            <div class="faculty-photo">
+              <img src="images/faculty-hod.jpg" alt="Dr. Imran Ihsan" onerror="this.src='images/faculty-hod.svg'" loading="lazy" />
+            </div>
+            <div class="faculty-info">
+              <span class="faculty-role">Head of Department</span>
+              <h3><button type="button" class="name-btn" aria-haspopup="dialog">Dr. Imran Ihsan <span aria-hidden="true">＋</span></button></h3>
+              <p>Professor, Chair of Creative Technologies</p>
+            </div>
+          <template class="profile-more"><p>Heads the department and oversees its programs and teaching.</p><dl><div><dt>Education</dt><dd>PhD (Knowledge Graphs), MS Multimedia Communications, MCS Software Engineering</dd></div><div><dt>Department</dt><dd>Creative Technologies</dd></div></dl></template>
+          </article>
+
+          <article class="faculty-card">
+            <div class="faculty-photo">
+              <img src="images/faculty-favourite.jpg" alt="Mr. Sharif Hussain" onerror="this.src='images/faculty-favourite.svg'" loading="lazy" />
+            </div>
+            <div class="faculty-info">
+              <span class="faculty-role">Favourite Faculty Member</span>
+              <h3><button type="button" class="name-btn" aria-haspopup="dialog">Mr. Sharif Hussain <span aria-hidden="true">＋</span></button></h3>
+              <p>Lecturer, Department of Creative Technologies</p>
+            </div>
+          <template class="profile-more"><p>Teaches in the Department of Creative Technologies.</p><dl><div><dt>Position</dt><dd>Lecturer</dd></div><div><dt>Department</dt><dd>Creative Technologies</dd></div></dl></template>
+          </article>
+
+          <article class="faculty-card">
+            <div class="faculty-photo">
+              <img src="images/faculty-advisor.jpg" alt="Sir Ali Javeed Peerzada" onerror="this.src='images/faculty-advisor.svg'" loading="lazy" />
+            </div>
+            <div class="faculty-info">
+              <span class="faculty-role">Class Advisor</span>
+              <h3><button type="button" class="name-btn" aria-haspopup="dialog">Sir Ali Javeed Peerzada <span aria-hidden="true">＋</span></button></h3>
+              <p>Class Advisor, Department of Creative Technologies</p>
+            </div>
+          <template class="profile-more"><p>The point of contact for class guidance and academic concerns.</p><dl><div><dt>Position</dt><dd>Class Advisor</dd></div><div><dt>Department</dt><dd>Creative Technologies</dd></div></dl></template>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: Experience -->
+    <section class="experience section-band" id="experience">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div>
+            <div class="section-label">04 — MAKE SOMETHING MEANINGFUL</div>
+            <h2>Learn by <em>creating.</em></h2>
+          </div>
+          <p>Turn classroom ideas into projects, prototypes and experiences that you can be proud of.</p>
+        </div>
+
+        <div class="experience-grid">
+          <article class="experience-card experience-large">
+            <div class="experience-visual visual-one">
+              <img src="images/hero.svg" alt="Creative technology prototyping visual" class="exp-img" loading="lazy" />
+              <span class="visual-caption">IDEA → REALITY</span>
+            </div>
+            <div class="experience-copy">
+              <span>01 / CREATE</span>
+              <h3>Make ideas visible.</h3>
+              <p>Experiment with visual concepts, digital tools and creative approaches to problem-solving.</p>
+            </div>
+          </article>
+
+          <article class="experience-card">
+            <div class="experience-visual visual-two">
+              <span class="visual-ring"></span>
+              <span class="visual-cross">✳</span>
+              <span class="visual-caption">THINK DIFFERENT</span>
+            </div>
+            <div class="experience-copy">
+              <span>02 / EXPLORE</span>
+              <h3>Stay curious.</h3>
+              <p>Ask questions, test possibilities and discover new ways to use technology.</p>
+            </div>
+          </article>
+
+          <article class="experience-card">
+            <div class="experience-visual visual-three">
+              <img src="images/campus.svg" alt="Collaborative creative technology environment" class="exp-img" loading="lazy" />
+              <span class="visual-caption">BUILD TOGETHER</span>
+            </div>
+            <div class="experience-copy">
+              <span>03 / COLLABORATE</span>
+              <h3>Grow together.</h3>
+              <p>Share perspectives, work in teams and learn from different creative strengths.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05: FAQ -->
+    <section class="faq-section section-band band-alt">
+      <div class="faq-inner">
+        <div>
+          <div class="section-label">05 — QUICK ANSWERS</div>
+          <h2>Curious? <em>Start here.</em></h2>
+          <p class="faq-lead">A few helpful answers about studying creative technology and admissions.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Do I need to know programming before joining?<span>＋</span></summary>
+            <p>No prior experience is required. Our programs introduce programming, design, and problem-solving step by step.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I combine creativity with technology?<span>＋</span></summary>
+            <p>Yes. The department focuses on bringing creative thinking, digital tools, AI, and software engineering together.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How can I ask about admissions and track my query?<span>＋</span></summary>
+            <p>Log in or sign up below, submit the 5-field Admission Inquiry form, and track your Inquiry ID and status in My Inquiries.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06: Admission Inquiry (with Login Gate + 5-Field Form) -->
+    <section class="admissions section-band band-alt" id="admissions">
+      <div class="admissions-grid">
+        <div class="admission-copy">
+          <div class="section-label">06 — START YOUR JOURNEY</div>
+          <h2>Your next idea<br>starts <em>here.</em></h2>
+          <p>
+            Interested in joining the Creative Technology Department? Log in to send an admission inquiry
+            and track your submitted queries with a unique Inquiry ID.
+          </p>
+          <div class="contact-line"><span>✉</span> admissions@creativetech.edu</div>
+        </div>
+
+        <div class="inquiry-panel">
+          <!-- Gate shown when logged out -->
+          <div id="inquiryAuthGate" class="inquiry-card gate-card">
+            <h3>Admission inquiry</h3>
+            <p class="form-intro">Log in or create a student account to submit and track your inquiry.</p>
+            <button type="button" id="gateLoginBtn" class="button button-primary btn-block">
+              Login / Create Account <span>↗</span>
+            </button>
+            <small class="demo-note">Demo: accounts and inquiries are saved locally in your browser.</small>
+          </div>
+
+          <!-- 5-Field Form shown when logged in -->
+          <div id="inquiryFormCard" class="inquiry-card hidden">
+            <h3>Admission inquiry</h3>
+            <p class="form-intro">Fill in the details below.</p>
+            <form id="inquiryForm" novalidate>
+              <div class="form-group">
+                <label for="fullName">Full Name <span class="required">*</span></label>
+                <input type="text" id="fullName" name="fullName" placeholder="Your full name" required />
+                <small class="error-text" id="fullNameError"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="emailAddress">Email Address <span class="required">*</span></label>
+                <input type="email" id="emailAddress" name="emailAddress" readonly required />
+                <small class="error-text" id="emailError"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="mobileNumber">Mobile Number <span class="required">*</span></label>
+                <input type="tel" id="mobileNumber" name="mobileNumber" placeholder="03XXXXXXXXX or +923XXXXXXXXX" required />
+                <small class="error-text" id="mobileError"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="academicProgram">Select Academic Program <span class="required">*</span></label>
+                <select id="academicProgram" name="academicProgram" required>
+                  <option value="">-- Choose a BS Program --</option>
+                  <option value="BS Software Engineering">BS Software Engineering</option>
+                  <option value="BS Artificial Intelligence">BS Artificial Intelligence</option>
+                  <option value="BS Gaming and Multimedia">BS Gaming and Multimedia</option>
+                </select>
+                <small class="error-text" id="programError"></small>
+              </div>
+
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="inquiryDescription">Inquiry Description <span class="required">*</span></label>
+                  <span id="charCounter" class="char-counter">0 / 500</span>
+                </div>
+                <textarea id="inquiryDescription" name="inquiryDescription" rows="3" maxlength="500" placeholder="Write your inquiry (10 to 500 characters)..." required></textarea>
+                <small class="error-text" id="descriptionError"></small>
+              </div>
+
+              <button class="button button-primary btn-block" type="submit">Send inquiry <span>↗</span></button>
+              <div id="inquiryFeedback" class="feedback-box hidden" role="status" aria-live="polite"></div>
+              <small class="demo-note">Demo: data is saved only in this browser.</small>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07: My Inquiries (Query Tracking Table for Logged-in Users) -->
+    <section class="my-inquiries section-band band-alt hidden" id="my-inquiries">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div>
+            <div class="section-label">07 — ACCOUNT ACTIVITY</div>
+            <h2>My <em>inquiries.</em></h2>
+          </div>
+          <p>Track all admission inquiries submitted from your logged-in account.</p>
+        </div>
+
+        <div id="inquiriesEmpty" class="inquiry-card gate-card hidden">
+          <p>You have not submitted any inquiries yet. Use the Admission Inquiry form above to send one.</p>
+        </div>
+
+        <div id="inquiriesTableWrap" class="table-wrap hidden">
+          <table class="inquiries-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Date</th>
+                <th>Program</th>
+                <th>Message</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="inquiriesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <a class="logo footer-logo" href="#home">
+      <span class="logo-mark">CT</span>
+      <span>CREATIVE <b>TECHNOLOGY</b></span>
+    </a>
+    <p>Curiosity makes things possible.</p>
+    <span>© 2026 Creative Technology Department · Integrated Student Project</span>
+  </footer>
+
+  <!-- Login & Signup Modal -->
+  <div id="authModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-dialog" id="authDialog">
+      <div class="modal-header">
+        <h2 id="authTitle">Student Account</h2>
+        <button type="button" id="authCloseBtn" class="modal-close" aria-label="Close popup">&times;</button>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" id="tabLogin" role="tab" aria-selected="true" data-mode="login">Login</button>
+        <button type="button" class="auth-tab" id="tabSignup" role="tab" aria-selected="false" data-mode="signup">Sign Up</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" autocomplete="email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <div class="password-row">
+            <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Enter password" required />
+            <button type="button" class="toggle-pw-btn" data-target="loginPassword">Show</button>
+          </div>
+        </div>
+
+        <button type="submit" class="button button-primary btn-block">Login <span>↗</span></button>
+        <div id="loginFeedback" class="feedback-box hidden" role="alert"></div>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="signupForm" class="auth-form hidden" novalidate>
+        <div class="form-group">
+          <label for="signupName">Full Name</label>
+          <input type="text" id="signupName" autocomplete="name" placeholder="Your full name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="signupEmail">Email Address</label>
+          <input type="email" id="signupEmail" autocomplete="email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="signupPassword">Password (6+ characters)</label>
+          <div class="password-row">
+            <input type="password" id="signupPassword" autocomplete="new-password" placeholder="Create password" required />
+            <button type="button" class="toggle-pw-btn" data-target="signupPassword">Show</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="signupConfirm">Confirm Password</label>
+          <div class="password-row">
+            <input type="password" id="signupConfirm" autocomplete="new-password" placeholder="Confirm password" required />
+            <button type="button" class="toggle-pw-btn" data-target="signupConfirm">Show</button>
+          </div>
+        </div>
+
+        <button type="submit" class="button button-primary btn-block">Create Account <span>↗</span></button>
+        <div id="signupFeedback" class="feedback-box hidden" role="alert"></div>
+      </form>
+
+      <small class="demo-note">Demo: data is saved only in this browser.</small>
+    </div>
+  </div>
+
+  <!-- Full-screen faculty profile -->
+  <dialog class="profile-view" id="profileView" aria-labelledby="profileName">
+    <button type="button" class="profile-close" id="profileClose" aria-label="Close profile">&times;</button>
+    <div class="profile-body">
+      <img id="profilePhoto" src="images/faculty-dean.svg" alt="" />
+      <div>
+        <span class="faculty-role" id="profileRole"></span>
+        <h2 id="profileName"></h2>
+        <p class="profile-title" id="profileTitle"></p>
+        <div id="profileMore"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+  <script src="fx.js"></script>
+</body>
+</html>

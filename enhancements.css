@@ -1,0 +1,51 @@
+/* Enhancements */
+.hc-kicker{font-size:10.5px;letter-spacing:.14em;font-weight:700;color:var(--maroon,#7c2d41)}
+.hc-h{margin:10px 0 5px;font-size:11px;letter-spacing:.1em;font-weight:700;text-transform:uppercase;opacity:.7}
+.hc-chip{display:inline-block;margin:0 5px 5px 0;padding:3px 9px;border-radius:999px;background:var(--pill-bg,#ebd3d8);color:var(--pill-text,#632132);font-size:11.5px;font-weight:600}
+.has-hover{cursor:pointer;outline-offset:4px}
+.has-hover:focus-visible{outline:2px solid var(--maroon,#7c2d41)}
+.tool-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 22px}
+.tool-bar input,.tool-bar select,.faq-search{padding:11px 14px;border:1px solid var(--featured-border,#cfa8b0);border-radius:10px;background:var(--surface,#fff);font:inherit;min-width:200px}
+.tool-bar input[type=search]{flex:1 1 260px}
+.tool-count{font-size:12.5px;opacity:.7}
+.faq-search{width:100%;margin-bottom:14px;box-sizing:border-box}
+.track{display:flex;gap:8px;flex:1 1 100%}
+.track input{flex:1}
+.inq-tools .button{padding:10px 16px}
+.nav-links a.spy:not(.nav-cta){color:var(--maroon,#7c2d41);font-weight:700}
+/* labs + career */
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.lab-card{background:var(--surface,#fff);border:1px solid var(--featured-border,#cfa8b0);border-radius:16px;padding:22px;transition:transform .25s,box-shadow .25s}
+.lab-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(124,45,65,.15)}
+.lab-card .ico{font-size:28px}.lab-card h3{margin:10px 0 6px}.lab-card p{margin:0;font-size:14px;opacity:.8}
+.vm-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.vm-grid div{padding:22px;border-left:4px solid var(--maroon,#7c2d41);background:var(--surface,#fff);border-radius:0 14px 14px 0}
+.vm-grid h4{margin:0 0 6px;color:var(--maroon,#7c2d41);letter-spacing:.08em}.vm-grid p{margin:0}
+@media(max-width:760px){.deadline-box,.vm-grid{grid-template-columns:1fr}#countdown{flex-wrap:wrap}.notice{grid-template-columns:56px 1fr}}
+@media(prefers-reduced-motion:reduce){.notice,.lab-card{transition:none}}
+/* Morphing detail panel */
+#hoverCard{--pop:cubic-bezier(.3,1.22,.4,1);position:fixed;z-index:200;left:0;top:0;box-sizing:border-box;background:var(--surface,#fff);color:var(--slate-mid,#232c3b);border:1px solid var(--featured-border,#cfa8b0);border-radius:var(--r,16px);overflow:hidden;font-size:13.5px;line-height:1.5;box-shadow:0 0 0 rgba(24,32,44,0);will-change:left,top,width,height}
+#hoverCard[hidden]{display:none}
+#hoverCard.morph{transition:left .95s var(--pop),top .95s var(--pop),width .95s var(--pop),height .95s var(--pop),border-radius .95s,box-shadow .8s}
+#hoverCard.open{box-shadow:0 34px 80px rgba(24,32,44,.38),0 0 0 4px rgba(124,45,65,.14)}
+#hoverCard::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--maroon,#7c2d41),var(--maroon-soft,#9e475c));transform:scaleX(0);transform-origin:left;transition:transform .9s .2s}
+#hoverCard.open::before{transform:scaleX(1)}
+.hc-in{padding:22px 24px}
+.hc-in>*{opacity:0;transform:translateY(14px);transition:opacity .2s}
+#hoverCard.open .hc-in>*{opacity:1;transform:none;transition:opacity .6s calc(var(--i)*100ms + 350ms),transform .8s var(--pop) calc(var(--i)*100ms + 350ms)}
+.hc-head{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.hc-head img{width:66px;height:66px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--pill-bg,#ebd3d8)}
+.hc-head.sq img{border-radius:14px}
+.hc-head h4{margin:2px 0 0;font-size:18px;line-height:1.25}
+.hc-about{margin:0 0 6px}
+#hoverCard dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:8px 0}
+#hoverCard dt{font-weight:700;color:var(--maroon,#7c2d41)}
+#hoverCard dd{margin:0}
+.hc-btn{margin-top:14px;width:100%;padding:11px;border:0;border-radius:10px;background:var(--maroon,#7c2d41);color:#fff;font:inherit;font-weight:700;cursor:pointer;transition:background .2s}
+.hc-btn:hover{background:var(--maroon-hover,#632132)}
+.col-wrap{min-width:0}
+@media(prefers-reduced-motion:reduce){#hoverCard.morph,#hoverCard::before,.hc-in>*{transition:none!important}}
+
+#hcBackdrop{position:fixed;inset:0;z-index:199;background:rgba(24,32,44,.5);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .8s}
+#hcBackdrop.on{opacity:1;pointer-events:auto}
+#hoverCard.pinned.open{box-shadow:0 40px 100px rgba(0,0,0,.5),0 0 0 5px rgba(124,45,65,.2)}

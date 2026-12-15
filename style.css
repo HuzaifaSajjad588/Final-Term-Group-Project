@@ -1,1702 +1,1762 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Space+Grotesk:wght@400;500;600;700&display=swap'); /* Import Google Fonts (DM Sans, Playfair Display, Space Grotesk) */
 
-:root {
-  --dark-base: #18202c;
-  --glow-deep: #241724;
-  --glow-warm: #381d2c;
-  --page-base: #faf7f8;
-  --section-alt: #f5ecee;
-  --surface: #ffffff;
-  --surface-soft: #fcf8f9;
-  --featured-fill: #f4e5e8;
-  --featured-border: #cfa8b0;
-  --maroon: #7c2d41;
-  --maroon-hover: #632132;
-  --maroon-soft: #9e475c;
-  --slate-mid: #232c3b;
-  --pill-bg: #ebd3d8;
-  --pill-text: #6e2639;
-  --ink: #1f242d;
-  --muted: #636a76;
-  --border: #e6dce0;
-}
+:root { /* Style rules for ':root' */
+  --dark-base: #18202c; /* Define CSS custom property --dark-base = #18202c */
+  --glow-deep: #241724; /* Define CSS custom property --glow-deep = #241724 */
+  --glow-warm: #381d2c; /* Define CSS custom property --glow-warm = #381d2c */
+  --page-base: #faf7f8; /* Define CSS custom property --page-base = #faf7f8 */
+  --section-alt: #f5ecee; /* Define CSS custom property --section-alt = #f5ecee */
+  --surface: #ffffff; /* Define CSS custom property --surface = #ffffff */
+  --surface-soft: #fcf8f9; /* Define CSS custom property --surface-soft = #fcf8f9 */
+  --featured-fill: #f4e5e8; /* Define CSS custom property --featured-fill = #f4e5e8 */
+  --featured-border: #cfa8b0; /* Define CSS custom property --featured-border = #cfa8b0 */
+  --maroon: #7c2d41; /* Define CSS custom property --maroon = #7c2d41 */
+  --maroon-hover: #632132; /* Define CSS custom property --maroon-hover = #632132 */
+  --maroon-soft: #9e475c; /* Define CSS custom property --maroon-soft = #9e475c */
+  --slate-mid: #232c3b; /* Define CSS custom property --slate-mid = #232c3b */
+  --pill-bg: #ebd3d8; /* Define CSS custom property --pill-bg = #ebd3d8 */
+  --pill-text: #6e2639; /* Define CSS custom property --pill-text = #6e2639 */
+  --ink: #1f242d; /* Define CSS custom property --ink = #1f242d */
+  --muted: #636a76; /* Define CSS custom property --muted = #636a76 */
+  --border: #e6dce0; /* Define CSS custom property --border = #e6dce0 */
+} /* Close CSS rule or block */
 
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+  box-sizing: border-box; /* Set box-sizing to border-box */
+  margin: 0; /* Set margin to 0 */
+  padding: 0; /* Set padding to 0 */
+} /* Close CSS rule or block */
 
-html {
-  scroll-behavior: smooth;
-}
+html { /* Style rules for 'html' */
+  scroll-behavior: smooth; /* Set scroll-behavior to smooth */
+} /* Close CSS rule or block */
 
-body {
-  font-family: 'DM Sans', Arial, sans-serif;
-  color: var(--ink);
-  background: var(--page-base);
-  line-height: 1.6;
-  overflow-x: hidden;
-}
+body { /* Style rules for 'body' */
+  font-family: 'DM Sans', Arial, sans-serif; /* Set font-family to 'DM Sans', Arial, sans-serif */
+  color: var(--ink); /* Set color to var(--ink) */
+  background: var(--page-base); /* Set background to var(--page-base) */
+  line-height: 1.6; /* Set line-height to 1.6 */
+  overflow-x: hidden; /* Set overflow-x to hidden */
+} /* Close CSS rule or block */
 
-a {
-  text-decoration: none;
-  color: inherit;
-}
+a { /* Style rules for 'a' */
+  text-decoration: none; /* Set text-decoration to none */
+  color: inherit; /* Set color to inherit */
+} /* Close CSS rule or block */
 
-img {
-  display: block;
-  max-width: 100%;
-}
+img { /* Style rules for 'img' */
+  display: block; /* Set display to block */
+  max-width: 100%; /* Set max-width to 100% */
+} /* Close CSS rule or block */
 
-.hidden {
-  display: none !important;
-}
+.hidden { /* Style rules for '.hidden' */
+  display: none !important; /* Set display to none !important */
+} /* Close CSS rule or block */
 
 /* Scroll Progress Bar */
-.scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  transform: scaleX(0);
-  transform-origin: left;
-  height: 3px;
-  z-index: 100;
-  background: linear-gradient(90deg, var(--maroon), #c97b8e);
-}
+.scroll-progress { /* Style rules for '.scroll-progress' */
+  position: fixed; /* Set position to fixed */
+  top: 0; /* Set top to 0 */
+  left: 0; /* Set left to 0 */
+  width: 100%; /* Set width to 100% */
+  transform: scaleX(0); /* Set transform to scaleX(0) */
+  transform-origin: left; /* Set transform-origin to left */
+  height: 3px; /* Set height to 3px */
+  z-index: 100; /* Set z-index to 100 */
+  background: linear-gradient(90deg, var(--maroon), #c97b8e); /* Set background to linear-gradient(90deg, var(--maroon), #c97b8e) */
+} /* Close CSS rule or block */
 
 /* Header & Navbar */
-.header {
-  background: var(--dark-base);
-  color: #ffffff;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  position: sticky;
-  top: 0;
-  z-index: 50;
-}
+.header { /* Style rules for '.header' */
+  background: var(--dark-base); /* Set background to var(--dark-base) */
+  color: #ffffff; /* Set color to #ffffff */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08); /* Set border-bottom to 1px solid rgba(255, 255, 255, 0.08) */
+  position: sticky; /* Set position to sticky */
+  top: 0; /* Set top to 0 */
+  z-index: 50; /* Set z-index to 50 */
+} /* Close CSS rule or block */
 
-.navbar {
-  max-width: 1180px;
-  margin: auto;
-  padding: 18px 28px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
+.navbar { /* Style rules for '.navbar' */
+  max-width: 1180px; /* Set max-width to 1180px */
+  margin: auto; /* Set margin to auto */
+  padding: 18px 28px; /* Set padding to 18px 28px */
+  display: flex; /* Set display to flex */
+  align-items: center; /* Set align-items to center */
+  justify-content: space-between; /* Set justify-content to space-between */
+  gap: 20px; /* Set gap to 20px */
+} /* Close CSS rule or block */
 
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 11px;
-  line-height: 1.15;
-  letter-spacing: 1.5px;
-  color: #ffffff;
-}
+.logo { /* Style rules for '.logo' */
+  display: flex; /* Set display to flex */
+  align-items: center; /* Set align-items to center */
+  gap: 11px; /* Set gap to 11px */
+  font-family: 'Space Grotesk', sans-serif; /* Set font-family to 'Space Grotesk', sans-serif */
+  font-size: 11px; /* Set font-size to 11px */
+  line-height: 1.15; /* Set line-height to 1.15 */
+  letter-spacing: 1.5px; /* Set letter-spacing to 1.5px */
+  color: #ffffff; /* Set color to #ffffff */
+} /* Close CSS rule or block */
 
-.logo b {
-  font-size: 13px;
-}
+.logo b { /* Style rules for '.logo b' */
+  font-size: 13px; /* Set font-size to 13px */
+} /* Close CSS rule or block */
 
-.logo-mark {
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--maroon);
-  background: var(--maroon);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 13px;
-  letter-spacing: 0;
-  color: #ffffff;
-  font-weight: 700;
-}
+.logo-mark { /* Style rules for '.logo-mark' */
+  width: 40px; /* Set width to 40px */
+  height: 40px; /* Set height to 40px */
+  border: 1px solid var(--maroon); /* Set border to 1px solid var(--maroon) */
+  background: var(--maroon); /* Set background to var(--maroon) */
+  border-radius: 50%; /* Set border-radius to 50% */
+  display: grid; /* Set display to grid */
+  place-items: center; /* Set place-items to center */
+  font-size: 13px; /* Set font-size to 13px */
+  letter-spacing: 0; /* Set letter-spacing to 0 */
+  color: #ffffff; /* Set color to #ffffff */
+  font-weight: 700; /* Set font-weight to 700 */
+} /* Close CSS rule or block */
 
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
+.nav-right { /* Style rules for '.nav-right' */
+  display: flex; /* Set display to flex */
+  align-items: center; /* Set align-items to center */
+  gap: 24px; /* Set gap to 24px */
+} /* Close CSS rule or block */
 
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 26px;
-  list-style: none;
-  font-size: 13px;
-  color: #d6dce6;
-}
+.nav-links { /* Style rules for '.nav-links' */
+  display: flex; /* Set display to flex */
+  align-items: center; /* Set align-items to center */
+  gap: 26px; /* Set gap to 26px */
+  list-style: none; /* Set list-style to none */
+  font-size: 13px; /* Set font-size to 13px */
+  color: #d6dce6; /* Set color to #d6dce6 */
+} /* Close CSS rule or block */
 
-.nav-links a:hover {
-  color: var(--pill-bg);
-}
+.nav-links a:hover { /* Style rules for '.nav-links a:hover' */
+  color: var(--pill-bg); /* Set color to var(--pill-bg) */
+} /* Close CSS rule or block */
 
-.nav-links .nav-cta {
-  background: var(--maroon);
-  color: #ffffff;
-  padding: 10px 16px;
-  border-radius: 6px;
-  font-weight: 700;
-  transition: background 0.2s ease, transform 0.2s ease;
-}
+.nav-links .nav-cta { /* Style rules for '.nav-links .nav-cta' */
+  background: var(--maroon); /* Set background to var(--maroon) */
+  color: #ffffff; /* Set color to #ffffff */
+  padding: 10px 16px; /* Set padding to 10px 16px */
+  border-radius: 6px; /* Set border-radius to 6px */
+  font-weight: 700; /* Set font-weight to 700 */
+  transition: background 0.2s ease, transform 0.2s ease; /* Set transition to background 0.2s ease, transform 0.2s ease */
+} /* Close CSS rule or block */
 
-.nav-links .nav-cta:hover {
-  background: var(--maroon-hover);
-  color: #ffffff;
-  transform: translateY(-1px);
-}
+.nav-links .nav-cta:hover { /* Style rules for '.nav-links .nav-cta:hover' */
+  background: var(--maroon-hover); /* Set background to var(--maroon-hover) */
+  color: #ffffff; /* Set color to #ffffff */
+  transform: translateY(-1px); /* Set transform to translateY(-1px) */
+} /* Close CSS rule or block */
 
-.header-auth {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
+.header-auth { /* Style rules for '.header-auth' */
+  display: flex; /* Set display to flex */
+  align-items: center; /* Set align-items to center */
+  gap: 10px; /* Set gap to 10px */
+} /* Close CSS rule or block */
 
-.auth-btn {
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  padding: 9px 15px;
-  border-radius: 6px;
-  font: 600 12px 'DM Sans', sans-serif;
-  cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
-}
+.auth-btn { /* Style rules for '.auth-btn' */
+  background: rgba(255, 255, 255, 0.08); /* Set background to rgba(255, 255, 255, 0.08) */
+  color: #ffffff; /* Set color to #ffffff */
+  border: 1px solid rgba(255, 255, 255, 0.22); /* Set border to 1px solid rgba(255, 255, 255, 0.22) */
+  padding: 9px 15px; /* Set padding to 9px 15px */
+  border-radius: 6px; /* Set border-radius to 6px */
+  font: 600 12px 'DM Sans', sans-serif; /* Set font to 600 12px 'DM Sans', sans-serif */
+  cursor: pointer; /* Set cursor to pointer */
+  transition: background 0.2s ease, border-color 0.2s ease; /* Set transition to background 0.2s ease, border-color 0.2s ease */
+} /* Close CSS rule or block */
 
-.auth-btn:hover {
-  background: var(--maroon);
-  border-color: var(--maroon);
-}
+.auth-btn:hover { /* Style rules for '.auth-btn:hover' */
+  background: var(--maroon); /* Set background to var(--maroon) */
+  border-color: var(--maroon); /* Set border-color to var(--maroon) */
+} /* Close CSS rule or block */
 
-.auth-btn-outline {
-  background: transparent;
-}
+.auth-btn-outline { /* Style rules for '.auth-btn-outline' */
+  background: transparent; /* Set background to transparent */
+} /* Close CSS rule or block */
 
-.user-controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
+.user-controls { /* Style rules for '.user-controls' */
+  display: flex; /* Set display to flex */
+  align-items: center; /* Set align-items to center */
+  gap: 10px; /* Set gap to 10px */
+} /* Close CSS rule or block */
 
-.user-pill {
-  background: var(--pill-bg);
-  color: var(--pill-text);
-  font-size: 12px;
-  font-weight: 700;
-  padding: 6px 12px;
-  border-radius: 999px;
-}
+.user-pill { /* Style rules for '.user-pill' */
+  background: var(--pill-bg); /* Set background to var(--pill-bg) */
+  color: var(--pill-text); /* Set color to var(--pill-text) */
+  font-size: 12px; /* Set font-size to 12px */
+  font-weight: 700; /* Set font-weight to 700 */
+  padding: 6px 12px; /* Set padding to 6px 12px */
+  border-radius: 999px; /* Set border-radius to 999px */
+} /* Close CSS rule or block */
 
-.menu-toggle {
-  display: none;
-  background: none;
-  border: 0;
-  color: #ffffff;
-  font-size: 26px;
-  cursor: pointer;
-}
+.menu-toggle { /* Style rules for '.menu-toggle' */
+  display: none; /* Set display to none */
+  background: none; /* Set background to none */
+  border: 0; /* Set border to 0 */
+  color: #ffffff; /* Set color to #ffffff */
+  font-size: 26px; /* Set font-size to 26px */
+  cursor: pointer; /* Set cursor to pointer */
+} /* Close CSS rule or block */
 
 /* Hero Section */
-.hero {
-  background:
-    radial-gradient(circle at 72% 48%, rgba(158, 71, 92, 0.24), transparent 36%),
-    radial-gradient(circle at 86% 24%, rgba(124, 45, 65, 0.18), transparent 28%),
-    linear-gradient(180deg, #1b222e 0%, #161d28 100%);
-  color: #ffffff;
-  min-height: calc(100vh - 76px);
-  padding: 64px max(7vw, 28px);
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  align-items: center;
-  gap: 32px;
-}
+.hero { /* Style rules for '.hero' */
+  background: /* Set background to  */
+    radial-gradient(circle at 72% 48%, rgba(158, 71, 92, 0.24), transparent 36%), /* Selector/value continuation: radial-gradient(circle at 72% 48%, rgba(158, 71, 92, 0.24), transparent 36%) */
+    radial-gradient(circle at 86% 24%, rgba(124, 45, 65, 0.18), transparent 28%), /* Selector/value continuation: radial-gradient(circle at 86% 24%, rgba(124, 45, 65, 0.18), transparent 28%) */
+    linear-gradient(180deg, #1b222e 0%, #161d28 100%); /* CSS rule value */
+  color: #ffffff; /* Set color to #ffffff */
+  min-height: calc(100vh - 76px); /* Set min-height to calc(100vh - 76px) */
+  padding: 64px max(7vw, 28px); /* Set padding to 64px max(7vw, 28px) */
+  position: relative; /* Set position to relative */
+  overflow: hidden; /* Set overflow to hidden */
+  display: grid; /* Set display to grid */
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); /* Set grid-template-columns to minmax(0, 1.1fr) minmax(0, 0.9fr) */
+  align-items: center; /* Set align-items to center */
+  gap: 32px; /* Set gap to 32px */
+} /* Close CSS rule or block */
 
-.hero-content {
-  max-width: 640px;
-  z-index: 1;
-}
+.hero-content { /* Style rules for '.hero-content' */
+  max-width: 640px; /* Set max-width to 640px */
+  z-index: 1; /* Set z-index to 1 */
+} /* Close CSS rule or block */
 
-.eyebrow,
-.section-label {
-  font-size: 11px;
-  letter-spacing: 2px;
-  font-weight: 700;
-  color: var(--muted);
-}
+.eyebrow, /* Selector/value continuation: .eyebrow */
+.section-label { /* Style rules for '.section-label' */
+  font-size: 11px; /* Set font-size to 11px */
+  letter-spacing: 2px; /* Set letter-spacing to 2px */
+  font-weight: 700; /* Set font-weight to 700 */
+  color: var(--muted); /* Set color to var(--muted) */
+} /* Close CSS rule or block */
 
-.eyebrow {
-  color: #d8a2ae;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
+.eyebrow { /* Style rules for '.eyebrow' */
+  color: #d8a2ae; /* Set color to #d8a2ae */
+  display: flex; /* Set display to flex */
+  align-items: center; /* Set align-items to center */
+  gap: 10px; /* Set gap to 10px */
+} /* Close CSS rule or block */
 
-.eyebrow span {
-  width: 22px;
-  height: 2px;
-  background: #d8a2ae;
-}
+.eyebrow span { /* Style rules for '.eyebrow span' */
+  width: 22px; /* Set width to 22px */
+  height: 2px; /* Set height to 2px */
+  background: #d8a2ae; /* Set background to #d8a2ae */
+} /* Close CSS rule or block */
 
-h1,
-h2,
-h3 {
-  font-family: 'Space Grotesk', sans-serif;
-}
+h1, /* Selector/value continuation: h1 */
+h2, /* Selector/value continuation: h2 */
+h3 { /* Style rules for 'h3' */
+  font-family: 'Space Grotesk', sans-serif; /* Set font-family to 'Space Grotesk', sans-serif */
+} /* Close CSS rule or block */
 
-h1 {
-  font-size: clamp(44px, 5.8vw, 72px);
-  line-height: 1.04;
-  letter-spacing: -2.4px;
-  margin: 22px 0;
-}
+h1 { /* Style rules for 'h1' */
+  font-size: clamp(44px, 5.8vw, 72px); /* Set font-size to clamp(44px, 5.8vw, 72px) */
+  line-height: 1.04; /* Set line-height to 1.04 */
+  letter-spacing: -2.4px; /* Set letter-spacing to -2.4px */
+  margin: 22px 0; /* Set margin to 22px 0 */
+} /* Close CSS rule or block */
 
-h1 em,
-h2 em {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
-  font-weight: 500;
-  color: var(--maroon);
-}
+h1 em, /* Selector/value continuation: h1 em */
+h2 em { /* Style rules for 'h2 em' */
+  font-family: 'Playfair Display', Georgia, serif; /* Set font-family to 'Playfair Display', Georgia, serif */
+  font-style: italic; /* Set font-style to italic */
+  font-weight: 500; /* Set font-weight to 500 */
+  color: var(--maroon); /* Set color to var(--maroon) */
+} /* Close CSS rule or block */
 
-.hero h1 em {
-  color: #e5b2bd;
-}
+.hero h1 em { /* Style rules for '.hero h1 em' */
+  color: #e5b2bd; /* Set color to #e5b2bd */
+} /* Close CSS rule or block */
 
-.hero-text {
-  max-width: 500px;
-  color: #d2d8e2;
-  font-size: 16px;
-  line-height: 1.7;
-}
+.hero-text { /* Style rules for '.hero-text' */
+  max-width: 500px; /* Set max-width to 500px */
+  color: #d2d8e2; /* Set color to #d2d8e2 */
+  font-size: 16px; /* Set font-size to 16px */
+  line-height: 1.7; /* Set line-height to 1.7 */
+} /* Close CSS rule or block */
 
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px;
-  margin-top: 32px;
-}
+.hero-actions { /* Style rules for '.hero-actions' */
+  display: flex; /* Set display to flex */
+  flex-wrap: wrap; /* Set flex-wrap to wrap */
+  align-items: center; /* Set align-items to center */
+  gap: 16px; /* Set gap to 16px */
+  margin-top: 32px; /* Set margin-top to 32px */
+} /* Close CSS rule or block */
 
-.button {
-  border: 0;
-  display: inline-flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 18px;
-  padding: 13px 20px;
-  font: 700 13px 'DM Sans', sans-serif;
-  cursor: pointer;
-  border-radius: 7px;
-  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-}
+.button { /* Style rules for '.button' */
+  border: 0; /* Set border to 0 */
+  display: inline-flex; /* Set display to inline-flex */
+  justify-content: space-between; /* Set justify-content to space-between */
+  align-items: center; /* Set align-items to center */
+  gap: 18px; /* Set gap to 18px */
+  padding: 13px 20px; /* Set padding to 13px 20px */
+  font: 700 13px 'DM Sans', sans-serif; /* Set font to 700 13px 'DM Sans', sans-serif */
+  cursor: pointer; /* Set cursor to pointer */
+  border-radius: 7px; /* Set border-radius to 7px */
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; /* Set transition to background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease */
+} /* Close CSS rule or block */
 
-.button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(24, 32, 44, 0.16);
-}
+.button:hover { /* Style rules for '.button:hover' */
+  transform: translateY(-2px); /* Set transform to translateY(-2px) */
+  box-shadow: 0 10px 24px rgba(24, 32, 44, 0.16); /* Set box-shadow to 0 10px 24px rgba(24, 32, 44, 0.16) */
+} /* Close CSS rule or block */
 
-.button-primary {
-  background: var(--maroon);
-  color: #ffffff;
-}
+.button-primary { /* Style rules for '.button-primary' */
+  background: var(--maroon); /* Set background to var(--maroon) */
+  color: #ffffff; /* Set color to #ffffff */
+} /* Close CSS rule or block */
 
-.button-primary:hover {
-  background: var(--maroon-hover);
-}
+.button-primary:hover { /* Style rules for '.button-primary:hover' */
+  background: var(--maroon-hover); /* Set background to var(--maroon-hover) */
+} /* Close CSS rule or block */
 
-.button-ghost {
-  background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-}
+.button-ghost { /* Style rules for '.button-ghost' */
+  background: rgba(255, 255, 255, 0.06); /* Set background to rgba(255, 255, 255, 0.06) */
+  color: #ffffff; /* Set color to #ffffff */
+  border: 1px solid rgba(255, 255, 255, 0.22); /* Set border to 1px solid rgba(255, 255, 255, 0.22) */
+} /* Close CSS rule or block */
 
-.button-ghost:hover {
-  background: rgba(255, 255, 255, 0.12);
-}
+.button-ghost:hover { /* Style rules for '.button-ghost:hover' */
+  background: rgba(255, 255, 255, 0.12); /* Set background to rgba(255, 255, 255, 0.12) */
+} /* Close CSS rule or block */
 
-.btn-block {
-  width: 100%;
-  justify-content: center;
-}
+.btn-block { /* Style rules for '.btn-block' */
+  width: 100%; /* Set width to 100% */
+  justify-content: center; /* Set justify-content to center */
+} /* Close CSS rule or block */
 
 /* Hero Orbit Artwork */
-.hero-art {
-  height: 360px;
-  position: relative;
-  display: grid;
-  place-items: center;
-  isolation: isolate;
-}
+.hero-art { /* Style rules for '.hero-art' */
+  height: 360px; /* Set height to 360px */
+  position: relative; /* Set position to relative */
+  display: grid; /* Set display to grid */
+  place-items: center; /* Set place-items to center */
+  isolation: isolate; /* Set isolation to isolate */
+} /* Close CSS rule or block */
 
-.orbit {
-  position: absolute;
-  border: 1px solid rgba(216, 162, 174, 0.32);
-  border-radius: 50%;
-  transform: rotate(-25deg);
-}
+.orbit { /* Style rules for '.orbit' */
+  position: absolute; /* Set position to absolute */
+  border: 1px solid rgba(216, 162, 174, 0.32); /* Set border to 1px solid rgba(216, 162, 174, 0.32) */
+  border-radius: 50%; /* Set border-radius to 50% */
+  transform: rotate(-25deg); /* Set transform to rotate(-25deg) */
+} /* Close CSS rule or block */
 
-.orbit-one {
-  width: 310px;
-  height: 310px;
-  animation: orbitSpin 24s linear infinite;
-}
+.orbit-one { /* Style rules for '.orbit-one' */
+  width: 310px; /* Set width to 310px */
+  height: 310px; /* Set height to 310px */
+  animation: orbitSpin 24s linear infinite; /* Set animation to orbitSpin 24s linear infinite */
+} /* Close CSS rule or block */
 
-.orbit-two {
-  width: 390px;
-  height: 180px;
-  border-color: rgba(216, 162, 174, 0.32);
-  transform: rotate(42deg);
-  animation: orbitSpin 30s linear infinite reverse;
-}
+.orbit-two { /* Style rules for '.orbit-two' */
+  width: 390px; /* Set width to 390px */
+  height: 180px; /* Set height to 180px */
+  border-color: rgba(216, 162, 174, 0.32); /* Set border-color to rgba(216, 162, 174, 0.32) */
+  transform: rotate(42deg); /* Set transform to rotate(42deg) */
+  animation: orbitSpin 30s linear infinite reverse; /* Set animation to orbitSpin 30s linear infinite reverse */
+} /* Close CSS rule or block */
 
-.art-core {
-  width: 188px;
-  height: 188px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #e7a7b6, #8f374d 72%);
-  color: #ffffff;
-  display: grid;
-  place-content: center;
-  text-align: center;
-  font: 700 18px/1.15 'Space Grotesk', sans-serif;
-  letter-spacing: 2px;
-  box-shadow: 0 0 60px rgba(158, 71, 92, 0.35);
-  animation: coreFloat 5s ease-in-out infinite;
-}
+.art-core { /* Style rules for '.art-core' */
+  width: 188px; /* Set width to 188px */
+  height: 188px; /* Set height to 188px */
+  border-radius: 50%; /* Set border-radius to 50% */
+  background: radial-gradient(circle at 35% 30%, #e7a7b6, #8f374d 72%); /* Set background to radial-gradient(circle at 35% 30%, #e7a7b6, #8f374d 72%) */
+  color: #ffffff; /* Set color to #ffffff */
+  display: grid; /* Set display to grid */
+  place-content: center; /* Set place-content to center */
+  text-align: center; /* Set text-align to center */
+  font: 700 18px/1.15 'Space Grotesk', sans-serif; /* Set font to 700 18px/1.15 'Space Grotesk', sans-serif */
+  letter-spacing: 2px; /* Set letter-spacing to 2px */
+  box-shadow: 0 0 60px rgba(158, 71, 92, 0.35); /* Set box-shadow to 0 0 60px rgba(158, 71, 92, 0.35) */
+  animation: coreFloat 5s ease-in-out infinite; /* Set animation to coreFloat 5s ease-in-out infinite */
+} /* Close CSS rule or block */
 
-.art-core span {
-  font-size: 26px;
-}
+.art-core span { /* Style rules for '.art-core span' */
+  font-size: 26px; /* Set font-size to 26px */
+} /* Close CSS rule or block */
 
-.art-tag {
-  position: absolute;
-  padding: 7px 13px;
-  border-radius: 999px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  background: var(--slate-mid);
-  color: #e6ecf2;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-}
+.art-tag { /* Style rules for '.art-tag' */
+  position: absolute; /* Set position to absolute */
+  padding: 7px 13px; /* Set padding to 7px 13px */
+  border-radius: 999px; /* Set border-radius to 999px */
+  font-size: 10px; /* Set font-size to 10px */
+  font-weight: 700; /* Set font-weight to 700 */
+  letter-spacing: 2px; /* Set letter-spacing to 2px */
+  background: var(--slate-mid); /* Set background to var(--slate-mid) */
+  color: #e6ecf2; /* Set color to #e6ecf2 */
+  border: 1px solid rgba(255, 255, 255, 0.14); /* Set border to 1px solid rgba(255, 255, 255, 0.14) */
+} /* Close CSS rule or block */
 
-.tag-one {
-  top: 42px;
-  right: 10%;
-  animation: tagDrift 5s ease-in-out infinite;
-}
+.tag-one { /* Style rules for '.tag-one' */
+  top: 42px; /* Set top to 42px */
+  right: 10%; /* Set right to 10% */
+  animation: tagDrift 5s ease-in-out infinite; /* Set animation to tagDrift 5s ease-in-out infinite */
+} /* Close CSS rule or block */
 
-.tag-two {
-  bottom: 48px;
-  left: 8%;
-  animation: tagDrift 6s ease-in-out infinite reverse;
-}
+.tag-two { /* Style rules for '.tag-two' */
+  bottom: 48px; /* Set bottom to 48px */
+  left: 8%; /* Set left to 8% */
+  animation: tagDrift 6s ease-in-out infinite reverse; /* Set animation to tagDrift 6s ease-in-out infinite reverse */
+} /* Close CSS rule or block */
 
-.art-dot {
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  background: #c97b8e;
-  border-radius: 50%;
-  right: 13%;
-  bottom: 25%;
-  box-shadow: 0 0 22px rgba(201, 123, 142, 0.75);
-  animation: dotPulse 2.8s ease-in-out infinite;
-}
+.art-dot { /* Style rules for '.art-dot' */
+  position: absolute; /* Set position to absolute */
+  width: 14px; /* Set width to 14px */
+  height: 14px; /* Set height to 14px */
+  background: #c97b8e; /* Set background to #c97b8e */
+  border-radius: 50%; /* Set border-radius to 50% */
+  right: 13%; /* Set right to 13% */
+  bottom: 25%; /* Set bottom to 25% */
+  box-shadow: 0 0 22px rgba(201, 123, 142, 0.75); /* Set box-shadow to 0 0 22px rgba(201, 123, 142, 0.75) */
+  animation: dotPulse 2.8s ease-in-out infinite; /* Set animation to dotPulse 2.8s ease-in-out infinite */
+} /* Close CSS rule or block */
 
-.hero-bottom {
-  grid-column: 1 / -1;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  margin-top: 30px;
-  padding-top: 17px;
-  display: flex;
-  justify-content: space-between;
-  color: #8c96a6;
-  font-size: 10px;
-  letter-spacing: 1.5px;
-}
+.hero-bottom { /* Style rules for '.hero-bottom' */
+  grid-column: 1 / -1; /* Set grid-column to 1 / -1 */
+  border-top: 1px solid rgba(255, 255, 255, 0.12); /* Set border-top to 1px solid rgba(255, 255, 255, 0.12) */
+  margin-top: 30px; /* Set margin-top to 30px */
+  padding-top: 17px; /* Set padding-top to 17px */
+  display: flex; /* Set display to flex */
+  justify-content: space-between; /* Set justify-content to space-between */
+  color: #8c96a6; /* Set color to #8c96a6 */
+  font-size: 10px; /* Set font-size to 10px */
+  letter-spacing: 1.5px; /* Set letter-spacing to 1.5px */
+} /* Close CSS rule or block */
 
-@keyframes orbitSpin {
-  to {
-    transform: rotate(335deg);
-  }
-}
+@keyframes orbitSpin { /* Define keyframe animation 'orbitSpin' */
+  to { /* Style rules for 'to' */
+    transform: rotate(335deg); /* Set transform to rotate(335deg) */
+  } /* Close CSS rule or block */
+} /* Close CSS rule or block */
 
-@keyframes coreFloat {
-  0%, 100% {
-    translate: 0 0;
-    rotate: -7deg;
-  }
-  50% {
-    translate: 0 -12px;
-    rotate: -3deg;
-  }
-}
+@keyframes coreFloat { /* Define keyframe animation 'coreFloat' */
+  0%, 100% { /* Style rules for '0%, 100%' */
+    translate: 0 0; /* Set translate to 0 0 */
+    rotate: -7deg; /* Set rotate to -7deg */
+  } /* Close CSS rule or block */
+  50% { /* Style rules for '50%' */
+    translate: 0 -12px; /* Set translate to 0 -12px */
+    rotate: -3deg; /* Set rotate to -3deg */
+  } /* Close CSS rule or block */
+} /* Close CSS rule or block */
 
-@keyframes dotPulse {
-  0%, 100% {
-    scale: 1;
-    opacity: 0.8;
-  }
-  50% {
-    scale: 1.5;
-    opacity: 1;
-  }
-}
+@keyframes dotPulse { /* Define keyframe animation 'dotPulse' */
+  0%, 100% { /* Style rules for '0%, 100%' */
+    scale: 1; /* Set scale to 1 */
+    opacity: 0.8; /* Set opacity to 0.8 */
+  } /* Close CSS rule or block */
+  50% { /* Style rules for '50%' */
+    scale: 1.5; /* Set scale to 1.5 */
+    opacity: 1; /* Set opacity to 1 */
+  } /* Close CSS rule or block */
+} /* Close CSS rule or block */
 
-@keyframes tagDrift {
-  0%, 100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: 0 -8px;
-  }
-}
+@keyframes tagDrift { /* Define keyframe animation 'tagDrift' */
+  0%, 100% { /* Style rules for '0%, 100%' */
+    translate: 0 0; /* Set translate to 0 0 */
+  } /* Close CSS rule or block */
+  50% { /* Style rules for '50%' */
+    translate: 0 -8px; /* Set translate to 0 -8px */
+  } /* Close CSS rule or block */
+} /* Close CSS rule or block */
 
 /* Alternating Section Bands */
-.section-band {
-  background: var(--page-base);
-}
+.section-band { /* Style rules for '.section-band' */
+  background: var(--page-base); /* Set background to var(--page-base) */
+} /* Close CSS rule or block */
 
-.band-alt {
-  background: var(--section-alt);
-}
+.band-alt { /* Style rules for '.band-alt' */
+  background: var(--section-alt); /* Set background to var(--section-alt) */
+} /* Close CSS rule or block */
 
-.section-wrap {
-  max-width: 1180px;
-  margin: auto;
-  padding: 84px 28px;
-}
+.section-wrap { /* Style rules for '.section-wrap' */
+  max-width: 1180px; /* Set max-width to 1180px */
+  margin: auto; /* Set margin to auto */
+  padding: 84px 28px; /* Set padding to 84px 28px */
+} /* Close CSS rule or block */
 
-h2 {
-  font-size: clamp(32px, 3.8vw, 46px);
-  line-height: 1.13;
-  letter-spacing: -1.5px;
-  color: var(--ink);
-}
+h2 { /* Style rules for 'h2' */
+  font-size: clamp(32px, 3.8vw, 46px); /* Set font-size to clamp(32px, 3.8vw, 46px) */
+  line-height: 1.13; /* Set line-height to 1.13 */
+  letter-spacing: -1.5px; /* Set letter-spacing to -1.5px */
+  color: var(--ink); /* Set color to var(--ink) */
+} /* Close CSS rule or block */
 
-h2 em {
-  color: var(--maroon);
-}
+h2 em { /* Style rules for 'h2 em' */
+  color: var(--maroon); /* Set color to var(--maroon) */
+} /* Close CSS rule or block */
 
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 30px;
-  margin-bottom: 36px;
-}
+.section-heading { /* Style rules for '.section-heading' */
+  display: flex; /* Set display to flex */
+  justify-content: space-between; /* Set justify-content to space-between */
+  align-items: flex-end; /* Set align-items to flex-end */
+  gap: 30px; /* Set gap to 30px */
+  margin-bottom: 36px; /* Set margin-bottom to 36px */
+} /* Close CSS rule or block */
 
-.section-heading h2 {
-  margin-top: 12px;
-}
+.section-heading h2 { /* Style rules for '.section-heading h2' */
+  margin-top: 12px; /* Set margin-top to 12px */
+} /* Close CSS rule or block */
 
-.section-heading > p {
-  color: var(--muted);
-  font-size: 14px;
-  max-width: 440px;
-}
+.section-heading > p { /* Style rules for '.section-heading > p' */
+  color: var(--muted); /* Set color to var(--muted) */
+  font-size: 14px; /* Set font-size to 14px */
+  max-width: 440px; /* Set max-width to 440px */
+} /* Close CSS rule or block */
 
 /* 01: Intro / About */
-.intro-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 56px;
-  align-items: start;
-}
+.intro-grid { /* Style rules for '.intro-grid' */
+  display: grid; /* Set display to grid */
+  grid-template-columns: 1fr 1fr; /* Set grid-template-columns to 1fr 1fr */
+  gap: 56px; /* Set gap to 56px */
+  align-items: start; /* Set align-items to start */
+} /* Close CSS rule or block */
 
-.intro-grid h2 {
-  margin-top: 12px;
-}
+.intro-grid h2 { /* Style rules for '.intro-grid h2' */
+  margin-top: 12px; /* Set margin-top to 12px */
+} /* Close CSS rule or block */
 
-.intro-desc {
-  color: var(--muted);
-  font-size: 14px;
-  max-width: 520px;
-}
+.intro-desc { /* Style rules for '.intro-desc' */
+  color: var(--muted); /* Set color to var(--muted) */
+  font-size: 14px; /* Set font-size to 14px */
+  max-width: 520px; /* Set max-width to 520px */
+} /* Close CSS rule or block */
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid var(--border);
-  margin-top: 28px;
-  padding-top: 20px;
-  gap: 16px;
-}
+.stats { /* Style rules for '.stats' */
+  display: grid; /* Set display to grid */
+  grid-template-columns: repeat(3, 1fr); /* Set grid-template-columns to repeat(3, 1fr) */
+  border-top: 1px solid var(--border); /* Set border-top to 1px solid var(--border) */
+  margin-top: 28px; /* Set margin-top to 28px */
+  padding-top: 20px; /* Set padding-top to 20px */
+  gap: 16px; /* Set gap to 16px */
+} /* Close CSS rule or block */
 
-.stats div {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
+.stats div { /* Style rules for '.stats div' */
+  display: flex; /* Set display to flex */
+  flex-direction: column; /* Set flex-direction to column */
+  gap: 3px; /* Set gap to 3px */
+} /* Close CSS rule or block */
 
-.stats strong {
-  font: 700 34px 'Space Grotesk', sans-serif;
-  color: var(--maroon);
-}
+.stats strong { /* Style rules for '.stats strong' */
+  font: 700 34px 'Space Grotesk', sans-serif; /* Set font to 700 34px 'Space Grotesk', sans-serif */
+  color: var(--maroon); /* Set color to var(--maroon) */
+} /* Close CSS rule or block */
 
-.stats span {
-  font-size: 12px;
-  color: var(--muted);
-}
+.stats span { /* Style rules for '.stats span' */
+  font-size: 12px; /* Set font-size to 12px */
+  color: var(--muted); /* Set color to var(--muted) */
+} /* Close CSS rule or block */
 
-.intro-media {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 18px;
-}
+.intro-media { /* Style rules for '.intro-media' */
+  background: var(--surface); /* Set background to var(--surface) */
+  border: 1px solid var(--border); /* Set border to 1px solid var(--border) */
+  border-radius: 14px; /* Set border-radius to 14px */
+  padding: 18px; /* Set padding to 18px */
+} /* Close CSS rule or block */
 
-.intro-media img {
-  width: 100%;
-  height: auto;
-  border-radius: 8px;
-}
+.intro-media img { /* Style rules for '.intro-media img' */
+  width: 100%; /* Set width to 100% */
+  height: auto; /* Set height to auto */
+  border-radius: 8px; /* Set border-radius to 8px */
+} /* Close CSS rule or block */
 
 /* 02: Programs */
-.program-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
+.program-grid { /* Style rules for '.program-grid' */
+  display: grid; /* Set display to grid */
+  grid-template-columns: repeat(3, 1fr); /* Set grid-template-columns to repeat(3, 1fr) */
+  gap: 20px; /* Set gap to 20px */
+} /* Close CSS rule or block */
 
-.program-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
+.program-card { /* Style rules for '.program-card' */
+  background: var(--surface); /* Set background to var(--surface) */
+  border: 1px solid var(--border); /* Set border to 1px solid var(--border) */
+  border-radius: 12px; /* Set border-radius to 12px */
+  padding: 24px; /* Set padding to 24px */
+  display: flex; /* Set display to flex */
+  flex-direction: column; /* Set flex-direction to column */
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; /* Set transition to transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease */
+} /* Close CSS rule or block */
 
-.program-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 18px 36px rgba(31, 36, 45, 0.08);
-  border-color: var(--featured-border);
-}
+.program-card:hover { /* Style rules for '.program-card:hover' */
+  transform: translateY(-6px); /* Set transform to translateY(-6px) */
+  box-shadow: 0 18px 36px rgba(31, 36, 45, 0.08); /* Set box-shadow to 0 18px 36px rgba(31, 36, 45, 0.08) */
+  border-color: var(--featured-border); /* Set border-color to var(--featured-border) */
+} /* Close CSS rule or block */
 
-.program-card.featured {
-  background: var(--featured-fill);
-  border-color: var(--featured-border);
-}
+.program-card.featured { /* Style rules for '.program-card.featured' */
+  background: var(--featured-fill); /* Set background to var(--featured-fill) */
+  border-color: var(--featured-border); /* Set border-color to var(--featured-border) */
+} /* Close CSS rule or block */
 
-.card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-}
+.card-top { /* Style rules for '.card-top' */
+  display: flex; /* Set display to flex */
+  justify-content: space-between; /* Set justify-content to space-between */
+  align-items: center; /* Set align-items to center */
+  margin-bottom: 16px; /* Set margin-bottom to 16px */
+} /* Close CSS rule or block */
 
-.card-badge {
-  background: var(--pill-bg);
-  color: var(--pill-text);
-  font-size: 11px;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
-}
+.card-badge { /* Style rules for '.card-badge' */
+  background: var(--pill-bg); /* Set background to var(--pill-bg) */
+  color: var(--pill-text); /* Set color to var(--pill-text) */
+  font-size: 11px; /* Set font-size to 11px */
+  font-weight: 700; /* Set font-weight to 700 */
+  padding: 4px 10px; /* Set padding to 4px 10px */
+  border-radius: 999px; /* Set border-radius to 999px */
+} /* Close CSS rule or block */
 
-.card-num {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--muted);
-}
+.card-num { /* Style rules for '.card-num' */
+  font-size: 12px; /* Set font-size to 12px */
+  font-weight: 700; /* Set font-weight to 700 */
+  color: var(--muted); /* Set color to var(--muted) */
+} /* Close CSS rule or block */
 
-.program-thumb {
-  background: var(--surface-soft);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  overflow: hidden;
-  margin-bottom: 16px;
-  height: 124px;
-  padding: 10px;
-  display: grid;
-  place-items: center;
-}
+.program-thumb { /* Style rules for '.program-thumb' */
+  background: var(--surface-soft); /* Set background to var(--surface-soft) */
+  border: 1px solid var(--border); /* Set border to 1px solid var(--border) */
+  border-radius: 8px; /* Set border-radius to 8px */
+  overflow: hidden; /* Set overflow to hidden */
+  margin-bottom: 16px; /* Set margin-bottom to 16px */
+  height: 124px; /* Set height to 124px */
+  padding: 10px; /* Set padding to 10px */
+  display: grid; /* Set display to grid */
+  place-items: center; /* Set place-items to center */
+} /* Close CSS rule or block */
 
-.program-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
+.program-thumb img { /* Style rules for '.program-thumb img' */
+  width: 100%; /* Set width to 100% */
+  height: 100%; /* Set height to 100% */
+  object-fit: contain; /* Set object-fit to contain */
+} /* Close CSS rule or block */
 
-.program-card h3 {
-  font-size: 20px;
-  margin-bottom: 8px;
-  color: var(--ink);
-}
+.program-card h3 { /* Style rules for '.program-card h3' */
+  font-size: 20px; /* Set font-size to 20px */
+  margin-bottom: 8px; /* Set margin-bottom to 8px */
+  color: var(--ink); /* Set color to var(--ink) */
+} /* Close CSS rule or block */
 
-.program-card p {
-  font-size: 13px;
-  color: var(--muted);
-}
+.program-card p { /* Style rules for '.program-card p' */
+  font-size: 13px; /* Set font-size to 13px */
+  color: var(--muted); /* Set color to var(--muted) */
+} /* Close CSS rule or block */
 
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 18px;
-}
+.tags { /* Style rules for '.tags' */
+  display: flex; /* Set display to flex */
+  flex-wrap: wrap; /* Set flex-wrap to wrap */
+  gap: 8px; /* Set gap to 8px */
+  margin-top: 18px; /* Set margin-top to 18px */
+} /* Close CSS rule or block */
 
-.tags span {
-  font-size: 11px;
-  padding: 4px 10px;
-  border: 1px solid transparent;
-  background: var(--pill-bg);
-  border-radius: 999px;
-  color: var(--maroon-hover);
-  font-weight: 600;
-}
+.tags span { /* Style rules for '.tags span' */
+  font-size: 11px; /* Set font-size to 11px */
+  padding: 4px 10px; /* Set padding to 4px 10px */
+  border: 1px solid transparent; /* Set border to 1px solid transparent */
+  background: var(--pill-bg); /* Set background to var(--pill-bg) */
+  border-radius: 999px; /* Set border-radius to 999px */
+  color: var(--maroon-hover); /* Set color to var(--maroon-hover) */
+  font-weight: 600; /* Set font-weight to 600 */
+} /* Close CSS rule or block */
 
-.ask-program-btn {
-  margin-top: auto;
-  padding-top: 18px;
-  width: 100%;
-  margin-top: 20px;
-  padding: 11px 16px;
-  border: 0;
-  border-radius: 7px;
-  background: var(--maroon);
-  color: #ffffff;
-  font: 700 12px 'DM Sans', sans-serif;
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
+.ask-program-btn { /* Style rules for '.ask-program-btn' */
+  margin-top: auto; /* Set margin-top to auto */
+  padding-top: 18px; /* Set padding-top to 18px */
+  width: 100%; /* Set width to 100% */
+  margin-top: 20px; /* Set margin-top to 20px */
+  padding: 11px 16px; /* Set padding to 11px 16px */
+  border: 0; /* Set border to 0 */
+  border-radius: 7px; /* Set border-radius to 7px */
+  background: var(--maroon); /* Set background to var(--maroon) */
+  color: #ffffff; /* Set color to #ffffff */
+  font: 700 12px 'DM Sans', sans-serif; /* Set font to 700 12px 'DM Sans', sans-serif */
+  cursor: pointer; /* Set cursor to pointer */
+  transition: background 0.2s ease; /* Set transition to background 0.2s ease */
+} /* Close CSS rule or block */
 
-.ask-program-btn:hover {
-  background: var(--maroon-hover);
-}
+.ask-program-btn:hover { /* Style rules for '.ask-program-btn:hover' */
+  background: var(--maroon-hover); /* Set background to var(--maroon-hover) */
+} /* Close CSS rule or block */
 
 /* 03: Faculty */
-.faculty-layout {
-  display: grid;
-  grid-template-columns: 0.78fr 1.22fr;
-  gap: 48px;
-  align-items: center;
-}
+.faculty-layout { /* Style rules for '.faculty-layout' */
+  display: grid; /* Set display to grid */
+  grid-template-columns: 0.78fr 1.22fr; /* Set grid-template-columns to 0.78fr 1.22fr */
+  gap: 48px; /* Set gap to 48px */
+  align-items: center; /* Set align-items to center */
+} /* Close CSS rule or block */
 
-.faculty-intro h2 {
-  margin: 12px 0 14px;
-}
+.faculty-intro h2 { /* Style rules for '.faculty-intro h2' */
+  margin: 12px 0 14px; /* Set margin to 12px 0 14px */
+} /* Close CSS rule or block */
 
-.faculty-intro p {
-  color: var(--muted);
-  font-size: 14px;
-  max-width: 340px;
-}
+.faculty-intro p { /* Style rules for '.faculty-intro p' */
+  color: var(--muted); /* Set color to var(--muted) */
+  font-size: 14px; /* Set font-size to 14px */
+  max-width: 340px; /* Set max-width to 340px */
+} /* Close CSS rule or block */
 
-.faculty-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-}
+.faculty-grid { /* Style rules for '.faculty-grid' */
+  display: grid; /* Set display to grid */
+  grid-template-columns: repeat(2, 1fr); /* Set grid-template-columns to repeat(2, 1fr) */
+  gap: 14px; /* Set gap to 14px */
+} /* Close CSS rule or block */
 
-.faculty-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 18px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
+.faculty-card { /* Style rules for '.faculty-card' */
+  background: var(--surface); /* Set background to var(--surface) */
+  border: 1px solid var(--border); /* Set border to 1px solid var(--border) */
+  border-radius: 12px; /* Set border-radius to 12px */
+  padding: 18px; /* Set padding to 18px */
+  display: flex; /* Set display to flex */
+  align-items: center; /* Set align-items to center */
+  gap: 14px; /* Set gap to 14px */
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; /* Set transition to transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease */
+} /* Close CSS rule or block */
 
-.faculty-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 26px rgba(31, 36, 45, 0.06);
-  border-color: var(--featured-border);
-}
+.faculty-card:hover { /* Style rules for '.faculty-card:hover' */
+  transform: translateY(-4px); /* Set transform to translateY(-4px) */
+  box-shadow: 0 12px 26px rgba(31, 36, 45, 0.06); /* Set box-shadow to 0 12px 26px rgba(31, 36, 45, 0.06) */
+  border-color: var(--featured-border); /* Set border-color to var(--featured-border) */
+} /* Close CSS rule or block */
 
-.faculty-photo {
-  width: 56px;
-  height: 56px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 2px solid var(--featured-border);
-  background: var(--pill-bg);
-}
+.faculty-photo { /* Style rules for '.faculty-photo' */
+  width: 56px; /* Set width to 56px */
+  height: 56px; /* Set height to 56px */
+  flex-shrink: 0; /* Set flex-shrink to 0 */
+  border-radius: 50%; /* Set border-radius to 50% */
+  overflow: hidden; /* Set overflow to hidden */
+  border: 2px solid var(--featured-border); /* Set border to 2px solid var(--featured-border) */
+  background: var(--pill-bg); /* Set background to var(--pill-bg) */
+} /* Close CSS rule or block */
 
-.faculty-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: saturate(0.8) contrast(1.03);
-}
+.faculty-photo img { /* Style rules for '.faculty-photo img' */
+  width: 100%; /* Set width to 100% */
+  height: 100%; /* Set height to 100% */
+  object-fit: cover; /* Set object-fit to cover */
+  filter: saturate(0.8) contrast(1.03); /* Set filter to saturate(0.8) contrast(1.03) */
+} /* Close CSS rule or block */
 
-.faculty-role {
-  display: inline-block;
-  background: var(--pill-bg);
-  color: var(--pill-text);
-  font-size: 10px;
-  font-weight: 700;
-  padding: 3px 9px;
-  border-radius: 999px;
-  margin-bottom: 6px;
-}
+.faculty-role { /* Style rules for '.faculty-role' */
+  display: inline-block; /* Set display to inline-block */
+  background: var(--pill-bg); /* Set background to var(--pill-bg) */
+  color: var(--pill-text); /* Set color to var(--pill-text) */
+  font-size: 10px; /* Set font-size to 10px */
+  font-weight: 700; /* Set font-weight to 700 */
+  padding: 3px 9px; /* Set padding to 3px 9px */
+  border-radius: 999px; /* Set border-radius to 999px */
+  margin-bottom: 6px; /* Set margin-bottom to 6px */
+} /* Close CSS rule or block */
 
-.faculty-card h3 {
-  font-size: 17px;
-  color: var(--ink);
-}
+.faculty-card h3 { /* Style rules for '.faculty-card h3' */
+  font-size: 17px; /* Set font-size to 17px */
+  color: var(--ink); /* Set color to var(--ink) */
+} /* Close CSS rule or block */
 
-.faculty-card p {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 2px;
-}
+.faculty-card p { /* Style rules for '.faculty-card p' */
+  font-size: 12px; /* Set font-size to 12px */
+  color: var(--muted); /* Set color to var(--muted) */
+  margin-top: 2px; /* Set margin-top to 2px */
+} /* Close CSS rule or block */
 
 /* 04: Experience */
-.experience-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr 1fr;
-  gap: 18px;
-}
+.experience-grid { /* Style rules for '.experience-grid' */
+  display: grid; /* Set display to grid */
+  grid-template-columns: 1.15fr 1fr 1fr; /* Set grid-template-columns to 1.15fr 1fr 1fr */
+  gap: 18px; /* Set gap to 18px */
+} /* Close CSS rule or block */
 
-.experience-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  overflow: hidden;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
+.experience-card { /* Style rules for '.experience-card' */
+  background: var(--surface); /* Set background to var(--surface) */
+  border: 1px solid var(--border); /* Set border to 1px solid var(--border) */
+  border-radius: 12px; /* Set border-radius to 12px */
+  overflow: hidden; /* Set overflow to hidden */
+  transition: transform 0.25s ease, box-shadow 0.25s ease; /* Set transition to transform 0.25s ease, box-shadow 0.25s ease */
+} /* Close CSS rule or block */
 
-.experience-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 18px 36px rgba(31, 36, 45, 0.08);
-}
+.experience-card:hover { /* Style rules for '.experience-card:hover' */
+  transform: translateY(-6px); /* Set transform to translateY(-6px) */
+  box-shadow: 0 18px 36px rgba(31, 36, 45, 0.08); /* Set box-shadow to 0 18px 36px rgba(31, 36, 45, 0.08) */
+} /* Close CSS rule or block */
 
-.experience-visual {
-  height: 195px;
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  background: var(--surface-soft);
-  border-bottom: 1px solid var(--border);
-}
+.experience-visual { /* Style rules for '.experience-visual' */
+  height: 195px; /* Set height to 195px */
+  position: relative; /* Set position to relative */
+  overflow: hidden; /* Set overflow to hidden */
+  display: grid; /* Set display to grid */
+  place-items: center; /* Set place-items to center */
+  background: var(--surface-soft); /* Set background to var(--surface-soft) */
+  border-bottom: 1px solid var(--border); /* Set border-bottom to 1px solid var(--border) */
+} /* Close CSS rule or block */
 
-.visual-one,
-.visual-two,
-.visual-three {
-  background: var(--featured-fill);
-}
+.visual-one, /* Selector/value continuation: .visual-one */
+.visual-two, /* Selector/value continuation: .visual-two */
+.visual-three { /* Style rules for '.visual-three' */
+  background: var(--featured-fill); /* Set background to var(--featured-fill) */
+} /* Close CSS rule or block */
 
-.exp-img {
-  width: 82%;
-  height: 82%;
-  object-fit: contain;
-}
+.exp-img { /* Style rules for '.exp-img' */
+  width: 82%; /* Set width to 82% */
+  height: 82%; /* Set height to 82% */
+  object-fit: contain; /* Set object-fit to contain */
+} /* Close CSS rule or block */
 
-.visual-ring {
-  width: 118px;
-  height: 118px;
-  border: 15px solid rgba(124, 45, 65, 0.22);
-  border-right-color: var(--maroon);
-  border-radius: 50%;
-  animation: experienceSpin 12s linear infinite;
-}
+.visual-ring { /* Style rules for '.visual-ring' */
+  width: 118px; /* Set width to 118px */
+  height: 118px; /* Set height to 118px */
+  border: 15px solid rgba(124, 45, 65, 0.22); /* Set border to 15px solid rgba(124, 45, 65, 0.22) */
+  border-right-color: var(--maroon); /* Set border-right-color to var(--maroon) */
+  border-radius: 50%; /* Set border-radius to 50% */
+  animation: experienceSpin 12s linear infinite; /* Set animation to experienceSpin 12s linear infinite */
+} /* Close CSS rule or block */
 
-.visual-cross {
-  position: absolute;
-  font-size: 38px;
-  color: var(--maroon);
-  left: 22%;
-  top: 18%;
-}
+.visual-cross { /* Style rules for '.visual-cross' */
+  position: absolute; /* Set position to absolute */
+  font-size: 38px; /* Set font-size to 38px */
+  color: var(--maroon); /* Set color to var(--maroon) */
+  left: 22%; /* Set left to 22% */
+  top: 18%; /* Set top to 18% */
+} /* Close CSS rule or block */
 
-.visual-window {
-  width: 145px;
-  height: 105px;
-  border: 1px solid var(--featured-border);
-  border-radius: 8px;
-  background: var(--dark-base);
-  color: #f3d2da;
-  display: block;
-  padding: 12px;
-}
+.visual-window { /* Style rules for '.visual-window' */
+  width: 145px; /* Set width to 145px */
+  height: 105px; /* Set height to 105px */
+  border: 1px solid var(--featured-border); /* Set border to 1px solid var(--featured-border) */
+  border-radius: 8px; /* Set border-radius to 8px */
+  background: var(--dark-base); /* Set background to var(--dark-base) */
+  color: #f3d2da; /* Set color to #f3d2da */
+  display: block; /* Set display to block */
+  padding: 12px; /* Set padding to 12px */
+} /* Close CSS rule or block */
 
-.visual-window i {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--maroon);
-  margin-right: 5px;
-}
+.visual-window i { /* Style rules for '.visual-window i' */
+  display: inline-block; /* Set display to inline-block */
+  width: 6px; /* Set width to 6px */
+  height: 6px; /* Set height to 6px */
+  border-radius: 50%; /* Set border-radius to 50% */
+  background: var(--maroon); /* Set background to var(--maroon) */
+  margin-right: 5px; /* Set margin-right to 5px */
+} /* Close CSS rule or block */
 
-.visual-window b {
-  display: block;
-  font: 600 20px/1.2 monospace;
-  margin: 12px 0 0 12px;
-  letter-spacing: 4px;
-}
+.visual-window b { /* Style rules for '.visual-window b' */
+  display: block; /* Set display to block */
+  font: 600 20px/1.2 monospace; /* Set font to 600 20px/1.2 monospace */
+  margin: 12px 0 0 12px; /* Set margin to 12px 0 0 12px */
+  letter-spacing: 4px; /* Set letter-spacing to 4px */
+} /* Close CSS rule or block */
 
-.visual-caption {
-  position: absolute;
-  bottom: 12px;
-  left: 14px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  font-weight: 700;
-  color: var(--pill-text);
-  background: rgba(255, 255, 255, 0.85);
-  padding: 3px 8px;
-  border-radius: 999px;
-}
+.visual-caption { /* Style rules for '.visual-caption' */
+  position: absolute; /* Set position to absolute */
+  bottom: 12px; /* Set bottom to 12px */
+  left: 14px; /* Set left to 14px */
+  font-size: 9px; /* Set font-size to 9px */
+  letter-spacing: 2px; /* Set letter-spacing to 2px */
+  font-weight: 700; /* Set font-weight to 700 */
+  color: var(--pill-text); /* Set color to var(--pill-text) */
+  background: rgba(255, 255, 255, 0.85); /* Set background to rgba(255, 255, 255, 0.85) */
+  padding: 3px 8px; /* Set padding to 3px 8px */
+  border-radius: 999px; /* Set border-radius to 999px */
+} /* Close CSS rule or block */
 
-@keyframes experienceSpin {
-  to {
-    transform: rotate(335deg);
-  }
-}
+@keyframes experienceSpin { /* Define keyframe animation 'experienceSpin' */
+  to { /* Style rules for 'to' */
+    transform: rotate(335deg); /* Set transform to rotate(335deg) */
+  } /* Close CSS rule or block */
+} /* Close CSS rule or block */
 
-.experience-copy {
-  padding: 22px;
-}
+.experience-copy { /* Style rules for '.experience-copy' */
+  padding: 22px; /* Set padding to 22px */
+} /* Close CSS rule or block */
 
-.experience-copy > span {
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  color: var(--maroon);
-  font-weight: 700;
-}
+.experience-copy > span { /* Style rules for '.experience-copy > span' */
+  font-size: 10px; /* Set font-size to 10px */
+  letter-spacing: 1.5px; /* Set letter-spacing to 1.5px */
+  color: var(--maroon); /* Set color to var(--maroon) */
+  font-weight: 700; /* Set font-weight to 700 */
+} /* Close CSS rule or block */
 
-.experience-copy h3 {
-  font-size: 20px;
-  margin: 8px 0 6px;
-}
+.experience-copy h3 { /* Style rules for '.experience-copy h3' */
+  font-size: 20px; /* Set font-size to 20px */
+  margin: 8px 0 6px; /* Set margin to 8px 0 6px */
+} /* Close CSS rule or block */
 
-.experience-copy p {
-  font-size: 13px;
-  color: var(--muted);
-}
+.experience-copy p { /* Style rules for '.experience-copy p' */
+  font-size: 13px; /* Set font-size to 13px */
+  color: var(--muted); /* Set color to var(--muted) */
+} /* Close CSS rule or block */
 
 /* 05: FAQ */
-.faq-inner {
-  max-width: 1180px;
-  margin: auto;
-  padding: 84px 28px;
-  display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
-  gap: 64px;
-}
+.faq-inner { /* Style rules for '.faq-inner' */
+  max-width: 1180px; /* Set max-width to 1180px */
+  margin: auto; /* Set margin to auto */
+  padding: 84px 28px; /* Set padding to 84px 28px */
+  display: grid; /* Set display to grid */
+  grid-template-columns: 0.8fr 1.2fr; /* Set grid-template-columns to 0.8fr 1.2fr */
+  gap: 64px; /* Set gap to 64px */
+} /* Close CSS rule or block */
 
-.faq-inner h2 {
-  margin-top: 12px;
-}
+.faq-inner h2 { /* Style rules for '.faq-inner h2' */
+  margin-top: 12px; /* Set margin-top to 12px */
+} /* Close CSS rule or block */
 
-.faq-lead {
-  font-size: 14px;
-  color: var(--muted);
-  margin-top: 14px;
-  max-width: 320px;
-}
+.faq-lead { /* Style rules for '.faq-lead' */
+  font-size: 14px; /* Set font-size to 14px */
+  color: var(--muted); /* Set color to var(--muted) */
+  margin-top: 14px; /* Set margin-top to 14px */
+  max-width: 320px; /* Set max-width to 320px */
+} /* Close CSS rule or block */
 
-.faq-list {
-  border-top: 1px solid var(--border);
-}
+.faq-list { /* Style rules for '.faq-list' */
+  border-top: 1px solid var(--border); /* Set border-top to 1px solid var(--border) */
+} /* Close CSS rule or block */
 
-.faq-item {
-  border-bottom: 1px solid var(--border);
-  padding: 18px 0;
-}
+.faq-item { /* Style rules for '.faq-item' */
+  border-bottom: 1px solid var(--border); /* Set border-bottom to 1px solid var(--border) */
+  padding: 18px 0; /* Set padding to 18px 0 */
+} /* Close CSS rule or block */
 
-.faq-item summary {
-  list-style: none;
-  cursor: pointer;
-  display: flex;
-  justify-content: space-between;
-  gap: 18px;
-  font: 600 15px 'Space Grotesk', sans-serif;
-  color: var(--ink);
-}
+.faq-item summary { /* Style rules for '.faq-item summary' */
+  list-style: none; /* Set list-style to none */
+  cursor: pointer; /* Set cursor to pointer */
+  display: flex; /* Set display to flex */
+  justify-content: space-between; /* Set justify-content to space-between */
+  gap: 18px; /* Set gap to 18px */
+  font: 600 15px 'Space Grotesk', sans-serif; /* Set font to 600 15px 'Space Grotesk', sans-serif */
+  color: var(--ink); /* Set color to var(--ink) */
+} /* Close CSS rule or block */
 
-.faq-item summary::-webkit-details-marker {
-  display: none;
-}
+.faq-item summary::-webkit-details-marker { /* Style rules for '.faq-item summary::-webkit-details-marker' */
+  display: none; /* Set display to none */
+} /* Close CSS rule or block */
 
-.faq-item summary span {
-  color: var(--maroon);
-  font-size: 20px;
-  transition: transform 0.2s ease;
-}
+.faq-item summary span { /* Style rules for '.faq-item summary span' */
+  color: var(--maroon); /* Set color to var(--maroon) */
+  font-size: 20px; /* Set font-size to 20px */
+  transition: transform 0.2s ease; /* Set transition to transform 0.2s ease */
+} /* Close CSS rule or block */
 
-.faq-item[open] summary span {
-  transform: rotate(45deg);
-}
+.faq-item[open] summary span { /* Style rules for '.faq-item[open] summary span' */
+  transform: rotate(45deg); /* Set transform to rotate(45deg) */
+} /* Close CSS rule or block */
 
-.faq-item p {
-  font-size: 13px;
-  color: var(--muted);
-  padding: 10px 28px 0 0;
-  max-width: 560px;
-}
+.faq-item p { /* Style rules for '.faq-item p' */
+  font-size: 13px; /* Set font-size to 13px */
+  color: var(--muted); /* Set color to var(--muted) */
+  padding: 10px 28px 0 0; /* Set padding to 10px 28px 0 0 */
+  max-width: 560px; /* Set max-width to 560px */
+} /* Close CSS rule or block */
 
 /* 06: Admission Inquiry */
-.admissions-grid {
-  max-width: 1180px;
-  margin: auto;
-  padding: 84px 28px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 480px);
-  gap: 56px;
-  align-items: start;
-}
+.admissions-grid { /* Style rules for '.admissions-grid' */
+  max-width: 1180px; /* Set max-width to 1180px */
+  margin: auto; /* Set margin to auto */
+  padding: 84px 28px; /* Set padding to 84px 28px */
+  display: grid; /* Set display to grid */
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 480px); /* Set grid-template-columns to minmax(0, 1fr) minmax(320px, 480px) */
+  gap: 56px; /* Set gap to 56px */
+  align-items: start; /* Set align-items to start */
+} /* Close CSS rule or block */
 
-.admission-copy h2 {
-  font-size: clamp(38px, 4.5vw, 56px);
-  margin: 18px 0;
-}
+.admission-copy h2 { /* Style rules for '.admission-copy h2' */
+  font-size: clamp(38px, 4.5vw, 56px); /* Set font-size to clamp(38px, 4.5vw, 56px) */
+  margin: 18px 0; /* Set margin to 18px 0 */
+} /* Close CSS rule or block */
 
-.admission-copy > p {
-  max-width: 420px;
-  color: var(--muted);
-  font-size: 14px;
-}
+.admission-copy > p { /* Style rules for '.admission-copy > p' */
+  max-width: 420px; /* Set max-width to 420px */
+  color: var(--muted); /* Set color to var(--muted) */
+  font-size: 14px; /* Set font-size to 14px */
+} /* Close CSS rule or block */
 
-.contact-line {
-  margin-top: 28px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--ink);
-}
+.contact-line { /* Style rules for '.contact-line' */
+  margin-top: 28px; /* Set margin-top to 28px */
+  font-size: 13px; /* Set font-size to 13px */
+  font-weight: 700; /* Set font-weight to 700 */
+  color: var(--ink); /* Set color to var(--ink) */
+} /* Close CSS rule or block */
 
-.contact-line span {
-  margin-right: 8px;
-  color: var(--maroon);
-}
+.contact-line span { /* Style rules for '.contact-line span' */
+  margin-right: 8px; /* Set margin-right to 8px */
+  color: var(--maroon); /* Set color to var(--maroon) */
+} /* Close CSS rule or block */
 
-.inquiry-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 30px;
-}
+.inquiry-card { /* Style rules for '.inquiry-card' */
+  background: var(--surface); /* Set background to var(--surface) */
+  border: 1px solid var(--border); /* Set border to 1px solid var(--border) */
+  border-radius: 14px; /* Set border-radius to 14px */
+  padding: 30px; /* Set padding to 30px */
+} /* Close CSS rule or block */
 
-.inquiry-card h3 {
-  font-size: 24px;
-  color: var(--ink);
-}
+.inquiry-card h3 { /* Style rules for '.inquiry-card h3' */
+  font-size: 24px; /* Set font-size to 24px */
+  color: var(--ink); /* Set color to var(--ink) */
+} /* Close CSS rule or block */
 
-.form-intro {
-  font-size: 13px;
-  color: var(--muted);
-  margin: 4px 0 18px;
-}
+.form-intro { /* Style rules for '.form-intro' */
+  font-size: 13px; /* Set font-size to 13px */
+  color: var(--muted); /* Set color to var(--muted) */
+  margin: 4px 0 18px; /* Set margin to 4px 0 18px */
+} /* Close CSS rule or block */
 
-.gate-card {
-  text-align: center;
-  background: var(--surface-soft);
-}
+.gate-card { /* Style rules for '.gate-card' */
+  text-align: center; /* Set text-align to center */
+  background: var(--surface-soft); /* Set background to var(--surface-soft) */
+} /* Close CSS rule or block */
 
-.form-group {
-  margin-bottom: 14px;
-}
+.form-group { /* Style rules for '.form-group' */
+  margin-bottom: 14px; /* Set margin-bottom to 14px */
+} /* Close CSS rule or block */
 
-.form-group label {
-  display: block;
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 6px;
-  color: var(--ink);
-}
+.form-group label { /* Style rules for '.form-group label' */
+  display: block; /* Set display to block */
+  font-size: 12px; /* Set font-size to 12px */
+  font-weight: 700; /* Set font-weight to 700 */
+  margin-bottom: 6px; /* Set margin-bottom to 6px */
+  color: var(--ink); /* Set color to var(--ink) */
+} /* Close CSS rule or block */
 
-.required {
-  color: var(--maroon);
-}
+.required { /* Style rules for '.required' */
+  color: var(--maroon); /* Set color to var(--maroon) */
+} /* Close CSS rule or block */
 
-.label-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
+.label-row { /* Style rules for '.label-row' */
+  display: flex; /* Set display to flex */
+  justify-content: space-between; /* Set justify-content to space-between */
+  align-items: center; /* Set align-items to center */
+} /* Close CSS rule or block */
 
-.char-counter {
-  font-size: 11px;
-  color: var(--muted);
-}
+.char-counter { /* Style rules for '.char-counter' */
+  font-size: 11px; /* Set font-size to 11px */
+  color: var(--muted); /* Set color to var(--muted) */
+} /* Close CSS rule or block */
 
-.inquiry-card input,
-.inquiry-card select,
-.inquiry-card textarea,
-.modal-dialog input {
-  width: 100%;
-  padding: 11px 12px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--ink);
-  font: 13px 'DM Sans', sans-serif;
-  border-radius: 7px;
-}
+.inquiry-card input, /* Selector/value continuation: .inquiry-card input */
+.inquiry-card select, /* Selector/value continuation: .inquiry-card select */
+.inquiry-card textarea, /* Selector/value continuation: .inquiry-card textarea */
+.modal-dialog input { /* Style rules for '.modal-dialog input' */
+  width: 100%; /* Set width to 100% */
+  padding: 11px 12px; /* Set padding to 11px 12px */
+  border: 1px solid var(--border); /* Set border to 1px solid var(--border) */
+  background: var(--surface); /* Set background to var(--surface) */
+  color: var(--ink); /* Set color to var(--ink) */
+  font: 13px 'DM Sans', sans-serif; /* Set font to 13px 'DM Sans', sans-serif */
+  border-radius: 7px; /* Set border-radius to 7px */
+} /* Close CSS rule or block */
 
-.inquiry-card textarea {
-  resize: vertical;
-  min-height: 92px;
-}
+.inquiry-card textarea { /* Style rules for '.inquiry-card textarea' */
+  resize: vertical; /* Set resize to vertical */
+  min-height: 92px; /* Set min-height to 92px */
+} /* Close CSS rule or block */
 
-.inquiry-card input[readonly] {
-  background: var(--surface-soft);
-  color: var(--muted);
-}
+.inquiry-card input[readonly] { /* Style rules for '.inquiry-card input[readonly]' */
+  background: var(--surface-soft); /* Set background to var(--surface-soft) */
+  color: var(--muted); /* Set color to var(--muted) */
+} /* Close CSS rule or block */
 
-.inquiry-card input:focus,
-.inquiry-card select:focus,
-.inquiry-card textarea:focus,
-.modal-dialog input:focus {
-  outline: 2px solid var(--featured-border);
-  border-color: var(--maroon);
-}
+.inquiry-card input:focus, /* Selector/value continuation: .inquiry-card input:focus */
+.inquiry-card select:focus, /* Selector/value continuation: .inquiry-card select:focus */
+.inquiry-card textarea:focus, /* Selector/value continuation: .inquiry-card textarea:focus */
+.modal-dialog input:focus { /* Style rules for '.modal-dialog input:focus' */
+  outline: 2px solid var(--featured-border); /* Set outline to 2px solid var(--featured-border) */
+  border-color: var(--maroon); /* Set border-color to var(--maroon) */
+} /* Close CSS rule or block */
 
-.inquiry-card input.invalid,
-.inquiry-card select.invalid,
-.inquiry-card textarea.invalid {
-  border-color: var(--maroon);
-}
+.inquiry-card input.invalid, /* Selector/value continuation: .inquiry-card input.invalid */
+.inquiry-card select.invalid, /* Selector/value continuation: .inquiry-card select.invalid */
+.inquiry-card textarea.invalid { /* Style rules for '.inquiry-card textarea.invalid' */
+  border-color: var(--maroon); /* Set border-color to var(--maroon) */
+} /* Close CSS rule or block */
 
-.error-text {
-  display: block;
-  color: var(--maroon);
-  font-size: 11px;
-  margin-top: 4px;
-  min-height: 15px;
-}
+.error-text { /* Style rules for '.error-text' */
+  display: block; /* Set display to block */
+  color: var(--maroon); /* Set color to var(--maroon) */
+  font-size: 11px; /* Set font-size to 11px */
+  margin-top: 4px; /* Set margin-top to 4px */
+  min-height: 15px; /* Set min-height to 15px */
+} /* Close CSS rule or block */
 
-.demo-note {
-  display: block;
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 12px;
-  text-align: center;
-}
+.demo-note { /* Style rules for '.demo-note' */
+  display: block; /* Set display to block */
+  color: var(--muted); /* Set color to var(--muted) */
+  font-size: 11px; /* Set font-size to 11px */
+  margin-top: 12px; /* Set margin-top to 12px */
+  text-align: center; /* Set text-align to center */
+} /* Close CSS rule or block */
 
-.feedback-box {
-  margin-top: 14px;
-  padding: 11px 14px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 600;
-}
+.feedback-box { /* Style rules for '.feedback-box' */
+  margin-top: 14px; /* Set margin-top to 14px */
+  padding: 11px 14px; /* Set padding to 11px 14px */
+  border-radius: 8px; /* Set border-radius to 8px */
+  font-size: 13px; /* Set font-size to 13px */
+  font-weight: 600; /* Set font-weight to 600 */
+} /* Close CSS rule or block */
 
-.feedback-box.success {
-  background: var(--featured-fill);
-  color: var(--pill-text);
-  border: 1px solid var(--featured-border);
-}
+.feedback-box.success { /* Style rules for '.feedback-box.success' */
+  background: var(--featured-fill); /* Set background to var(--featured-fill) */
+  color: var(--pill-text); /* Set color to var(--pill-text) */
+  border: 1px solid var(--featured-border); /* Set border to 1px solid var(--featured-border) */
+} /* Close CSS rule or block */
 
-.feedback-box.error {
-  background: #fde8ec;
-  color: #8b1e34;
-  border: 1px solid #e7b5c0;
-}
+.feedback-box.error { /* Style rules for '.feedback-box.error' */
+  background: #fde8ec; /* Set background to #fde8ec */
+  color: #8b1e34; /* Set color to #8b1e34 */
+  border: 1px solid #e7b5c0; /* Set border to 1px solid #e7b5c0 */
+} /* Close CSS rule or block */
 
 /* 07: My Inquiries Table */
-.table-wrap {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  overflow-x: auto;
-}
+.table-wrap { /* Style rules for '.table-wrap' */
+  background: var(--surface); /* Set background to var(--surface) */
+  border: 1px solid var(--border); /* Set border to 1px solid var(--border) */
+  border-radius: 14px; /* Set border-radius to 14px */
+  overflow-x: auto; /* Set overflow-x to auto */
+} /* Close CSS rule or block */
 
-.inquiries-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-  text-align: left;
-}
+.inquiries-table { /* Style rules for '.inquiries-table' */
+  width: 100%; /* Set width to 100% */
+  border-collapse: collapse; /* Set border-collapse to collapse */
+  font-size: 13px; /* Set font-size to 13px */
+  text-align: left; /* Set text-align to left */
+} /* Close CSS rule or block */
 
-.inquiries-table th {
-  background: var(--surface-soft);
-  color: var(--ink);
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 12px;
-  letter-spacing: 0.5px;
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--border);
-}
+.inquiries-table th { /* Style rules for '.inquiries-table th' */
+  background: var(--surface-soft); /* Set background to var(--surface-soft) */
+  color: var(--ink); /* Set color to var(--ink) */
+  font-family: 'Space Grotesk', sans-serif; /* Set font-family to 'Space Grotesk', sans-serif */
+  font-size: 12px; /* Set font-size to 12px */
+  letter-spacing: 0.5px; /* Set letter-spacing to 0.5px */
+  padding: 14px 16px; /* Set padding to 14px 16px */
+  border-bottom: 1px solid var(--border); /* Set border-bottom to 1px solid var(--border) */
+} /* Close CSS rule or block */
 
-.inquiries-table td {
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--border);
-  color: var(--muted);
-  vertical-align: top;
-}
+.inquiries-table td { /* Style rules for '.inquiries-table td' */
+  padding: 14px 16px; /* Set padding to 14px 16px */
+  border-bottom: 1px solid var(--border); /* Set border-bottom to 1px solid var(--border) */
+  color: var(--muted); /* Set color to var(--muted) */
+  vertical-align: top; /* Set vertical-align to top */
+} /* Close CSS rule or block */
 
-.inquiries-table td:first-child {
-  font-weight: 700;
-  color: var(--maroon);
-  white-space: nowrap;
-}
+.inquiries-table td:first-child { /* Style rules for '.inquiries-table td:first-child' */
+  font-weight: 700; /* Set font-weight to 700 */
+  color: var(--maroon); /* Set color to var(--maroon) */
+  white-space: nowrap; /* Set white-space to nowrap */
+} /* Close CSS rule or block */
 
-.status-pill {
-  display: inline-block;
-  background: var(--pill-bg);
-  color: var(--pill-text);
-  font-size: 11px;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
-}
+.status-pill { /* Style rules for '.status-pill' */
+  display: inline-block; /* Set display to inline-block */
+  background: var(--pill-bg); /* Set background to var(--pill-bg) */
+  color: var(--pill-text); /* Set color to var(--pill-text) */
+  font-size: 11px; /* Set font-size to 11px */
+  font-weight: 700; /* Set font-weight to 700 */
+  padding: 4px 10px; /* Set padding to 4px 10px */
+  border-radius: 999px; /* Set border-radius to 999px */
+} /* Close CSS rule or block */
 
 /* Footer */
-.footer {
-  background: var(--dark-base);
-  color: #c5ccd8;
-  padding: 36px max(7vw, 28px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 10px;
-}
+.footer { /* Style rules for '.footer' */
+  background: var(--dark-base); /* Set background to var(--dark-base) */
+  color: #c5ccd8; /* Set color to #c5ccd8 */
+  padding: 36px max(7vw, 28px); /* Set padding to 36px max(7vw, 28px) */
+  display: flex; /* Set display to flex */
+  flex-direction: column; /* Set flex-direction to column */
+  align-items: center; /* Set align-items to center */
+  justify-content: center; /* Set justify-content to center */
+  text-align: center; /* Set text-align to center */
+  gap: 10px; /* Set gap to 10px */
+} /* Close CSS rule or block */
 
-.footer > p {
-  font-size: 13px;
-}
+.footer > p { /* Style rules for '.footer > p' */
+  font-size: 13px; /* Set font-size to 13px */
+} /* Close CSS rule or block */
 
-.footer > span {
-  font-size: 11px;
-  color: #9ba5b8;
-}
+.footer > span { /* Style rules for '.footer > span' */
+  font-size: 11px; /* Set font-size to 11px */
+  color: #9ba5b8; /* Set color to #9ba5b8 */
+} /* Close CSS rule or block */
 
 /* Auth Modal */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(24, 32, 44, 0.72);
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  z-index: 200;
-}
+.modal-overlay { /* Style rules for '.modal-overlay' */
+  position: fixed; /* Set position to fixed */
+  inset: 0; /* Set inset to 0 */
+  background: rgba(24, 32, 44, 0.72); /* Set background to rgba(24, 32, 44, 0.72) */
+  display: grid; /* Set display to grid */
+  place-items: center; /* Set place-items to center */
+  padding: 20px; /* Set padding to 20px */
+  z-index: 200; /* Set z-index to 200 */
+} /* Close CSS rule or block */
 
-.modal-dialog {
-  width: 100%;
-  max-width: 430px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 26px;
-  box-shadow: 0 24px 60px rgba(24, 32, 44, 0.3);
-}
+.modal-dialog { /* Style rules for '.modal-dialog' */
+  width: 100%; /* Set width to 100% */
+  max-width: 430px; /* Set max-width to 430px */
+  background: var(--surface); /* Set background to var(--surface) */
+  border: 1px solid var(--border); /* Set border to 1px solid var(--border) */
+  border-radius: 14px; /* Set border-radius to 14px */
+  padding: 26px; /* Set padding to 26px */
+  box-shadow: 0 24px 60px rgba(24, 32, 44, 0.3); /* Set box-shadow to 0 24px 60px rgba(24, 32, 44, 0.3) */
+} /* Close CSS rule or block */
 
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-}
+.modal-header { /* Style rules for '.modal-header' */
+  display: flex; /* Set display to flex */
+  justify-content: space-between; /* Set justify-content to space-between */
+  align-items: center; /* Set align-items to center */
+  margin-bottom: 16px; /* Set margin-bottom to 16px */
+} /* Close CSS rule or block */
 
-.modal-header h2 {
-  font-size: 22px;
-}
+.modal-header h2 { /* Style rules for '.modal-header h2' */
+  font-size: 22px; /* Set font-size to 22px */
+} /* Close CSS rule or block */
 
-.modal-close {
-  background: none;
-  border: 0;
-  font-size: 26px;
-  line-height: 1;
-  color: var(--muted);
-  cursor: pointer;
-}
+.modal-close { /* Style rules for '.modal-close' */
+  background: none; /* Set background to none */
+  border: 0; /* Set border to 0 */
+  font-size: 26px; /* Set font-size to 26px */
+  line-height: 1; /* Set line-height to 1 */
+  color: var(--muted); /* Set color to var(--muted) */
+  cursor: pointer; /* Set cursor to pointer */
+} /* Close CSS rule or block */
 
-.auth-tabs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-bottom: 18px;
-  background: var(--surface-soft);
-  padding: 4px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-}
+.auth-tabs { /* Style rules for '.auth-tabs' */
+  display: grid; /* Set display to grid */
+  grid-template-columns: 1fr 1fr; /* Set grid-template-columns to 1fr 1fr */
+  gap: 8px; /* Set gap to 8px */
+  margin-bottom: 18px; /* Set margin-bottom to 18px */
+  background: var(--surface-soft); /* Set background to var(--surface-soft) */
+  padding: 4px; /* Set padding to 4px */
+  border-radius: 8px; /* Set border-radius to 8px */
+  border: 1px solid var(--border); /* Set border to 1px solid var(--border) */
+} /* Close CSS rule or block */
 
-.auth-tab {
-  border: 0;
-  background: transparent;
-  padding: 9px 12px;
-  border-radius: 6px;
-  font: 700 13px 'DM Sans', sans-serif;
-  color: var(--muted);
-  cursor: pointer;
-}
+.auth-tab { /* Style rules for '.auth-tab' */
+  border: 0; /* Set border to 0 */
+  background: transparent; /* Set background to transparent */
+  padding: 9px 12px; /* Set padding to 9px 12px */
+  border-radius: 6px; /* Set border-radius to 6px */
+  font: 700 13px 'DM Sans', sans-serif; /* Set font to 700 13px 'DM Sans', sans-serif */
+  color: var(--muted); /* Set color to var(--muted) */
+  cursor: pointer; /* Set cursor to pointer */
+} /* Close CSS rule or block */
 
-.auth-tab.active {
-  background: var(--maroon);
-  color: #ffffff;
-}
+.auth-tab.active { /* Style rules for '.auth-tab.active' */
+  background: var(--maroon); /* Set background to var(--maroon) */
+  color: #ffffff; /* Set color to #ffffff */
+} /* Close CSS rule or block */
 
-.password-row {
-  display: flex;
-  gap: 8px;
-}
+.password-row { /* Style rules for '.password-row' */
+  display: flex; /* Set display to flex */
+  gap: 8px; /* Set gap to 8px */
+} /* Close CSS rule or block */
 
-.toggle-pw-btn {
-  flex-shrink: 0;
-  padding: 0 12px;
-  border: 1px solid var(--border);
-  background: var(--surface-soft);
-  color: var(--ink);
-  border-radius: 7px;
-  font: 600 12px 'DM Sans', sans-serif;
-  cursor: pointer;
-}
+.toggle-pw-btn { /* Style rules for '.toggle-pw-btn' */
+  flex-shrink: 0; /* Set flex-shrink to 0 */
+  padding: 0 12px; /* Set padding to 0 12px */
+  border: 1px solid var(--border); /* Set border to 1px solid var(--border) */
+  background: var(--surface-soft); /* Set background to var(--surface-soft) */
+  color: var(--ink); /* Set color to var(--ink) */
+  border-radius: 7px; /* Set border-radius to 7px */
+  font: 600 12px 'DM Sans', sans-serif; /* Set font to 600 12px 'DM Sans', sans-serif */
+  cursor: pointer; /* Set cursor to pointer */
+} /* Close CSS rule or block */
 
 /* Scroll Reveal & Back to Top */
-.js-reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
+.js-reveal { /* Style rules for '.js-reveal' */
+  opacity: 0; /* Set opacity to 0 */
+  transform: translateY(22px); /* Set transform to translateY(22px) */
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1); /* Set transition to opacity 0.65s ease, transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) */
+} /* Close CSS rule or block */
 
-.js-reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
+.js-reveal.is-visible { /* Style rules for '.js-reveal.is-visible' */
+  opacity: 1; /* Set opacity to 1 */
+  transform: translateY(0); /* Set transform to translateY(0) */
+} /* Close CSS rule or block */
 
-.back-to-top {
-  position: fixed;
-  right: 22px;
-  bottom: 22px;
-  z-index: 40;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  background: var(--maroon);
-  color: #ffffff;
-  font-size: 20px;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(10px);
-  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
-  cursor: pointer;
-}
+.back-to-top { /* Style rules for '.back-to-top' */
+  position: fixed; /* Set position to fixed */
+  right: 22px; /* Set right to 22px */
+  bottom: 22px; /* Set bottom to 22px */
+  z-index: 40; /* Set z-index to 40 */
+  width: 44px; /* Set width to 44px */
+  height: 44px; /* Set height to 44px */
+  border: 1px solid var(--border); /* Set border to 1px solid var(--border) */
+  border-radius: 50%; /* Set border-radius to 50% */
+  background: var(--maroon); /* Set background to var(--maroon) */
+  color: #ffffff; /* Set color to #ffffff */
+  font-size: 20px; /* Set font-size to 20px */
+  opacity: 0; /* Set opacity to 0 */
+  visibility: hidden; /* Set visibility to hidden */
+  transform: translateY(10px); /* Set transform to translateY(10px) */
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease; /* Set transition to opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease */
+  cursor: pointer; /* Set cursor to pointer */
+} /* Close CSS rule or block */
 
-.back-to-top.visible {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-}
+.back-to-top.visible { /* Style rules for '.back-to-top.visible' */
+  opacity: 1; /* Set opacity to 1 */
+  visibility: visible; /* Set visibility to visible */
+  transform: translateY(0); /* Set transform to translateY(0) */
+} /* Close CSS rule or block */
 
 /* Responsive */
-@media (max-width: 1024px) {
-  .nav-right {
-    gap: 14px;
-  }
-  .nav-links {
-    gap: 16px;
-  }
-  .admissions-grid {
-    gap: 36px;
-  }
-}
+@media (max-width: 1024px) { /* Responsive or preference media query: @media (max-width: 1024px) */
+  .nav-right { /* Style rules for '.nav-right' */
+    gap: 14px; /* Set gap to 14px */
+  } /* Close CSS rule or block */
+  .nav-links { /* Style rules for '.nav-links' */
+    gap: 16px; /* Set gap to 16px */
+  } /* Close CSS rule or block */
+  .admissions-grid { /* Style rules for '.admissions-grid' */
+    gap: 36px; /* Set gap to 36px */
+  } /* Close CSS rule or block */
+} /* Close CSS rule or block */
 
-@media (max-width: 900px) {
-  .navbar {
-    padding: 14px 20px;
-  }
-  .menu-toggle {
-    display: block;
-    order: 3;
-  }
-  .nav-right {
-    gap: 12px;
-  }
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background: var(--dark-base);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    padding: 20px;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 16px;
-    z-index: 60;
-  }
-  .nav-links.show {
-    display: flex;
-  }
-  .nav-links .nav-cta {
-    display: inline-block;
-    text-align: center;
-  }
-  .hero {
-    grid-template-columns: 1fr;
-    min-height: auto;
-    padding: 56px 24px;
-  }
-  .hero-art {
-    height: 300px;
-  }
-  .intro-grid,
-  .faculty-layout,
-  .admissions-grid,
-  .faq-inner {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-  .program-grid,
-  .experience-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-  .experience-large {
-    grid-column: 1 / -1;
-  }
-  .section-heading {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
+@media (max-width: 900px) { /* Responsive or preference media query: @media (max-width: 900px) */
+  .navbar { /* Style rules for '.navbar' */
+    padding: 14px 20px; /* Set padding to 14px 20px */
+  } /* Close CSS rule or block */
+  .menu-toggle { /* Style rules for '.menu-toggle' */
+    display: block; /* Set display to block */
+    order: 3; /* Set order to 3 */
+  } /* Close CSS rule or block */
+  .nav-right { /* Style rules for '.nav-right' */
+    gap: 12px; /* Set gap to 12px */
+  } /* Close CSS rule or block */
+  .nav-links { /* Style rules for '.nav-links' */
+    display: none; /* Set display to none */
+    position: absolute; /* Set position to absolute */
+    top: 100%; /* Set top to 100% */
+    left: 0; /* Set left to 0 */
+    right: 0; /* Set right to 0 */
+    background: var(--dark-base); /* Set background to var(--dark-base) */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12); /* Set border-bottom to 1px solid rgba(255, 255, 255, 0.12) */
+    padding: 20px; /* Set padding to 20px */
+    flex-direction: column; /* Set flex-direction to column */
+    align-items: stretch; /* Set align-items to stretch */
+    gap: 16px; /* Set gap to 16px */
+    z-index: 60; /* Set z-index to 60 */
+  } /* Close CSS rule or block */
+  .nav-links.show { /* Style rules for '.nav-links.show' */
+    display: flex; /* Set display to flex */
+  } /* Close CSS rule or block */
+  .nav-links .nav-cta { /* Style rules for '.nav-links .nav-cta' */
+    display: inline-block; /* Set display to inline-block */
+    text-align: center; /* Set text-align to center */
+  } /* Close CSS rule or block */
+  .hero { /* Style rules for '.hero' */
+    grid-template-columns: 1fr; /* Set grid-template-columns to 1fr */
+    min-height: auto; /* Set min-height to auto */
+    padding: 56px 24px; /* Set padding to 56px 24px */
+  } /* Close CSS rule or block */
+  .hero-art { /* Style rules for '.hero-art' */
+    height: 300px; /* Set height to 300px */
+  } /* Close CSS rule or block */
+  .intro-grid, /* Selector/value continuation: .intro-grid */
+  .faculty-layout, /* Selector/value continuation: .faculty-layout */
+  .admissions-grid, /* Selector/value continuation: .admissions-grid */
+  .faq-inner { /* Style rules for '.faq-inner' */
+    grid-template-columns: 1fr; /* Set grid-template-columns to 1fr */
+    gap: 32px; /* Set gap to 32px */
+  } /* Close CSS rule or block */
+  .program-grid, /* Selector/value continuation: .program-grid */
+  .experience-grid { /* Style rules for '.experience-grid' */
+    grid-template-columns: 1fr 1fr; /* Set grid-template-columns to 1fr 1fr */
+  } /* Close CSS rule or block */
+  .experience-large { /* Style rules for '.experience-large' */
+    grid-column: 1 / -1; /* Set grid-column to 1 / -1 */
+  } /* Close CSS rule or block */
+  .section-heading { /* Style rules for '.section-heading' */
+    flex-direction: column; /* Set flex-direction to column */
+    align-items: flex-start; /* Set align-items to flex-start */
+  } /* Close CSS rule or block */
+} /* Close CSS rule or block */
 
-@media (max-width: 640px) {
-  .user-pill {
-    max-width: 110px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .hero {
-    padding: 44px 18px;
-  }
-  .hero-art {
-    height: 250px;
-  }
-  .orbit-one {
-    width: 220px;
-    height: 220px;
-  }
-  .orbit-two {
-    width: 280px;
-    height: 135px;
-  }
-  .art-core {
-    width: 145px;
-    height: 145px;
-    font-size: 15px;
-  }
-  .program-grid,
-  .faculty-grid,
-  .experience-grid {
-    grid-template-columns: 1fr;
-  }
-  .experience-large {
-    grid-column: auto;
-  }
-  .section-wrap,
-  .admissions-grid,
-  .faq-inner {
-    padding: 56px 18px;
-  }
-  .footer {
-    padding: 28px 18px;
-  }
-}
+@media (max-width: 640px) { /* Responsive or preference media query: @media (max-width: 640px) */
+  .user-pill { /* Style rules for '.user-pill' */
+    max-width: 110px; /* Set max-width to 110px */
+    overflow: hidden; /* Set overflow to hidden */
+    text-overflow: ellipsis; /* Set text-overflow to ellipsis */
+    white-space: nowrap; /* Set white-space to nowrap */
+  } /* Close CSS rule or block */
+  .hero { /* Style rules for '.hero' */
+    padding: 44px 18px; /* Set padding to 44px 18px */
+  } /* Close CSS rule or block */
+  .hero-art { /* Style rules for '.hero-art' */
+    height: 250px; /* Set height to 250px */
+  } /* Close CSS rule or block */
+  .orbit-one { /* Style rules for '.orbit-one' */
+    width: 220px; /* Set width to 220px */
+    height: 220px; /* Set height to 220px */
+  } /* Close CSS rule or block */
+  .orbit-two { /* Style rules for '.orbit-two' */
+    width: 280px; /* Set width to 280px */
+    height: 135px; /* Set height to 135px */
+  } /* Close CSS rule or block */
+  .art-core { /* Style rules for '.art-core' */
+    width: 145px; /* Set width to 145px */
+    height: 145px; /* Set height to 145px */
+    font-size: 15px; /* Set font-size to 15px */
+  } /* Close CSS rule or block */
+  .program-grid, /* Selector/value continuation: .program-grid */
+  .faculty-grid, /* Selector/value continuation: .faculty-grid */
+  .experience-grid { /* Style rules for '.experience-grid' */
+    grid-template-columns: 1fr; /* Set grid-template-columns to 1fr */
+  } /* Close CSS rule or block */
+  .experience-large { /* Style rules for '.experience-large' */
+    grid-column: auto; /* Set grid-column to auto */
+  } /* Close CSS rule or block */
+  .section-wrap, /* Selector/value continuation: .section-wrap */
+  .admissions-grid, /* Selector/value continuation: .admissions-grid */
+  .faq-inner { /* Style rules for '.faq-inner' */
+    padding: 56px 18px; /* Set padding to 56px 18px */
+  } /* Close CSS rule or block */
+  .footer { /* Style rules for '.footer' */
+    padding: 28px 18px; /* Set padding to 28px 18px */
+  } /* Close CSS rule or block */
+} /* Close CSS rule or block */
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) { /* Responsive or preference media query: @media (prefers-reduced-motion: reduce) */
   *, *::before, *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-  .js-reveal {
-    opacity: 1;
-    transform: none;
-  }
-}
+    scroll-behavior: auto !important; /* Set scroll-behavior to auto !important */
+    animation-duration: 0.01ms !important; /* Set animation-duration to 0.01ms !important */
+    animation-iteration-count: 1 !important; /* Set animation-iteration-count to 1 !important */
+    transition-duration: 0.01ms !important; /* Set transition-duration to 0.01ms !important */
+  } /* Close CSS rule or block */
+  .js-reveal { /* Style rules for '.js-reveal' */
+    opacity: 1; /* Set opacity to 1 */
+    transform: none; /* Set transform to none */
+  } /* Close CSS rule or block */
+} /* Close CSS rule or block */
 
 /* =========================================================
    ANIMATIONS
    ========================================================= */
-@keyframes riseIn   { from { opacity: 0; transform: translateY(28px); } }
-@keyframes zoomIn   { from { opacity: 0; transform: scale(0.85); } }
-@keyframes dropIn   { from { opacity: 0; transform: translateY(-14px); } }
-@keyframes popIn    { from { opacity: 0; transform: translateY(18px) scale(0.95); } }
-@keyframes fadeIn   { from { opacity: 0; } }
-@keyframes lineGrow { from { transform: scaleX(0); } }
-@keyframes shake {
-  20%, 60% { translate: -6px 0; }
-  40%, 80% { translate: 6px 0; }
-}
-@keyframes orbitTwo {
-  from { transform: rotate(42deg); }
-  to   { transform: rotate(-318deg); }
-}
+@keyframes riseIn   { from { opacity: 0; transform: translateY(28px); } } /* Define keyframe animation 'riseIn' */
+@keyframes zoomIn   { from { opacity: 0; transform: scale(0.85); } } /* Define keyframe animation 'zoomIn' */
+@keyframes dropIn   { from { opacity: 0; transform: translateY(-14px); } } /* Define keyframe animation 'dropIn' */
+@keyframes popIn    { from { opacity: 0; transform: translateY(18px) scale(0.95); } } /* Define keyframe animation 'popIn' */
+@keyframes fadeIn   { from { opacity: 0; } } /* Define keyframe animation 'fadeIn' */
+@keyframes lineGrow { from { transform: scaleX(0); } } /* Define keyframe animation 'lineGrow' */
+@keyframes shake { /* Define keyframe animation 'shake' */
+  20%, 60% { translate: -6px 0; } /* Set 20%, 60% { translate to -6px 0; } */
+  40%, 80% { translate: 6px 0; } /* Set 40%, 80% { translate to 6px 0; } */
+} /* Close CSS rule or block */
+@keyframes orbitTwo { /* Define keyframe animation 'orbitTwo' */
+  from { transform: rotate(42deg); } /* Set from { transform to rotate(42deg); } */
+  to   { transform: rotate(-318deg); } /* Set to   { transform to rotate(-318deg); } */
+} /* Close CSS rule or block */
 
 /* Page load: header and hero */
-.navbar        { animation: dropIn 0.6s ease backwards; }
-.eyebrow       { animation: riseIn 0.7s ease 0.10s backwards; }
-.eyebrow span  { transform-origin: left; animation: lineGrow 0.8s ease 0.50s backwards; }
-.hero h1       { animation: riseIn 0.8s ease 0.22s backwards; }
-.hero-text     { animation: riseIn 0.8s ease 0.36s backwards; }
-.hero-actions  { animation: riseIn 0.8s ease 0.50s backwards; }
-.hero-art      { animation: zoomIn 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s backwards;
-                 transition: translate 0.3s ease-out; will-change: translate; }
-.orbit-two     { animation: orbitTwo 30s linear infinite; }
+.navbar        { animation: dropIn 0.6s ease backwards; } /* Set .navbar        { animation to dropIn 0.6s ease backwards; } */
+.eyebrow       { animation: riseIn 0.7s ease 0.10s backwards; } /* Set .eyebrow       { animation to riseIn 0.7s ease 0.10s backwards; } */
+.eyebrow span  { transform-origin: left; animation: lineGrow 0.8s ease 0.50s backwards; } /* Set .eyebrow span  { transform-origin to left; animation: lineGrow 0.8s ease 0.50s backwards; } */
+.hero h1       { animation: riseIn 0.8s ease 0.22s backwards; } /* Set .hero h1       { animation to riseIn 0.8s ease 0.22s backwards; } */
+.hero-text     { animation: riseIn 0.8s ease 0.36s backwards; } /* Set .hero-text     { animation to riseIn 0.8s ease 0.36s backwards; } */
+.hero-actions  { animation: riseIn 0.8s ease 0.50s backwards; } /* Set .hero-actions  { animation to riseIn 0.8s ease 0.50s backwards; } */
+.hero-art      { animation: zoomIn 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s backwards; /* Set .hero-art      { animation to zoomIn 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s backwards */
+                 transition: translate 0.3s ease-out; will-change: translate; } /* Set transition to translate 0.3s ease-out; will-change: translate; } */
+.orbit-two     { animation: orbitTwo 30s linear infinite; } /* Set .orbit-two     { animation to orbitTwo 30s linear infinite; } */
 
 /* Modal, menu, FAQ, form feedback, table rows */
-.modal-overlay           { animation: fadeIn 0.25s ease; }
-.modal-dialog            { animation: popIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.auth-form               { animation: riseIn 0.3s ease; }
-.faq-item[open] p        { animation: dropIn 0.3s ease; }
-.feedback-box            { animation: popIn 0.35s ease; }
-.inquiry-card .shake     { animation: shake 0.4s ease; }
-.inquiries-table tbody tr { animation: riseIn 0.45s ease backwards; }
-.user-controls           { animation: fadeIn 0.4s ease; }
-@media (max-width: 900px) {
-  .nav-links.show { animation: dropIn 0.25s ease; }
-}
+.modal-overlay           { animation: fadeIn 0.25s ease; } /* Set .modal-overlay           { animation to fadeIn 0.25s ease; } */
+.modal-dialog            { animation: popIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); } /* Set .modal-dialog            { animation to popIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); } */
+.auth-form               { animation: riseIn 0.3s ease; } /* Set .auth-form               { animation to riseIn 0.3s ease; } */
+.faq-item[open] p        { animation: dropIn 0.3s ease; } /* Set .faq-item[open] p        { animation to dropIn 0.3s ease; } */
+.feedback-box            { animation: popIn 0.35s ease; } /* Set .feedback-box            { animation to popIn 0.35s ease; } */
+.inquiry-card .shake     { animation: shake 0.4s ease; } /* Set .inquiry-card .shake     { animation to shake 0.4s ease; } */
+.inquiries-table tbody tr { animation: riseIn 0.45s ease backwards; } /* Set .inquiries-table tbody tr { animation to riseIn 0.45s ease backwards; } */
+.user-controls           { animation: fadeIn 0.4s ease; } /* Set .user-controls           { animation to fadeIn 0.4s ease; } */
+@media (max-width: 900px) { /* Responsive or preference media query: @media (max-width: 900px) */
+  .nav-links.show { animation: dropIn 0.25s ease; } /* Set .nav-links.show { animation to dropIn 0.25s ease; } */
+} /* Close CSS rule or block */
 
-.header { transition: box-shadow 0.3s ease; }
-.header.scrolled { box-shadow: 0 10px 30px rgba(10, 14, 22, 0.35); }
+.header { transition: box-shadow 0.3s ease; } /* Set .header { transition to box-shadow 0.3s ease; } */
+.header.scrolled { box-shadow: 0 10px 30px rgba(10, 14, 22, 0.35); } /* Set .header.scrolled { box-shadow to 0 10px 30px rgba(10, 14, 22, 0.35); } */
 
 /* =========================================================
    HOVER & FOCUS EFFECTS
    ========================================================= */
-.button, .ask-program-btn { position: relative; overflow: hidden; }
-.button::after, .ask-program-btn::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 45%;
-  height: 100%;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-  transform: translateX(-180%) skewX(-20deg);
-  pointer-events: none;
-}
-.button span { display: inline-block; transition: translate 0.2s ease; }
-.button:active, .ask-program-btn:active, .auth-btn:active { scale: 0.97; }
+.button, .ask-program-btn { position: relative; overflow: hidden; } /* Set .button, .ask-program-btn { position to relative; overflow: hidden; } */
+.button::after, .ask-program-btn::after { /* Style rules for '.button::after, .ask-program-btn::after' */
+  content: ""; /* Set content to "" */
+  position: absolute; /* Set position to absolute */
+  top: 0; /* Set top to 0 */
+  left: 0; /* Set left to 0 */
+  width: 45%; /* Set width to 45% */
+  height: 100%; /* Set height to 100% */
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent); /* Set background to linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent) */
+  transform: translateX(-180%) skewX(-20deg); /* Set transform to translateX(-180%) skewX(-20deg) */
+  pointer-events: none; /* Set pointer-events to none */
+} /* Close CSS rule or block */
+.button span { display: inline-block; transition: translate 0.2s ease; } /* Set .button span { display to inline-block; transition: translate 0.2s ease; } */
+.button:active, .ask-program-btn:active, .auth-btn:active { scale: 0.97; } /* Set .button to active, .ask-program-btn:active, .auth-btn:active { scale: 0.97; } */
 
-.logo-mark { transition: rotate 0.5s ease, box-shadow 0.3s ease; }
+.logo-mark { transition: rotate 0.5s ease, box-shadow 0.3s ease; } /* Set .logo-mark { transition to rotate 0.5s ease, box-shadow 0.3s ease; } */
 
-.nav-links a:not(.nav-cta) { position: relative; transition: color 0.2s ease; }
-.nav-links a:not(.nav-cta)::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -4px;
-  height: 2px;
-  background: #c97b8e;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.25s ease;
-}
+.nav-links a:not(.nav-cta) { position: relative; transition: color 0.2s ease; } /* Set .nav-links a to not(.nav-cta) { position: relative; transition: color 0.2s ease; } */
+.nav-links a:not(.nav-cta)::after { /* Style rules for '.nav-links a:not(.nav-cta)::after' */
+  content: ""; /* Set content to "" */
+  position: absolute; /* Set position to absolute */
+  left: 0; /* Set left to 0 */
+  right: 0; /* Set right to 0 */
+  bottom: -4px; /* Set bottom to -4px */
+  height: 2px; /* Set height to 2px */
+  background: #c97b8e; /* Set background to #c97b8e */
+  transform: scaleX(0); /* Set transform to scaleX(0) */
+  transform-origin: left; /* Set transform-origin to left */
+  transition: transform 0.25s ease; /* Set transition to transform 0.25s ease */
+} /* Close CSS rule or block */
 
-.program-card { position: relative; overflow: hidden; }
-.program-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--maroon), #c97b8e);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.35s ease;
-}
+.program-card { position: relative; overflow: hidden; } /* Set .program-card { position to relative; overflow: hidden; } */
+.program-card::before { /* Style rules for '.program-card::before' */
+  content: ""; /* Set content to "" */
+  position: absolute; /* Set position to absolute */
+  inset: 0 0 auto 0; /* Set inset to 0 0 auto 0 */
+  height: 4px; /* Set height to 4px */
+  background: linear-gradient(90deg, var(--maroon), #c97b8e); /* Set background to linear-gradient(90deg, var(--maroon), #c97b8e) */
+  transform: scaleX(0); /* Set transform to scaleX(0) */
+  transform-origin: left; /* Set transform-origin to left */
+  transition: transform 0.35s ease; /* Set transition to transform 0.35s ease */
+} /* Close CSS rule or block */
 
-.program-thumb img, .exp-img { transition: scale 0.45s ease, rotate 0.45s ease; }
-.tags span, .card-badge, .status-pill { transition: translate 0.2s ease, background 0.2s ease, color 0.2s ease; }
-.faculty-photo { transition: scale 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
-.faculty-photo img { transition: scale 0.4s ease, filter 0.4s ease; }
-.stats div, .contact-line { transition: translate 0.25s ease; }
-.art-core, .art-tag { transition: scale 0.3s ease, box-shadow 0.3s ease, background 0.3s ease; }
-.faq-item summary { transition: translate 0.25s ease, color 0.2s ease; }
-.experience-copy h3 { transition: color 0.25s ease; }
-.visual-cross { transition: rotate 0.6s ease, scale 0.3s ease; }
-.inquiry-card input, .inquiry-card select, .inquiry-card textarea, .modal-dialog input {
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-.inquiry-card input:focus, .inquiry-card select:focus, .inquiry-card textarea:focus, .modal-dialog input:focus {
-  box-shadow: 0 0 0 4px rgba(124, 45, 65, 0.12);
-}
-.inquiries-table tbody tr { transition: background 0.2s ease; }
-.modal-close { transition: rotate 0.25s ease, color 0.2s ease; }
-.auth-tab, .toggle-pw-btn { transition: background 0.2s ease, color 0.2s ease; }
+.program-thumb img, .exp-img { transition: scale 0.45s ease, rotate 0.45s ease; } /* Set .program-thumb img, .exp-img { transition to scale 0.45s ease, rotate 0.45s ease; } */
+.tags span, .card-badge, .status-pill { transition: translate 0.2s ease, background 0.2s ease, color 0.2s ease; } /* Set .tags span, .card-badge, .status-pill { transition to translate 0.2s ease, background 0.2s ease, color 0.2s ease; } */
+.faculty-photo { transition: scale 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; } /* Set .faculty-photo { transition to scale 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; } */
+.faculty-photo img { transition: scale 0.4s ease, filter 0.4s ease; } /* Set .faculty-photo img { transition to scale 0.4s ease, filter 0.4s ease; } */
+.stats div, .contact-line { transition: translate 0.25s ease; } /* Set .stats div, .contact-line { transition to translate 0.25s ease; } */
+.art-core, .art-tag { transition: scale 0.3s ease, box-shadow 0.3s ease, background 0.3s ease; } /* Set .art-core, .art-tag { transition to scale 0.3s ease, box-shadow 0.3s ease, background 0.3s ease; } */
+.faq-item summary { transition: translate 0.25s ease, color 0.2s ease; } /* Set .faq-item summary { transition to translate 0.25s ease, color 0.2s ease; } */
+.experience-copy h3 { transition: color 0.25s ease; } /* Set .experience-copy h3 { transition to color 0.25s ease; } */
+.visual-cross { transition: rotate 0.6s ease, scale 0.3s ease; } /* Set .visual-cross { transition to rotate 0.6s ease, scale 0.3s ease; } */
+.inquiry-card input, .inquiry-card select, .inquiry-card textarea, .modal-dialog input { /* Style rules for '.inquiry-card input, .inquiry-card select, .inquiry-card textarea, .modal-dialog input' */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease; /* Set transition to border-color 0.2s ease, box-shadow 0.2s ease */
+} /* Close CSS rule or block */
+.inquiry-card input:focus, .inquiry-card select:focus, .inquiry-card textarea:focus, .modal-dialog input:focus { /* Style rules for '.inquiry-card input:focus, .inquiry-card select:focus, .inquiry-card textarea:focus, .modal-dialog input:focus' */
+  box-shadow: 0 0 0 4px rgba(124, 45, 65, 0.12); /* Set box-shadow to 0 0 0 4px rgba(124, 45, 65, 0.12) */
+} /* Close CSS rule or block */
+.inquiries-table tbody tr { transition: background 0.2s ease; } /* Set .inquiries-table tbody tr { transition to background 0.2s ease; } */
+.modal-close { transition: rotate 0.25s ease, color 0.2s ease; } /* Set .modal-close { transition to rotate 0.25s ease, color 0.2s ease; } */
+.auth-tab, .toggle-pw-btn { transition: background 0.2s ease, color 0.2s ease; } /* Set .auth-tab, .toggle-pw-btn { transition to background 0.2s ease, color 0.2s ease; } */
 
 /* Only on devices with a real pointer, so effects don't stick after a tap */
-@media (hover: hover) {
-  .logo:hover .logo-mark { rotate: 360deg; box-shadow: 0 0 18px rgba(201, 123, 142, 0.7); }
-  .nav-links a:not(.nav-cta):hover::after { transform: scaleX(1); }
+@media (hover: hover) { /* Responsive or preference media query: @media (hover: hover) */
+  .logo:hover .logo-mark { rotate: 360deg; box-shadow: 0 0 18px rgba(201, 123, 142, 0.7); } /* Set .logo to hover .logo-mark { rotate: 360deg; box-shadow: 0 0 18px rgba(201, 123, 142, 0.7); } */
+  .nav-links a:not(.nav-cta):hover::after { transform: scaleX(1); } /* Set .nav-links a to not(.nav-cta):hover::after { transform: scaleX(1); } */
 
-  .button:hover::after, .ask-program-btn:hover::after { transform: translateX(330%) skewX(-20deg); transition: transform 0.65s ease; }
-  .button:hover span { translate: 3px -2px; }
+  .button:hover::after, .ask-program-btn:hover::after { transform: translateX(330%) skewX(-20deg); transition: transform 0.65s ease; } /* Set .button to hover::after, .ask-program-btn:hover::after { transform: translateX(330%) skewX(-20deg); transition: transform 0.65s ease; } */
+  .button:hover span { translate: 3px -2px; } /* Set .button to hover span { translate: 3px -2px; } */
 
-  .art-core:hover { scale: 1.08; box-shadow: 0 0 90px rgba(231, 167, 182, 0.6); }
-  .art-tag:hover { scale: 1.15; background: var(--maroon); }
+  .art-core:hover { scale: 1.08; box-shadow: 0 0 90px rgba(231, 167, 182, 0.6); } /* Set .art-core to hover { scale: 1.08; box-shadow: 0 0 90px rgba(231, 167, 182, 0.6); } */
+  .art-tag:hover { scale: 1.15; background: var(--maroon); } /* Set .art-tag to hover { scale: 1.15; background: var(--maroon); } */
 
-  .stats div:hover { translate: 0 -5px; }
+  .stats div:hover { translate: 0 -5px; } /* Set .stats div to hover { translate: 0 -5px; } */
 
-  .program-card:hover::before { transform: scaleX(1); }
-  .program-card:hover .program-thumb img { scale: 1.1; }
-  .program-card:hover .card-badge { background: var(--maroon); color: #fff; }
-  .tags span:hover { translate: 0 -3px; background: var(--maroon); color: #fff; }
+  .program-card:hover::before { transform: scaleX(1); } /* Set .program-card to hover::before { transform: scaleX(1); } */
+  .program-card:hover .program-thumb img { scale: 1.1; } /* Set .program-card to hover .program-thumb img { scale: 1.1; } */
+  .program-card:hover .card-badge { background: var(--maroon); color: #fff; } /* Set .program-card to hover .card-badge { background: var(--maroon); color: #fff; } */
+  .tags span:hover { translate: 0 -3px; background: var(--maroon); color: #fff; } /* Set .tags span to hover { translate: 0 -3px; background: var(--maroon); color: #fff; } */
 
 
-  .experience-card:hover .exp-img { scale: 1.09; rotate: -1.5deg; }
-  .experience-card:hover .experience-copy h3 { color: var(--maroon); }
-  .experience-card:hover .visual-cross { rotate: 180deg; scale: 1.25; }
+  .experience-card:hover .exp-img { scale: 1.09; rotate: -1.5deg; } /* Set .experience-card to hover .exp-img { scale: 1.09; rotate: -1.5deg; } */
+  .experience-card:hover .experience-copy h3 { color: var(--maroon); } /* Set .experience-card to hover .experience-copy h3 { color: var(--maroon); } */
+  .experience-card:hover .visual-cross { rotate: 180deg; scale: 1.25; } /* Set .experience-card to hover .visual-cross { rotate: 180deg; scale: 1.25; } */
 
-  .faq-item:hover summary { color: var(--maroon); translate: 8px 0; }
+  .faq-item:hover summary { color: var(--maroon); translate: 8px 0; } /* Set .faq-item to hover summary { color: var(--maroon); translate: 8px 0; } */
 
-  .contact-line:hover { translate: 6px 0; }
-  .inquiries-table tbody tr:hover { background: var(--featured-fill); }
-  .status-pill:hover { translate: 0 -2px; }
-  .modal-close:hover { rotate: 90deg; color: var(--maroon); }
-  .auth-tab:not(.active):hover { background: var(--pill-bg); color: var(--pill-text); }
-  .toggle-pw-btn:hover { background: var(--pill-bg); }
-  .back-to-top:hover { background: var(--maroon-hover); translate: 0 -5px; }
-}
+  .contact-line:hover { translate: 6px 0; } /* Set .contact-line to hover { translate: 6px 0; } */
+  .inquiries-table tbody tr:hover { background: var(--featured-fill); } /* Set .inquiries-table tbody tr to hover { background: var(--featured-fill); } */
+  .status-pill:hover { translate: 0 -2px; } /* Set .status-pill to hover { translate: 0 -2px; } */
+  .modal-close:hover { rotate: 90deg; color: var(--maroon); } /* Set .modal-close to hover { rotate: 90deg; color: var(--maroon); } */
+  .auth-tab:not(.active):hover { background: var(--pill-bg); color: var(--pill-text); } /* Set .auth-tab to not(.active):hover { background: var(--pill-bg); color: var(--pill-text); } */
+  .toggle-pw-btn:hover { background: var(--pill-bg); } /* Set .toggle-pw-btn to hover { background: var(--pill-bg); } */
+  .back-to-top:hover { background: var(--maroon-hover); translate: 0 -5px; } /* Set .back-to-top to hover { background: var(--maroon-hover); translate: 0 -5px; } */
+} /* Close CSS rule or block */
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) { /* Responsive or preference media query: @media (prefers-reduced-motion: reduce) */
   *, *::before, *::after { animation-delay: 0s !important; }
-}
+} /* Close CSS rule or block */
 
 /* Keep program artwork fully visible inside its frame */
-.program-thumb { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.program-thumb { grid-template: minmax(0, 1fr) / minmax(0, 1fr); } /* Set .program-thumb { grid-template to minmax(0, 1fr) / minmax(0, 1fr); } */
 
 /* =========================================================
    PROGRAM CARDS: HOVER REVEAL
    ========================================================= */
-.program-card { position: relative; overflow: hidden; }
+.program-card { position: relative; overflow: hidden; } /* Set .program-card { position to relative; overflow: hidden; } */
 
-.card-reveal {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  padding: 24px;
-  overflow-y: auto;
-  color: #ffffff;
-  background: linear-gradient(150deg, var(--maroon) 0%, var(--glow-deep) 100%);
-  visibility: hidden;
-  transform: translate3d(0, 101%, 0);
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 0.4s;
-}
+.card-reveal { /* Style rules for '.card-reveal' */
+  position: absolute; /* Set position to absolute */
+  inset: 0; /* Set inset to 0 */
+  z-index: 2; /* Set z-index to 2 */
+  display: flex; /* Set display to flex */
+  flex-direction: column; /* Set flex-direction to column */
+  padding: 24px; /* Set padding to 24px */
+  overflow-y: auto; /* Set overflow-y to auto */
+  color: #ffffff; /* Set color to #ffffff */
+  background: linear-gradient(150deg, var(--maroon) 0%, var(--glow-deep) 100%); /* Set background to linear-gradient(150deg, var(--maroon) 0%, var(--glow-deep) 100%) */
+  visibility: hidden; /* Set visibility to hidden */
+  transform: translate3d(0, 101%, 0); /* Set transform to translate3d(0, 101%, 0) */
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 0.4s; /* Set transition to transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 0.4s */
+} /* Close CSS rule or block */
 
-.card-reveal h4 { font: 700 20px/1.25 'Space Grotesk', sans-serif; margin-bottom: 8px; }
-.card-reveal h5 {
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: #e5b2bd;
-  margin: 16px 0 6px;
-}
-.program-card .card-reveal p { font-size: 13px; color: #f1e4e7; margin-top: 4px; }
-.card-reveal ul { padding-left: 18px; font-size: 13px; color: #f1e4e7; }
-.card-reveal .ask-program-btn { flex-shrink: 0; background: #ffffff; color: var(--maroon); }
-.card-reveal .ask-program-btn:hover { background: var(--pill-bg); }
+.card-reveal h4 { font: 700 20px/1.25 'Space Grotesk', sans-serif; margin-bottom: 8px; } /* Set .card-reveal h4 { font to 700 20px/1.25 'Space Grotesk', sans-serif; margin-bottom: 8px; } */
+.card-reveal h5 { /* Style rules for '.card-reveal h5' */
+  font-size: 10px; /* Set font-size to 10px */
+  letter-spacing: 1.5px; /* Set letter-spacing to 1.5px */
+  text-transform: uppercase; /* Set text-transform to uppercase */
+  color: #e5b2bd; /* Set color to #e5b2bd */
+  margin: 16px 0 6px; /* Set margin to 16px 0 6px */
+} /* Close CSS rule or block */
+.program-card .card-reveal p { font-size: 13px; color: #f1e4e7; margin-top: 4px; } /* Set .program-card .card-reveal p { font-size to 13px; color: #f1e4e7; margin-top: 4px; } */
+.card-reveal ul { padding-left: 18px; font-size: 13px; color: #f1e4e7; } /* Set .card-reveal ul { padding-left to 18px; font-size: 13px; color: #f1e4e7; } */
+.card-reveal .ask-program-btn { flex-shrink: 0; background: #ffffff; color: var(--maroon); } /* Set .card-reveal .ask-program-btn { flex-shrink to 0; background: #ffffff; color: var(--maroon); } */
+.card-reveal .ask-program-btn:hover { background: var(--pill-bg); } /* Set .card-reveal .ask-program-btn to hover { background: var(--pill-bg); } */
 
 /* Each line rises into place just after the panel opens */
-.card-reveal > * {
-  opacity: 0;
-  translate: 0 14px;
-  transition: opacity 0.3s ease, translate 0.3s ease, background 0.2s ease;
-}
+.card-reveal > * { /* Style rules for '.card-reveal > *' */
+  opacity: 0; /* Set opacity to 0 */
+  translate: 0 14px; /* Set translate to 0 14px */
+  transition: opacity 0.3s ease, translate 0.3s ease, background 0.2s ease; /* Set transition to opacity 0.3s ease, translate 0.3s ease, background 0.2s ease */
+} /* Close CSS rule or block */
 
 /* Open on hover, tap or keyboard focus */
-.program-card:is(:hover, :focus, :has(:focus-visible)) .card-reveal {
-  visibility: visible;
-  transform: translate3d(0, 0, 0);
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
-}
-.program-card:is(:hover, :focus, :has(:focus-visible)) .card-reveal > * { opacity: 1; translate: 0 0; }
+.program-card:is(:hover, :focus, :has(:focus-visible)) .card-reveal { /* Style rules for '.program-card:is(:hover, :focus, :has(:focus-visible)) .card-reveal' */
+  visibility: visible; /* Set visibility to visible */
+  transform: translate3d(0, 0, 0); /* Set transform to translate3d(0, 0, 0) */
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s; /* Set transition to transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s */
+} /* Close CSS rule or block */
+.program-card:is(:hover, :focus, :has(:focus-visible)) .card-reveal > * { opacity: 1; translate: 0 0; } /* Set .program-card to is(:hover, :focus, :has(:focus-visible)) .card-reveal > * { opacity: 1; translate: 0 0; } */
 
-.card-reveal > :nth-child(2) { transition-delay: 0.08s; }
-.card-reveal > :nth-child(3) { transition-delay: 0.13s; }
-.card-reveal > :nth-child(4) { transition-delay: 0.18s; }
-.card-reveal > :nth-child(5) { transition-delay: 0.23s; }
-.card-reveal > :nth-child(6) { transition-delay: 0.28s; }
-.card-reveal > :nth-child(7) { transition-delay: 0.33s; }
-.program-card:focus-visible { outline: 3px solid #c97b8e; outline-offset: 3px; }
+.card-reveal > :nth-child(2) { transition-delay: 0.08s; } /* Set .card-reveal > to nth-child(2) { transition-delay: 0.08s; } */
+.card-reveal > :nth-child(3) { transition-delay: 0.13s; } /* Set .card-reveal > to nth-child(3) { transition-delay: 0.13s; } */
+.card-reveal > :nth-child(4) { transition-delay: 0.18s; } /* Set .card-reveal > to nth-child(4) { transition-delay: 0.18s; } */
+.card-reveal > :nth-child(5) { transition-delay: 0.23s; } /* Set .card-reveal > to nth-child(5) { transition-delay: 0.23s; } */
+.card-reveal > :nth-child(6) { transition-delay: 0.28s; } /* Set .card-reveal > to nth-child(6) { transition-delay: 0.28s; } */
+.card-reveal > :nth-child(7) { transition-delay: 0.33s; } /* Set .card-reveal > to nth-child(7) { transition-delay: 0.33s; } */
+.program-card:focus-visible { outline: 3px solid #c97b8e; outline-offset: 3px; } /* Set .program-card to focus-visible { outline: 3px solid #c97b8e; outline-offset: 3px; } */
 
 /* =========================================================
    FACULTY: CLICK A NAME FOR A FULL-SCREEN PROFILE
    ========================================================= */
-@media (hover: hover) {
-  .faculty-card:hover .faculty-photo {
-    scale: 1.12;
-    border-color: var(--maroon);
-    box-shadow: 0 0 0 5px rgba(124, 45, 65, 0.14);
-  }
-  .faculty-card:hover .faculty-photo img { scale: 1.08; filter: saturate(1.05) contrast(1.03); }
-}
+@media (hover: hover) { /* Responsive or preference media query: @media (hover: hover) */
+  .faculty-card:hover .faculty-photo { /* Style rules for '.faculty-card:hover .faculty-photo' */
+    scale: 1.12; /* Set scale to 1.12 */
+    border-color: var(--maroon); /* Set border-color to var(--maroon) */
+    box-shadow: 0 0 0 5px rgba(124, 45, 65, 0.14); /* Set box-shadow to 0 0 0 5px rgba(124, 45, 65, 0.14) */
+  } /* Close CSS rule or block */
+  .faculty-card:hover .faculty-photo img { scale: 1.08; filter: saturate(1.05) contrast(1.03); } /* Set .faculty-card to hover .faculty-photo img { scale: 1.08; filter: saturate(1.05) contrast(1.03); } */
+} /* Close CSS rule or block */
 
-.name-btn { background: none; border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
-.name-btn span { color: var(--maroon); }
-.name-btn:hover { color: var(--maroon); text-decoration: underline; text-underline-offset: 4px; }
+.name-btn { background: none; border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; } /* Set .name-btn { background to none; border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; } */
+.name-btn span { color: var(--maroon); } /* Set .name-btn span { color to var(--maroon); } */
+.name-btn:hover { color: var(--maroon); text-decoration: underline; text-underline-offset: 4px; } /* Set .name-btn to hover { color: var(--maroon); text-decoration: underline; text-underline-offset: 4px; } */
 
-.profile-view {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
-  border: 0;
-  overflow-y: auto;
-  color: #ffffff;
-  background: linear-gradient(150deg, var(--maroon) 0%, var(--glow-deep) 60%, var(--dark-base) 100%);
-  transform-origin: 0 0;
-}
-.profile-view[open] { display: flex; }
-.profile-view::backdrop { background: transparent; }
-html:has(.profile-view[open]) { overflow: hidden; }
+.profile-view { /* Style rules for '.profile-view' */
+  position: fixed; /* Set position to fixed */
+  inset: 0; /* Set inset to 0 */
+  width: 100%; /* Set width to 100% */
+  height: 100%; /* Set height to 100% */
+  max-width: none; /* Set max-width to none */
+  max-height: none; /* Set max-height to none */
+  border: 0; /* Set border to 0 */
+  overflow-y: auto; /* Set overflow-y to auto */
+  color: #ffffff; /* Set color to #ffffff */
+  background: linear-gradient(150deg, var(--maroon) 0%, var(--glow-deep) 60%, var(--dark-base) 100%); /* Set background to linear-gradient(150deg, var(--maroon) 0%, var(--glow-deep) 60%, var(--dark-base) 100%) */
+  transform-origin: 0 0; /* Set transform-origin to 0 0 */
+} /* Close CSS rule or block */
+.profile-view[open] { display: flex; } /* Set .profile-view[open] { display to flex; } */
+.profile-view::backdrop { background: transparent; } /* Set .profile-view to :backdrop { background: transparent; } */
+html:has(.profile-view[open]) { overflow: hidden; } /* Set html to has(.profile-view[open]) { overflow: hidden; } */
 
-.profile-body {
-  margin: auto;
-  width: 100%;
-  max-width: 1000px;
-  padding: 72px 28px 48px;
-  display: grid;
-  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
-  gap: 56px;
-  align-items: center;
-}
-.profile-body img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: 20px;
-  border: 3px solid rgba(255, 255, 255, 0.25);
-}
-.profile-view h2 { color: #ffffff; margin: 8px 0; }
-.profile-title { font-weight: 700; color: #e5b2bd; margin-bottom: 18px; }
-.profile-view dl { margin-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.18); }
-.profile-view dl div { padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.18); }
-.profile-view dt { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #e5b2bd; }
-.profile-close {
-  position: fixed;
-  top: 18px;
-  right: 24px;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-  font-size: 28px;
-  line-height: 1;
-  cursor: pointer;
-  transition: background 0.2s ease, rotate 0.25s ease;
-}
-.profile-close:hover { background: rgba(255, 255, 255, 0.2); rotate: 90deg; }
+.profile-body { /* Style rules for '.profile-body' */
+  margin: auto; /* Set margin to auto */
+  width: 100%; /* Set width to 100% */
+  max-width: 1000px; /* Set max-width to 1000px */
+  padding: 72px 28px 48px; /* Set padding to 72px 28px 48px */
+  display: grid; /* Set display to grid */
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr); /* Set grid-template-columns to minmax(0, 360px) minmax(0, 1fr) */
+  gap: 56px; /* Set gap to 56px */
+  align-items: center; /* Set align-items to center */
+} /* Close CSS rule or block */
+.profile-body img { /* Style rules for '.profile-body img' */
+  width: 100%; /* Set width to 100% */
+  aspect-ratio: 1 / 1; /* Set aspect-ratio to 1 / 1 */
+  object-fit: cover; /* Set object-fit to cover */
+  border-radius: 20px; /* Set border-radius to 20px */
+  border: 3px solid rgba(255, 255, 255, 0.25); /* Set border to 3px solid rgba(255, 255, 255, 0.25) */
+} /* Close CSS rule or block */
+.profile-view h2 { color: #ffffff; margin: 8px 0; } /* Set .profile-view h2 { color to #ffffff; margin: 8px 0; } */
+.profile-title { font-weight: 700; color: #e5b2bd; margin-bottom: 18px; } /* Set .profile-title { font-weight to 700; color: #e5b2bd; margin-bottom: 18px; } */
+.profile-view dl { margin-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.18); } /* Set .profile-view dl { margin-top to 24px; border-top: 1px solid rgba(255, 255, 255, 0.18); } */
+.profile-view dl div { padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.18); } /* Set .profile-view dl div { padding to 14px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.18); } */
+.profile-view dt { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #e5b2bd; } /* Set .profile-view dt { font-size to 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #e5b2bd; } */
+.profile-close { /* Style rules for '.profile-close' */
+  position: fixed; /* Set position to fixed */
+  top: 18px; /* Set top to 18px */
+  right: 24px; /* Set right to 24px */
+  width: 46px; /* Set width to 46px */
+  height: 46px; /* Set height to 46px */
+  border-radius: 50%; /* Set border-radius to 50% */
+  border: 1px solid rgba(255, 255, 255, 0.3); /* Set border to 1px solid rgba(255, 255, 255, 0.3) */
+  background: rgba(255, 255, 255, 0.08); /* Set background to rgba(255, 255, 255, 0.08) */
+  color: #ffffff; /* Set color to #ffffff */
+  font-size: 28px; /* Set font-size to 28px */
+  line-height: 1; /* Set line-height to 1 */
+  cursor: pointer; /* Set cursor to pointer */
+  transition: background 0.2s ease, rotate 0.25s ease; /* Set transition to background 0.2s ease, rotate 0.25s ease */
+} /* Close CSS rule or block */
+.profile-close:hover { background: rgba(255, 255, 255, 0.2); rotate: 90deg; } /* Set .profile-close to hover { background: rgba(255, 255, 255, 0.2); rotate: 90deg; } */
 
-@media (max-width: 700px) {
-  .profile-body { grid-template-columns: 1fr; gap: 24px; }
-  .profile-body img { max-width: 260px; margin: auto; }
-}
+@media (max-width: 700px) { /* Responsive or preference media query: @media (max-width: 700px) */
+  .profile-body { grid-template-columns: 1fr; gap: 24px; } /* Set .profile-body { grid-template-columns to 1fr; gap: 24px; } */
+  .profile-body img { max-width: 260px; margin: auto; } /* Set .profile-body img { max-width to 260px; margin: auto; } */
+} /* Close CSS rule or block */
+
+/* =========================================================
+   ADVANCED MOTION & FLOATING PROFILE CARD (Integrated from fx)
+   ========================================================= */
+.hero .art-core { display: none; } /* Set .hero .art-core { display to none; } */
+.hero .orbit, .hero .art-dot { pointer-events: none; } /* Set .hero .orbit, .hero .art-dot { pointer-events to none; } */
+.fx-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; z-index: 1; touch-action: pan-y; } /* Set .fx-canvas { position to absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; z-index: 1; touch-action: pan-y; } */
+.hero .art-tag { z-index: 2; } /* Set .hero .art-tag { z-index to 2; } */
+.fx-caption { position: absolute; bottom: -8px; font: 600 13px 'Space Grotesk', sans-serif; color: #e7a7b6; } /* Set .fx-caption { position to absolute; bottom: -8px; font: 600 13px 'Space Grotesk', sans-serif; color: #e7a7b6; } */
+
+.hero h1.fx-title { animation: none; } /* Set .hero h1.fx-title { animation to none; } */
+.fx-line { display: block; overflow: hidden; padding-bottom: .08em; } /* Set .fx-line { display to block; overflow: hidden; padding-bottom: .08em; } */
+.fx-line > * { display: block; animation: fxLine 1s cubic-bezier(.16,1,.3,1) .25s backwards; } /* Set .fx-line > * { display to block; animation: fxLine 1s cubic-bezier(.16,1,.3,1) .25s backwards; } */
+.fx-line + .fx-line > * { animation-delay: .45s; } /* Set .fx-line + .fx-line > * { animation-delay to .45s; } */
+@keyframes fxLine { from { translate: 0 110%; rotate: 3deg; } } /* Define keyframe animation 'fxLine' */
+
+.fx-w { display: inline-block; transition: opacity .6s, translate .8s cubic-bezier(.16,1,.3,1), rotate .8s cubic-bezier(.16,1,.3,1); transition-delay: calc(var(--i) * 70ms); } /* Set .fx-w { display to inline-block; transition: opacity .6s, translate .8s cubic-bezier(.16,1,.3,1), rotate .8s cubic-bezier(.16,1,.3,1); transition-delay: calc(var(--i) * 70ms); } */
+.fx-split:not(.fx-in) .fx-w { opacity: 0; translate: 0 .7em; rotate: 6deg; } /* Set .fx-split to not(.fx-in) .fx-w { opacity: 0; translate: 0 .7em; rotate: 6deg; } */
+
+.fx-marquee { overflow: hidden; background: var(--maroon); color: #fff; padding: 14px 0; white-space: nowrap; } /* Set .fx-marquee { overflow to hidden; background: var(--maroon); color: #fff; padding: 14px 0; white-space: nowrap; } */
+.fx-track { display: inline-block; font: 700 clamp(18px, 3vw, 30px) 'Space Grotesk', sans-serif; animation: fxScroll 30s linear infinite; } /* Set .fx-track { display to inline-block; font: 700 clamp(18px, 3vw, 30px) 'Space Grotesk', sans-serif; animation: fxScroll 30s linear infinite; } */
+@keyframes fxScroll { to { transform: translateX(-50%); } } /* Define keyframe animation 'fxScroll' */
+.fx-track span { padding: 0 22px; } /* Set .fx-track span { padding to 0 22px; } */
+
+.program-grid, .faculty-grid, .experience-grid { perspective: 1000px; } /* Set .program-grid, .faculty-grid, .experience-grid { perspective to 1000px; } */
+.fx-tilt { position: relative; } /* Set .fx-tilt { position to relative; } */
+.fx-tilt:not(.js-reveal) { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, rotate .18s ease-out; } /* Set .fx-tilt to not(.js-reveal) { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, rotate .18s ease-out; } */
+.fx-glow { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; z-index: 4; /* Set .fx-glow { position to absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; z-index: 4 */
+  background: radial-gradient(260px circle at var(--x) var(--y), rgba(201,123,142,.22), transparent 70%); } /* Set background to radial-gradient(260px circle at var(--x) var(--y), rgba(201,123,142,.22), transparent 70%); } */
+.fx-tilt:hover > .fx-glow { opacity: 1; } /* Set .fx-tilt to hover > .fx-glow { opacity: 1; } */
+
+@media (min-width: 901px) { .nav-links a.fx-current:not(.nav-cta) { color: #fff; text-decoration: underline 2px #c97b8e; text-underline-offset: 8px; } } /* Responsive or preference media query: @media (min-width: 901px) { .nav-links a.fx-current:not(.nav-cta) { color: #fff; text-decoration: underline 2px #c97b8e; text-underline-offset: 8px; } */
+
+:root { interpolate-size: allow-keywords; } /* Set  to root { interpolate-size: allow-keywords; } */
+.faq-item::details-content { height: 0; overflow: hidden; transition: height .35s ease, content-visibility .35s allow-discrete; } /* Set .faq-item to :details-content { height: 0; overflow: hidden; transition: height .35s ease, content-visibility .35s allow-discrete; } */
+.faq-item[open]::details-content { height: auto; } /* Set .faq-item[open] to :details-content { height: auto; } */
+.faq-item summary span { transition: rotate .3s; } /* Set .faq-item summary span { transition to rotate .3s; } */
+.faq-item[open] summary span { rotate: 45deg; } /* Set .faq-item[open] summary span { rotate to 45deg; } */
+
+/* Faculty profile: a floating card instead of a full page */
+.profile-view { inset: 0; margin: auto; width: min(680px, calc(100% - 32px)); height: fit-content; max-height: calc(100dvh - 48px); padding: 0; /* Set .profile-view { inset to 0; margin: auto; width: min(680px, calc(100% - 32px)); height: fit-content; max-height: calc(100dvh - 48px); padding: 0 */
+  border: 1px solid rgba(255,255,255,.16); border-radius: 24px; transform-origin: center; box-shadow: 0 20px 40px rgba(10,14,22,.5); will-change: transform, opacity; } /* Set border to 1px solid rgba(255,255,255,.16); border-radius: 24px; transform-origin: center; box-shadow: 0 20px 40px rgba(10,14,22,.5); will-change: transform, opacity; } */
+html { scrollbar-gutter: stable; } /* Set html { scrollbar-gutter to stable; } */
+.profile-view::backdrop { background: rgba(14,18,27,.72); animation: fxFade .35s ease; transition: opacity .3s; } /* Set .profile-view to :backdrop { background: rgba(14,18,27,.72); animation: fxFade .35s ease; transition: opacity .3s; } */
+.profile-view.fx-closing::backdrop { opacity: 0; } /* Set .profile-view.fx-closing to :backdrop { opacity: 0; } */
+@keyframes fxFade { from { opacity: 0; } } /* Define keyframe animation 'fxFade' */
+.profile-body { padding: 40px 32px 32px; grid-template-columns: 200px minmax(0, 1fr); gap: 28px; align-items: start; } /* Set .profile-body { padding to 40px 32px 32px; grid-template-columns: 200px minmax(0, 1fr); gap: 28px; align-items: start; } */
+.profile-view h2 { font-size: 28px; line-height: 1.2; margin-right: 24px; } /* Set .profile-view h2 { font-size to 28px; line-height: 1.2; margin-right: 24px; } */
+.profile-view dl { margin-top: 16px; } /* Set .profile-view dl { margin-top to 16px; } */
+.profile-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; font-size: 22px; } /* Set .profile-close { position to absolute; top: 14px; right: 14px; width: 36px; height: 36px; font-size: 22px; } */
+@media (max-width: 700px) { .profile-body { grid-template-columns: 1fr; gap: 18px; padding: 56px 22px 24px; } .profile-body img { max-width: 160px; } } /* Responsive or preference media query: @media (max-width: 700px) { .profile-body { grid-template-columns: 1fr; gap: 18px; padding: 56px 22px 24px; } .profile-body img { max-width: 160px; } */
+
+/* No scrollbar on the profile card; tighter spacing so it fits */
+.profile-view { scrollbar-width: none; width: min(740px, calc(100% - 32px)); max-height: calc(100dvh - 24px); } /* Set .profile-view { scrollbar-width to none; width: min(740px, calc(100% - 32px)); max-height: calc(100dvh - 24px); } */
+.profile-view::-webkit-scrollbar { display: none; } /* Set .profile-view to :-webkit-scrollbar { display: none; } */
+.profile-body { padding: 30px 28px 24px; } /* Set .profile-body { padding to 30px 28px 24px; } */
+.profile-title { margin-bottom: 10px; } /* Set .profile-title { margin-bottom to 10px; } */
+.profile-view dl { margin-top: 12px; } /* Set .profile-view dl { margin-top to 12px; } */
+.profile-view dl div { padding: 9px 0; } /* Set .profile-view dl div { padding to 9px 0; } */
+@media (max-width: 700px) { .profile-body { padding: 48px 20px 20px; gap: 12px; } .profile-body img { max-width: 110px; } } /* Responsive or preference media query: @media (max-width: 700px) { .profile-body { padding: 48px 20px 20px; gap: 12px; } .profile-body img { max-width: 110px; } */

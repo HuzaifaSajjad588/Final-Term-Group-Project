@@ -20,10 +20,10 @@
 
 | Role | Name | Roll Number | GitHub |
 | :--- | :--- | :--- | :--- |
-| **Team Lead** | **Huzaifa Sajjad** | `2601624` | [@HuzaifaSajjad588](https://github.com/HuzaifaSajjad588) |
-| **Team Member** | **Bisma Usman** | `2601629` | — |
-| **Team Member** | **Ali Ahmad** | `2601600` | — |
-| **Team Member** | **Asiya** | `2601592` | — |
+| **Team Lead** | **Huzaifa Sajjad** | `2601624` | 
+| **Team Member** | **Bisma Usman** | `2601629` |
+| **Team Member** | **Ali Ahmad** | `2601600` |
+| **Team Member** | **Asiya** | `2601592` |
 
 ---
 

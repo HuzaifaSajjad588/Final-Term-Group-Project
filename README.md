@@ -1,10 +1,11 @@
 <div align="center">
 
-# 🎓 Department of Creative Technology — Official Portal
+# 🎓 Final-Term-Group-Project
 
-**Final Semester Project** · Interactive Academic Portal & Admission Inquiry System
+**Air University · AICT Lab Final Term Project (Fall 2026)**  
+*Q1: Library Management System (MS Access) · Q2: Department of Creative Technology Website (HTML, CSS, JS)*
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-7c2d41?style=for-the-badge&logo=github)](https://huzaifasajjad588.github.io/Final-Term-Group-Project/)
+[![Live Demo](https://img.shields.io/badge/Live%20Website-GitHub%20Pages-7c2d41?style=for-the-badge&logo=github)](https://huzaifasajjad588.github.io/Final-Term-Group-Project/)
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](index.html)
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](style.css)
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](script.js)
@@ -15,61 +16,58 @@
 
 ---
 
-## ✨ Overview
+## 👥 Group Members
 
-A modern, responsive web portal built for the **Department of Creative Technology**. It combines clean editorial typography, interactive canvas animations, and a browser-persisted student authentication & admission inquiry tracking workflow — built with zero external frameworks.
-
----
-
-## 🚀 Key Features
-
-- **Interactive Particle Sculpture** — HTML5 `<canvas>` hero artwork that morphs between `CT`, `</>`, `AI`, and a `play` symbol with pointer repulsion.
-- **Academic Programs Showcase** — Cards for **BS Software Engineering (BSSE)**, **BS Artificial Intelligence (BSAI)**, and **BS Gaming & Multimedia (BSGM)** with hover-reveal curriculum & career paths.
-- **Faculty Profiles Dialog** — Native `<dialog>` floating profile cards with animated transitions and fallback SVG portraits.
-- **Student Authentication** — Login & Sign Up modal using `Web Crypto API` (`SHA-256` hashing) and `localStorage` session persistence, complete with keyboard focus trapping.
-- **5-Field Admission Inquiry & Tracking** — Validates Full Name, Email, Pakistani mobile (`03XXXXXXXXX` / `+923XXXXXXXXX`), Program, and Description (`10–500` chars), generating unique `CT-2026-XXX` Inquiry IDs viewable in **My Inquiries**.
-- **Motion & Accessibility** — Scroll progress bar, navigation scrollspy, 3D card tilt with cursor glow, magnetic buttons, smooth FAQ accordions, and full `prefers-reduced-motion` support.
+| Role | Name | Roll Number | GitHub |
+| :--- | :--- | :--- | :--- |
+| **Team Lead** | **Huzaifa Sajjad** | `2601624` | [@HuzaifaSajjad588](https://github.com/HuzaifaSajjad588) |
+| **Team Member** | **Bisma Usman** | `2601629` | — |
+| **Team Member** | **Ali Ahmad** | `2601600` | — |
+| **Team Member** | **Asiya** | `2601592` | — |
 
 ---
 
-## 📁 Project Structure
+## 🗄️ Question 1 — Library Management System (MS Access)
+
+Located in [`Q1-Library-Management-System/LibraryManagementSystem.accdb`](Q1-Library-Management-System/LibraryManagementSystem.accdb):
+
+- **5 Related Tables (PK & FK with Referential Integrity):**
+  1. `Categories` (`CategoryID`, `CategoryName`, `ShelfLocation`, `Description`)
+  2. `Books` (`BookID`, `Title`, `Author`, `ISBN`, `CategoryID` FK, `PublishYear`, `TotalCopies`, `AvailableCopies`)
+  3. `Members` (`MemberID`, `FullName`, `RollNumber`, `Email`, `Phone`, `MembershipType`, `JoinDate`)
+  4. `BookIssues` (`IssueID`, `BookID` FK, `MemberID` FK, `IssueDate`, `DueDate`, `Status`)
+  5. `BookReturns` (`ReturnID`, `IssueID` FK, `ReturnDate`, `ConditionOnReturn`, `FineAmount`)
+- **5 Data-Entry Forms** (`frmCategories`, `frmBooks`, `frmMembers`, `frmBookIssues`, `frmBookReturns`) with 5+ sample records per table.
+- **5 Queries** (`qryBooksWithCategories`, `qryCurrentlyIssuedBooks`, `qryMemberBorrowingHistory`, `qryOverdueAndFines`, `qryCategoryBookCount`).
+- **3 Formatted Reports** (`rptBooksInventory`, `rptIssuedBooks`, `rptMemberBorrowingSummary`).
+
+---
+
+## 🌐 Question 2 — Creative Technology Department Website
+
+Live at **[https://huzaifasajjad588.github.io/Final-Term-Group-Project/](https://huzaifasajjad588.github.io/Final-Term-Group-Project/)**:
+
+- **Interactive Particle Sculpture** — HTML5 `<canvas>` hero artwork morphing between `CT`, `</>`, `AI`, and `play`.
+- **Academic Programs** — **BS Software Engineering**, **BS Artificial Intelligence**, and **BS Gaming & Multimedia** with hover-reveal curriculum & career paths.
+- **Faculty Profiles** — Dean, Head of Department (HoD), Favourite Faculty Member, and Class Advisor with interactive `<dialog>` profile popups.
+- **Student Auth & 5-Field Inquiry Form** — `SHA-256` password hashing (`Web Crypto API`), `localStorage` persistence, Pakistani mobile validation (`03XXXXXXXXX` / `+923XXXXXXXXX`), and **My Inquiries** tracking (`CT-2026-XXX`).
+- **Responsive Design** — Media queries for desktop, tablet, and mobile screens, plus `prefers-reduced-motion` accessibility.
+
+---
+
+## 📁 Repository Structure
 
 ```text
 Final-Term-Group-Project/
-├── index.html          # Main semantic HTML5 structure & sections
-├── style.css           # Core theme, layout, animations & motion styles
-├── enhancements.css    # Additional component & panel styles
-├── script.js           # Auth, inquiry tracking, canvas & interactive effects
-└── images/
-    ├── favicon.svg     # Maroon CT browser tab icon
-    ├── hero.svg        # Experience prototyping illustration
-    ├── campus.svg      # Collaborative environment illustration
-    ├── program-*.svg   # Program card illustrations (se, ai, gaming)
-    └── faculty-*.jpg   # Faculty portraits (with .svg fallbacks)
+├── index.html                           # Q2: Main webpage (Home, Programs, Faculty, Inquiry, My Inquiries)
+├── style.css                            # Q2: Core styles, responsive media queries & motion effects
+├── enhancements.css                     # Q2: Additional component & panel styles
+├── script.js                            # Q2: Auth, form validation, canvas & interactive effects
+├── images/                              # Q2: Program, faculty & department graphics + favicon.svg
+├── Q1-Library-Management-System/
+│   └── LibraryManagementSystem.accdb    # Q1: Complete MS Access Database
+├── Screenshots/                         # Q1 (Q1_01–Q1_05) & Q2 (01–07) verification screenshots
+├── Report/
+│   └── Final_Term_Project_Report.docx   # MS Word Project Report (Front page, Q1 & Q2 + screenshots)
+└── README.md                            # Project documentation
 ```
-
----
-
-## 🛠️ Run Locally
-
-No build tools or dependencies required:
-
-```bash
-git clone https://github.com/HuzaifaSajjad588/Final-Term-Group-Project.git
-cd Final-Term-Group-Project
-```
-
-Open `index.html` directly in your browser, or serve it with any static server:
-
-```bash
-npx serve .
-```
-
----
-
-## 👥 Team
-
-- **Huzaifa Sajjad** — [@HuzaifaSajjad588](https://github.com/HuzaifaSajjad588)
-- **Bisma**
-- **Ali**
-- **Asiya**

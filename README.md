@@ -23,7 +23,7 @@
 | **Team Lead** | **Huzaifa Sajjad** | `2601624` |
 | **Team Member** | **Bisma Usman** | `2601629` |
 | **Team Member** | **Ali Ahmad** | `2601600` |
-| **Team Member** | **Asiya** | `2601592` |
+| **Team Member** | **Asiya Shabbir** | `2601592` |
 
 ---
 

@@ -18,9 +18,9 @@
 
 ## 👥 Group Members
 
-| Role | Name | Roll Number | 
+| Role | Name | Roll Number |
 | :--- | :--- | :--- |
-| **Team Lead** | **Huzaifa Sajjad** | `2601624` | 
+| **Team Lead** | **Huzaifa Sajjad** | `2601624` |
 | **Team Member** | **Bisma Usman** | `2601629` |
 | **Team Member** | **Ali Ahmad** | `2601600` |
 | **Team Member** | **Asiya** | `2601592` |

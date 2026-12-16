@@ -71,3 +71,7 @@ Final-Term-Group-Project/
 │   └── Final_Term_Project_Report.docx   # MS Word Project Report (Front page, Q1 & Q2 + screenshots)
 └── README.md                            # Project documentation
 ```
+
+---
+
+> Submitted for **AICT Lab Fall 2026** · Air University, Islamabad.

@@ -61,14 +61,11 @@ Live at **[https://huzaifasajjad588.github.io/Final-Term-Group-Project/](https:/
 Final-Term-Group-Project/
 ├── index.html                           # Q2: Main webpage (Home, Programs, Faculty, Inquiry, My Inquiries)
 ├── style.css                            # Q2: Core styles, responsive media queries & motion effects
-├── enhancements.css                     # Q2: Additional component & panel styles
 ├── script.js                            # Q2: Auth, form validation, canvas & interactive effects
 ├── images/                              # Q2: Program, faculty & department graphics + favicon.svg
 ├── Q1-Library-Management-System/
 │   └── LibraryManagementSystem.accdb    # Q1: Complete MS Access Database
 ├── Screenshots/                         # Q1 (Q1_01–Q1_05) & Q2 (01–07) verification screenshots
-├── Report/
-│   └── Final_Term_Project_Report.docx   # MS Word Project Report (Front page, Q1 & Q2 + screenshots)
 └── README.md                            # Project documentation
 ```
 

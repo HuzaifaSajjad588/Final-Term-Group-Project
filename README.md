@@ -50,7 +50,7 @@ Live at **[https://huzaifasajjad588.github.io/Final-Term-Group-Project/](https:/
 - **Interactive Particle Sculpture** — HTML5 `<canvas>` hero artwork morphing between `CT`, `</>`, `AI`, and `play`.
 - **Academic Programs** — **BS Software Engineering**, **BS Artificial Intelligence**, and **BS Gaming & Multimedia** with hover-reveal curriculum & career paths.
 - **Faculty Profiles** — Dean, Head of Department (HoD), Favourite Faculty Member, and Class Advisor with interactive `<dialog>` profile popups.
-- **Student Auth & 5-Field Inquiry Form** — `SHA-256` password hashing (`Web Crypto API`), `localStorage` persistence, Pakistani mobile validation (`03XXXXXXXXX` / `+923XXXXXXXXX`), and **My Inquiries** tracking (`CT-2026-XXX`).
+- **5-Field Inquiry Form & My Inquiries** — Client-side validation, Pakistani mobile check (`03XXXXXXXXX` / `+923XXXXXXXXX`), `localStorage` persistence, and **My Inquiries** tracking (`CT-2026-XXX`).
 - **Responsive Design** — Media queries for desktop, tablet, and mobile screens, plus `prefers-reduced-motion` accessibility.
 
 ---

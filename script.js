@@ -1,8 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
 
   const KEYS = {
-    users: "ct_au_users",
-    session: "ct_au_session",
     inquiries: "ct_au_inquiries",
     counter: "ct_au_inquiry_counter"
   };
@@ -22,31 +20,6 @@ document.addEventListener("DOMContentLoaded", function () {
     } catch (err) {
 
     }
-  }
-
-  function removeStorage(key) {
-    try {
-      localStorage.removeItem(key);
-    } catch (err) {
-
-    }
-  }
-
-  async function hashPassword(password) {
-    if (window.crypto && window.crypto.subtle) {
-      const encoder = new TextEncoder();
-      const data = encoder.encode(password);
-      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
-      return Array.from(new Uint8Array(hashBuffer))
-        .map(function (b) { return b.toString(16).padStart(2, "0"); })
-        .join("");
-    }
-    let hash = 2166136261;
-    for (let i = 0; i < password.length; i++) {
-      hash ^= password.charCodeAt(i);
-      hash = Math.imul(hash, 16777619);
-    }
-    return (hash >>> 0).toString(16).padStart(8, "0");
   }
 
   const menuToggle = document.getElementById("menuToggle");
@@ -136,25 +109,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  const authModal = document.getElementById("authModal");
-  const authDialog = document.getElementById("authDialog");
-  const loginOpenBtn = document.getElementById("loginOpenBtn");
-  const gateLoginBtn = document.getElementById("gateLoginBtn");
-  const authCloseBtn = document.getElementById("authCloseBtn");
-  const tabLogin = document.getElementById("tabLogin");
-  const tabSignup = document.getElementById("tabSignup");
-  const loginForm = document.getElementById("loginForm");
-  const signupForm = document.getElementById("signupForm");
-  const loginFeedback = document.getElementById("loginFeedback");
-  const signupFeedback = document.getElementById("signupFeedback");
-  const userControls = document.getElementById("userControls");
-  const headerUserName = document.getElementById("headerUserName");
-  const logoutBtn = document.getElementById("logoutBtn");
-
-  const inquiryAuthGate = document.getElementById("inquiryAuthGate");
-  const inquiryFormCard = document.getElementById("inquiryFormCard");
-  const myInquiriesSection = document.getElementById("my-inquiries");
-  const myInquiriesNavLink = document.getElementById("myInquiriesNavLink");
   const inquiriesEmpty = document.getElementById("inquiriesEmpty");
   const inquiriesTableWrap = document.getElementById("inquiriesTableWrap");
   const inquiriesTableBody = document.getElementById("inquiriesTableBody");
@@ -167,9 +121,6 @@ document.addEventListener("DOMContentLoaded", function () {
   const charCounter = document.getElementById("charCounter");
   const inquiryFeedback = document.getElementById("inquiryFeedback");
 
-  let pendingProgram = "";
-  let lastFocusedElement = null;
-
   function showBoxMessage(el, message, isSuccess) {
     el.textContent = message;
     el.className = "feedback-box " + (isSuccess ? "success" : "error");
@@ -180,86 +131,12 @@ document.addEventListener("DOMContentLoaded", function () {
     el.className = "feedback-box hidden";
   }
 
-  function switchAuthTab(mode) {
-    const isLogin = mode === "login";
-    tabLogin.classList.toggle("active", isLogin);
-    tabSignup.classList.toggle("active", !isLogin);
-    tabLogin.setAttribute("aria-selected", String(isLogin));
-    tabSignup.setAttribute("aria-selected", String(!isLogin));
-    loginForm.classList.toggle("hidden", !isLogin);
-    signupForm.classList.toggle("hidden", isLogin);
-    clearBoxMessage(loginFeedback);
-    clearBoxMessage(signupFeedback);
-  }
-
-  tabLogin.addEventListener("click", function () { switchAuthTab("login"); });
-  tabSignup.addEventListener("click", function () { switchAuthTab("signup"); });
-
-  function openAuthModal() {
-    lastFocusedElement = document.activeElement;
-    switchAuthTab("login");
-    authModal.classList.remove("hidden");
-    document.getElementById("loginEmail").focus();
-  }
-
-  function closeAuthModal() {
-    authModal.classList.add("hidden");
-    if (lastFocusedElement) {
-      lastFocusedElement.focus();
-    }
-  }
-
-  loginOpenBtn.addEventListener("click", openAuthModal);
-  gateLoginBtn.addEventListener("click", openAuthModal);
-  authCloseBtn.addEventListener("click", closeAuthModal);
-
-  authModal.addEventListener("click", function (e) {
-    if (e.target === authModal) {
-      closeAuthModal();
-    }
-  });
-
-  document.addEventListener("keydown", function (e) {
-    if (authModal.classList.contains("hidden")) return;
-    if (e.key === "Escape") {
-      closeAuthModal();
-      return;
-    }
-    if (e.key === "Tab") {
-      const focusable = Array.from(
-        authDialog.querySelectorAll("button:not(.hidden), input:not(.hidden)")
-      ).filter(function (el) { return el.offsetParent !== null; });
-      if (focusable.length === 0) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    }
-  });
-
-  document.querySelectorAll(".toggle-pw-btn").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      const target = document.getElementById(btn.getAttribute("data-target"));
-      const show = target.type === "password";
-      target.type = show ? "text" : "password";
-      btn.textContent = show ? "Hide" : "Show";
-    });
-  });
-
-  function renderInquiriesList(userEmail) {
+  function renderInquiriesList() {
     const allInquiries = readStorage(KEYS.inquiries, []);
-    const userInquiries = allInquiries.filter(function (item) {
-      return item.email.toLowerCase() === userEmail.toLowerCase();
-    });
 
     inquiriesTableBody.textContent = "";
 
-    if (userInquiries.length === 0) {
+    if (allInquiries.length === 0) {
       inquiriesEmpty.classList.remove("hidden");
       inquiriesTableWrap.classList.add("hidden");
       return;
@@ -268,7 +145,7 @@ document.addEventListener("DOMContentLoaded", function () {
     inquiriesEmpty.classList.add("hidden");
     inquiriesTableWrap.classList.remove("hidden");
 
-    userInquiries.forEach(function (inq) {
+    allInquiries.forEach(function (inq) {
       const tr = document.createElement("tr");
 
       const tdId = document.createElement("td");
@@ -298,127 +175,15 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  function updateSessionUI() {
-    const session = readStorage(KEYS.session, null);
-    if (session && session.email) {
-      loginOpenBtn.classList.add("hidden");
-      userControls.classList.remove("hidden");
-      headerUserName.textContent = session.name;
-
-      inquiryAuthGate.classList.add("hidden");
-      inquiryFormCard.classList.remove("hidden");
-      myInquiriesSection.classList.remove("hidden");
-      myInquiriesNavLink.classList.remove("hidden");
-
-      fullNameInput.value = session.name;
-      emailInput.value = session.email;
-      if (pendingProgram) {
-        programSelect.value = pendingProgram;
-        pendingProgram = "";
-      }
-      renderInquiriesList(session.email);
-    } else {
-      loginOpenBtn.classList.remove("hidden");
-      userControls.classList.add("hidden");
-      headerUserName.textContent = "";
-
-      inquiryAuthGate.classList.remove("hidden");
-      inquiryFormCard.classList.add("hidden");
-      myInquiriesSection.classList.add("hidden");
-      myInquiriesNavLink.classList.add("hidden");
-    }
-  }
-
   function isValidEmail(email) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
   }
 
-  signupForm.addEventListener("submit", async function (e) {
-    e.preventDefault();
-    const name = document.getElementById("signupName").value.trim();
-    const email = document.getElementById("signupEmail").value.trim().toLowerCase();
-    const pw = document.getElementById("signupPassword").value;
-    const confirm = document.getElementById("signupConfirm").value;
-
-    if (name.replace(/[^A-Za-z]/g, "").length < 3) {
-      showBoxMessage(signupFeedback, "Full name must contain at least 3 letters.", false);
-      return;
-    }
-    if (!isValidEmail(email)) {
-      showBoxMessage(signupFeedback, "Please enter a valid email address.", false);
-      return;
-    }
-    if (pw.length < 6) {
-      showBoxMessage(signupFeedback, "Password must be at least 6 characters.", false);
-      return;
-    }
-    if (pw !== confirm) {
-      showBoxMessage(signupFeedback, "Passwords do not match.", false);
-      return;
-    }
-
-    const users = readStorage(KEYS.users, []);
-    if (users.some(function (u) { return u.email.toLowerCase() === email; })) {
-      showBoxMessage(signupFeedback, "An account with this email already exists.", false);
-      return;
-    }
-
-    const passwordHash = await hashPassword(pw);
-    users.push({ name: name, email: email, passwordHash: passwordHash });
-    writeStorage(KEYS.users, users);
-    writeStorage(KEYS.session, { name: name, email: email });
-
-    signupForm.reset();
-    closeAuthModal();
-    updateSessionUI();
-    document.getElementById("admissions").scrollIntoView();
-  });
-
-  loginForm.addEventListener("submit", async function (e) {
-    e.preventDefault();
-    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
-    const pw = document.getElementById("loginPassword").value;
-
-    if (!isValidEmail(email) || !pw) {
-      showBoxMessage(loginFeedback, "Please enter your email and password.", false);
-      return;
-    }
-
-    const users = readStorage(KEYS.users, []);
-    const user = users.find(function (u) { return u.email.toLowerCase() === email; });
-    const enteredHash = await hashPassword(pw);
-
-    if (!user || user.passwordHash !== enteredHash) {
-      showBoxMessage(loginFeedback, "Incorrect email or password.", false);
-      return;
-    }
-
-    writeStorage(KEYS.session, { name: user.name, email: user.email });
-    loginForm.reset();
-    closeAuthModal();
-    updateSessionUI();
-    document.getElementById("admissions").scrollIntoView();
-  });
-
-  logoutBtn.addEventListener("click", function () {
-    removeStorage(KEYS.session);
-    clearBoxMessage(inquiryFeedback);
-    updateSessionUI();
-  });
-
   document.querySelectorAll(".ask-program-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      const chosen = btn.getAttribute("data-program");
-      const session = readStorage(KEYS.session, null);
-      if (session) {
-        programSelect.value = chosen;
-        document.getElementById("admissions").scrollIntoView();
-        mobileInput.focus();
-      } else {
-        pendingProgram = chosen;
-        document.getElementById("admissions").scrollIntoView();
-        openAuthModal();
-      }
+      programSelect.value = btn.getAttribute("data-program");
+      document.getElementById("admissions").scrollIntoView();
+      fullNameInput.focus();
     });
   });
 
@@ -446,12 +211,6 @@ document.addEventListener("DOMContentLoaded", function () {
   inquiryForm.addEventListener("submit", function (e) {
     e.preventDefault();
     clearBoxMessage(inquiryFeedback);
-
-    const session = readStorage(KEYS.session, null);
-    if (!session) {
-      openAuthModal();
-      return;
-    }
 
     const nameVal = fullNameInput.value.trim();
     const emailVal = emailInput.value.trim();
@@ -525,11 +284,9 @@ document.addEventListener("DOMContentLoaded", function () {
       true
     );
 
-    mobileInput.value = "";
-    programSelect.value = "";
-    descriptionInput.value = "";
+    inquiryForm.reset();
     charCounter.textContent = "0 / 500";
-    renderInquiriesList(session.email);
+    renderInquiriesList();
   });
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -673,7 +430,7 @@ document.addEventListener("DOMContentLoaded", function () {
     closeProfile();
   });
 
-  updateSessionUI();
+  renderInquiriesList();
 
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -792,13 +549,6 @@ document.addEventListener("DOMContentLoaded", function () {
     h.classList.add("fx-split"); seen.observe(h);
   });
 
-  const heroEl = document.querySelector(".hero");
-  const band = document.createElement("div");
-  band.className = "fx-marquee"; band.setAttribute("aria-hidden", "true");
-  const words = ["Software Engineering", "Artificial Intelligence", "Game Design", "Animation", "UI/UX", "Computer Vision"]
-    .map((t) => "<span>" + t + "</span><span>✳</span>").join("");
-  band.innerHTML = '<div class="fx-track">' + words + words + "</div>";
-  if (heroEl) heroEl.after(band);
   const content = document.querySelector(".hero-content");
   let queued = false;
 
